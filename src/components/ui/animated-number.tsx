@@ -1,120 +1,63 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { cn } from '@/lib/utils';
 
-export interface AnimatedNumberProps {
+interface AnimatedNumberProps {
   value: number;
   duration?: number;
-  decimals?: number;
-  prefix?: string;
-  suffix?: string;
-  formatter?: (value: number) => string;
   className?: string;
+  suffix?: string;
+  prefix?: string;
 }
 
-export function AnimatedNumber({
+export const AnimatedNumber: React.FC<AnimatedNumberProps> = ({
   value,
-  duration = 900,
-  decimals = 0,
+  duration = 650,
+  className = '',
   prefix = '',
   suffix = '',
-  formatter,
-  className,
-}: AnimatedNumberProps) {
-  const safeTarget = Number.isFinite(value) ? value : 0;
-  const [displayValue, setDisplayValue] = useState<number>(0);
-  const [inView, setInView] = useState(false);
-  const spanRef = useRef<HTMLSpanElement | null>(null);
-  const currentRef = useRef<number>(0);
-  const hasAnimatedInitial = useRef(false);
+}) => {
+  const [displayValue, setDisplayValue] = useState<number>(value);
+  const prevValueRef = useRef<number>(0);
 
   useEffect(() => {
-    const el = spanRef.current;
-    if (!el || typeof IntersectionObserver === 'undefined') {
-      setInView(true);
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setInView(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.1 }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!inView) return;
+    const startVal = prevValueRef.current;
+    const endVal = value;
+    prevValueRef.current = value;
 
     const prefersReducedMotion =
       typeof window !== 'undefined' &&
-      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (prefersReducedMotion) {
-      currentRef.current = safeTarget;
-      setDisplayValue(safeTarget);
-      hasAnimatedInitial.current = true;
-      return;
-    }
-
-    const from = hasAnimatedInitial.current ? currentRef.current : 0;
-    const to = safeTarget;
-
-    if (from === to && hasAnimatedInitial.current) {
-      setDisplayValue(to);
+    if (prefersReducedMotion || startVal === endVal) {
+      setDisplayValue(endVal);
       return;
     }
 
     let rafId = 0;
     const startTime = performance.now();
-    const animDuration = hasAnimatedInitial.current ? Math.min(duration, 550) : duration;
 
-    const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
-
-    const tick = (now: number) => {
+    const step = (now: number) => {
       const elapsed = now - startTime;
-      const progress = Math.min(elapsed / Math.max(animDuration, 1), 1);
-      const eased = easeOutCubic(progress);
-      const next = from + (to - from) * eased;
-
-      currentRef.current = next;
-      setDisplayValue(next);
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.round(startVal + (endVal - startVal) * eased);
+      setDisplayValue(current);
 
       if (progress < 1) {
-        rafId = requestAnimationFrame(tick);
+        rafId = requestAnimationFrame(step);
       } else {
-        currentRef.current = to;
-        setDisplayValue(to);
-        hasAnimatedInitial.current = true;
+        setDisplayValue(endVal);
       }
     };
 
-    rafId = requestAnimationFrame(tick);
+    rafId = requestAnimationFrame(step);
     return () => cancelAnimationFrame(rafId);
-  }, [safeTarget, duration, inView]);
-
-  const rounded =
-    decimals > 0
-      ? Number(displayValue.toFixed(decimals))
-      : Math.round(displayValue);
-
-  const formatted = formatter
-    ? formatter(rounded)
-    : rounded.toLocaleString('id-ID', {
-        minimumFractionDigits: decimals,
-        maximumFractionDigits: decimals,
-      });
+  }, [value, duration]);
 
   return (
-    <span ref={spanRef} className={cn('tabular-nums inline-block', className)}>
+    <span className={`tabular-nums font-mono ${className}`}>
       {prefix}
-      {formatted}
+      {displayValue.toLocaleString('id-ID')}
       {suffix}
     </span>
   );
-}
+};

@@ -1,171 +1,73 @@
-export type UserRole =
-  | 'pusat'
-  | 'pemilik_aset'
-  | 'verifikator'
-  | 'pengawas'
-  | 'pengelola_koperasi';
+export type StatusRekonsiliasi = 'Cocok' | 'Ditahan' | 'Tidak cocok';
 
-export interface RoleProfile {
-  role: UserRole;
-  label: string;
-  shortLabel: string;
-  nama: string;
-  jabatan: string;
-  instansi: string;
-  deskripsi: string;
-  kabupatenScope?: string;
-  desaScope?: string;
+export type PeringkatBukti = 'A' | 'B' | 'C';
+
+export interface KomponenSkorAi {
+  polaOmzet: number;
+  buktiOperasi: number;
+  anomaliBiaya: number;
+  riwayatDesa: number;
 }
 
-export type ModuleId =
-  | '00'
-  | '01'
-  | '02'
-  | '03'
-  | '04'
-  | '05'
-  | '06'
-  | '07'
-  | '08'
-  | '09'
-  | '10'
-  | '11';
-
-export type StageColor =
-  | 'slate'
-  | 'indigo'
-  | 'teal'
-  | 'sky'
-  | 'violet'
-  | 'fuchsia'
-  | 'blue';
-
-export interface ModuleMeta {
-  id: ModuleId;
-  group: 1 | 2;
-  label: string;
-  sublabel: string;
-  stageLabel: string;
-  stageColor: StageColor;
-  allowedRoles: UserRole[];
-  isExtension?: boolean;
+export interface JejakAuditItem {
+  id: string;
+  tanggal: string;
+  peristiwa: string;
+  pelaku: string;
+  keterangan: string;
 }
 
-export type DecisionStatus = 'Cocok' | 'Ditahan' | 'Tidak cocok';
-export type PeringkatBukti = 'A' | 'B' | 'C' | null;
-export type StatusReviu = 'belum' | 'berjalan' | 'selesai';
-
-export interface BuktiOperasi {
-  ada: boolean;
-  peringkat: PeringkatBukti;
-  sumber: string;
+export interface JurnalEntry {
+  id: string;
+  tanggal: string;
+  keterangan: string;
+  akunDebit: string;
+  akunKredit: string;
+  nominal: string;
+  isCicilanDesember?: boolean;
+  statusTetap?: StatusRekonsiliasi;
 }
 
 export interface Gerai {
-  id: string;
-  nomorAset: string;
+  id: string; // e.g. KDMP-3301-0042
   desa: string;
-  kabupaten: string;
-  nilaiBAST: number;
-  nilaiTagihanBank: number;
-  nilaiCatatanDesa: number | null;
-  bast: boolean;
-  tagihan: boolean;
-  catatanAset: boolean;
-  buktiOperasi: BuktiOperasi;
-  kontrak: boolean;
-  biayaPerM2: number;
-  medianWilayahPerM2: number;
-  masaTenggangBulan: 6 | 9 | 12;
-  bulanBerjalan: number;
-  statusReviu: StatusReviu;
-  hariDiAntrean: number;
-  langkah: 1 | 2 | 3 | 4 | 5 | 6;
-  omzetBulananTerakhir?: number;
-  tanggalPembaruan: string;
-  pengurusNama: string;
+  kecamatan: string;
+  nilaiBast: number;
+  nilaiBastDisplay: string;
+  nilaiDesa: number;
+  nilaiDesaDisplay: string;
+  selisihLabel?: string;
+  tagihanBulanan: number;
+  tagihanDisplay: string;
+  peringkatBukti: PeringkatBukti;
+  status: StatusRekonsiliasi;
+  statusAwal: StatusRekonsiliasi;
+  skorRisiko: number;
+  skorRisikoAwal: number;
+  komponenSkor: KomponenSkorAi;
+  sisaMasaTenggang?: string;
+  pendapatanNov: string;
+  sumberPendapatan: string;
+  transaksiTerhubung: boolean;
+  baVervalTerunggah: boolean;
+  terkirimKpaBun: boolean;
+  dalamPencocokan: boolean;
+  dalamAntrean: boolean;
+  reviewer?: string;
+  sisaWaktuAntrean?: string;
+  alasanAntrean?: string;
+  jejakAudit: JejakAuditItem[];
+  jurnal: JurnalEntry[];
 }
 
-export interface DesaInfo {
-  desa: string;
-  kabupaten: string;
-  riwayatTemuanDesa: number; // 0..3
-}
-
-export interface RiskBreakdown {
-  biaya: number; // max 30
-  buktiOperasi: number; // max 30
-  selisih: number; // max 25
-  riwayat: number; // max 15
-  total: number; // 0..100
-  selisihPersen: number;
-}
-
-export interface DraftRekomendasi {
-  id: string;
-  nomorBerkas: string;
-  geraiId: string;
-  nomorAset: string;
-  desa: string;
-  nilaiCicilanIlustratif: number;
-  pengusul: string;
-  tanggalDibuat: string;
-  status: 'Menunggu Persetujuan' | 'Direkomendasikan' | 'Ditolak';
-  catatanPenolakan?: string;
-  ringkasanEmpatBukti: {
-    bast: boolean;
-    tagihan: boolean;
-    catatanAset: boolean;
-    buktiOperasi: string;
-  };
-}
-
-export interface PengaduanItem {
-  id: string;
-  tanggal: string;
-  jenis:
-    | 'Gerai tidak beroperasi'
-    | 'Laporan operasi dipoles'
-    | 'Konflik kepentingan'
-    | 'Selisih nilai';
-  nomorAset: string;
-  desa: string;
-  pelapor: string;
-  anonim: boolean;
-  uraian: string;
-  status: 'Baru' | 'Diverifikasi' | 'Selesai';
-}
-
-export interface AntreanUnggahItem {
-  id: string;
-  nomorAset: string;
-  desa: string;
-  kabupaten: string;
-  nilaiBAST: number;
-  biayaPerM2: number;
-  sumberBuktiOperasi: string;
-  peringkatOperasi: 'A' | 'B' | 'C';
-  catatan: string;
-  status: 'Menunggu sinkronisasi' | 'Tersinkron';
-  waktuInput: string;
-}
-
-export interface NotifikasiItem {
-  id: string;
-  judul: string;
-  deskripsi: string;
-  waktu: string;
-  targetModule: ModuleId;
-  dibaca: boolean;
-}
-
-export interface AuditEntry {
-  id: string;
-  waktu: string;
-  pelaku: string;
-  peran: string;
-  aksi: string;
-  sasaran: string;
-  hashSebelumnya: string;
-  hash: string;
+export interface DasborAggregates {
+  terdaftar: number;
+  cocok: number;
+  ditahan: number;
+  tidakCocok: number;
+  antrean: number;
+  persenCocokOtomatis: string;
+  nilaiTerverifikasi: string;
+  kepatuhanBa: string;
+  tagihanSiap: number;
 }
