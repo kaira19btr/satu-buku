@@ -147,7 +147,9 @@ export const Layout: React.FC<LayoutProps> = ({ activeRoute, children }) => {
       </aside>
 
       <main className="flex-1 min-w-0 bg-white px-5 pt-6 pb-10 md:px-9 md:pt-7 md:pb-12">
-        <div className="flex flex-col gap-[22px]">{children}</div>
+        <div key={activeRoute} className="flex flex-col gap-[22px] animate-panel-enter">
+          {children}
+        </div>
       </main>
     </div>
   );

@@ -114,18 +114,85 @@ const ALUR_STEPS: AlurStep[] = [
   },
 ];
 
+const BUKU_DETAILS = [
+  {
+    id: 'bast',
+    label: '1. Buku BAST (Pemberi Aset)',
+    ringkas: 'Menetapkan nomor aset tunggal dan nilai penyerahan resmi gerai KDMP.',
+    detail:
+      'Setiap pembangunan atau penyerahan gerai tercatat dengan satu nomor aset tetap (seperti KDMP-3301-0017 s.d. 0139). Nilai BAST menjadi patokan utama untuk menguji kelengkapan aset di desa.',
+    contoh: 'Desa Karanganyar: BAST Rp2,95 M · Bukti A · Cocok',
+    href: '#/gerai/KDMP-3301-0017',
+    cta: 'Cek Gerai Karanganyar',
+  },
+  {
+    id: 'desa',
+    label: '2. Buku Desa (Neraca Pemerintah Desa)',
+    ringkas: 'Memastikan aset desa tercatat sama dengan BAST dan dilengkapi bukti operasi A/B.',
+    detail:
+      'Pemerintah desa wajib mencatat aset penyertaan KDMP sebesar nilai BAST dan melampirkan bukti operasi berupa integrasi POS atau BA verval lapangan. Selisih sekecil apa pun akan ditahan.',
+    contoh: 'Desa Wonosari: Catatan Desa Rp2,45 M vs BAST Rp2,99 M (Selisih Rp540 jt)',
+    href: '#/gerai/KDMP-3301-0103',
+    cta: 'Cek Selisih Wonosari',
+  },
+  {
+    id: 'bank',
+    label: '3. Buku Bank / KPA BUN (Kewajiban)',
+    ringkas: 'Menahan tagihan cicilan apabila masih ada selisih atau bukti belum memadai.',
+    detail:
+      'Selama gerai masih berstatus Ditahan atau Tidak cocok, jurnal cicilan berada pada status Draf, ditahan dan tidak boleh direkomendasikan pemotongannya ke KPA BUN.',
+    contoh: 'Desa Sukamaju: Tagihan Rp46,4 jt/bln menunggu pembuktian',
+    href: '#/pencocokan',
+    cta: 'Buka Pencocokan KPA BUN',
+  },
+];
+
 export const BerandaPage: React.FC = () => {
   const { dasborAggregates } = useApp();
   const [activeStepId, setActiveStepId] = useState<string>(ALUR_STEPS[0].id);
+  const [activeBukuId, setActiveBukuId] = useState<string>('bast');
+  const [activeHeroKpi, setActiveHeroKpi] = useState<string | null>(null);
 
   const selectedStep =
     ALUR_STEPS.find((s) => s.id === activeStepId) || ALUR_STEPS[0];
+  const selectedBuku =
+    BUKU_DETAILS.find((b) => b.id === activeBukuId) || BUKU_DETAILS[0];
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
     }
+  };
+
+  const heroKpiDetails: Record<
+    string,
+    { title: string; desc: string; actionLabel: string; href: string }
+  > = {
+    terdaftar: {
+      title: '128 Gerai Terdaftar di Kab. Contoh',
+      desc: 'Seluruh gerai telah memiliki nomor aset BAST unik dan dipantau keselarasan neraca desa serta bukti operasinya setiap bulan.',
+      actionLabel: 'Lihat Daftar Gerai di Dasbor',
+      href: '#/dasbor',
+    },
+    cocok: {
+      title: `${dasborAggregates.cocok} Gerai Siap Direkomendasikan (Cocok)`,
+      desc: 'Nilai BAST, catatan desa, dan tagihan bank telah selaras serta memiliki peringkat bukti operasi A atau B. Tagihan dapat dikirim ke KPA BUN.',
+      actionLabel: 'Kirim Rekomendasi di Pencocokan',
+      href: '#/pencocokan',
+    },
+    ditahan: {
+      title: `${dasborAggregates.ditahan} Gerai Ditahan Sementara`,
+      desc: 'Gerai berstatus Ditahan karena masih menggunakan bukti operasi peringkat C. Lengkapi data transaksi POS atau unggah BA verval untuk membuka tahanan.',
+      actionLabel: 'Buka Gerai Sukamaju (Ditahan)',
+      href: '#/gerai/KDMP-3301-0042',
+    },
+    antrean: {
+      title: `${dasborAggregates.antrean} Gerai Masuk Antrean Reviu`,
+      desc: 'Disaring berdasarkan selisih aset (seperti Desa Wonosari Rp540 jt) atau skor risiko AI simulasi ≥ 60 agar APIP/BPKP fokus memeriksa kasus berisiko.',
+      actionLabel: 'Buka Antrean Reviu',
+      href: '#/antrean',
+    },
   };
 
   return (
@@ -214,60 +281,114 @@ export const BerandaPage: React.FC = () => {
             </div>
           </div>
 
-          {/* 4 Kartu Ringkasan KPI Live di Bawah Hero */}
+          {/* 4 Kartu Ringkasan KPI Live (Klik untuk informasi komprehensif animatif) */}
           <div className="mt-10 flex flex-wrap gap-4">
-            <div className="flex-[1_1_190px] gradient-card rounded-[14px] px-5 py-4">
+            <button
+              type="button"
+              onClick={() =>
+                setActiveHeroKpi((prev) => (prev === 'terdaftar' ? null : 'terdaftar'))
+              }
+              className={`flex-[1_1_190px] text-left gradient-card rounded-[14px] px-5 py-4 cursor-pointer transition-all hover:brightness-110 ${
+                activeHeroKpi === 'terdaftar' ? 'ring-2 ring-[#FACC15]' : ''
+              }`}
+            >
               <div className="text-[12px] font-semibold uppercase tracking-[0.05em] text-[#93C5FD]">
                 Gerai Terdaftar
               </div>
               <div className="text-[30px] font-extrabold text-white mt-1">
                 <AnimatedNumber value={dasborAggregates.terdaftar} />
               </div>
-              <div className="text-[12px] text-[#BFDBFE] mt-0.5">
-                Kab. Contoh · Data Contoh
+              <div className="text-[12px] text-[#FDE047] mt-0.5 font-medium">
+                Klik untuk rincian →
               </div>
-            </div>
+            </button>
 
-            <div className="flex-[1_1_190px] gradient-card rounded-[14px] px-5 py-4">
+            <button
+              type="button"
+              onClick={() =>
+                setActiveHeroKpi((prev) => (prev === 'cocok' ? null : 'cocok'))
+              }
+              className={`flex-[1_1_190px] text-left gradient-card rounded-[14px] px-5 py-4 cursor-pointer transition-all hover:brightness-110 ${
+                activeHeroKpi === 'cocok' ? 'ring-2 ring-[#4ADE80]' : ''
+              }`}
+            >
               <div className="text-[12px] font-semibold uppercase tracking-[0.05em] text-[#93C5FD]">
                 Siap Direkomendasikan
               </div>
               <div className="text-[30px] font-extrabold text-[#4ADE80] mt-1">
                 <AnimatedNumber value={dasborAggregates.cocok} />
               </div>
-              <div className="text-[12px] text-[#BFDBFE] mt-0.5">
-                Status Cocok · Tiga Buku Selaras
+              <div className="text-[12px] text-[#FDE047] mt-0.5 font-medium">
+                Klik untuk rincian →
               </div>
-            </div>
+            </button>
 
-            <div className="flex-[1_1_190px] gradient-card-amber rounded-[14px] px-5 py-4">
+            <button
+              type="button"
+              onClick={() =>
+                setActiveHeroKpi((prev) => (prev === 'ditahan' ? null : 'ditahan'))
+              }
+              className={`flex-[1_1_190px] text-left gradient-card-amber rounded-[14px] px-5 py-4 cursor-pointer transition-all hover:brightness-110 ${
+                activeHeroKpi === 'ditahan' ? 'ring-2 ring-[#FACC15]' : ''
+              }`}
+            >
               <div className="text-[12px] font-semibold uppercase tracking-[0.05em] text-[#FDE047]">
                 Ditahan Sementara
               </div>
               <div className="text-[30px] font-extrabold text-[#FACC15] mt-1">
                 <AnimatedNumber value={dasborAggregates.ditahan} />
               </div>
-              <div className="text-[12px] text-[#FEF3C7]/90 mt-0.5">
-                Menunggu Bukti Operasi A/B
+              <div className="text-[12px] text-[#FEF3C7] mt-0.5 font-medium">
+                Klik untuk rincian →
               </div>
-            </div>
+            </button>
 
-            <div className="flex-[1_1_190px] gradient-card-gold rounded-[14px] px-5 py-4">
+            <button
+              type="button"
+              onClick={() =>
+                setActiveHeroKpi((prev) => (prev === 'antrean' ? null : 'antrean'))
+              }
+              className={`flex-[1_1_190px] text-left gradient-card-gold rounded-[14px] px-5 py-4 cursor-pointer transition-all hover:brightness-110 ${
+                activeHeroKpi === 'antrean' ? 'ring-2 ring-[#FACC15]' : ''
+              }`}
+            >
               <div className="text-[12px] font-semibold uppercase tracking-[0.05em] text-[#FDE047]">
                 Antrean Reviu
               </div>
               <div className="text-[30px] font-extrabold text-white mt-1">
                 <AnimatedNumber value={dasborAggregates.antrean} />
               </div>
-              <div className="text-[12px] text-[#E2EEFF]/90 mt-0.5">
-                Pemeriksaan Terarah APIP/BPKP
+              <div className="text-[12px] text-[#FDE047] mt-0.5 font-medium">
+                Klik untuk rincian →
               </div>
-            </div>
+            </button>
           </div>
+
+          {activeHeroKpi && heroKpiDetails[activeHeroKpi] && (
+            <div
+              key={activeHeroKpi}
+              className="mt-4 gradient-card-subtle rounded-[14px] px-5 py-4 flex flex-wrap items-center justify-between gap-4 animate-panel-enter"
+            >
+              <div className="max-w-2xl">
+                <div className="text-[15px] font-bold text-[#FDE047]">
+                  {heroKpiDetails[activeHeroKpi].title}
+                </div>
+                <p className="text-[13.5px] text-[#E2EEFF] mt-1 leading-relaxed">
+                  {heroKpiDetails[activeHeroKpi].desc}
+                </p>
+              </div>
+              <GradientButton asChild variant="variant">
+                <a href={heroKpiDetails[activeHeroKpi].href}>
+                  <span>{heroKpiDetails[activeHeroKpi].actionLabel}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+              </GradientButton>
+            </div>
+          )}
         </div>
       </section>
 
-      {/* Ringkasan Alur Interaktif (klik tiap langkah memunculkan detail animatif) */}
+      {/* Ringkasan Alur Interaktif */}
       <section
         id="ringkasan-alur"
         className="max-w-[1280px] w-full mx-auto px-5 md:px-9 py-12 md:py-16"
@@ -289,7 +410,6 @@ export const BerandaPage: React.FC = () => {
           </span>
         </div>
 
-        {/* 4 Kartu Tahap Alur yang bisa diklik */}
         <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {ALUR_STEPS.map((step) => {
             const Icon = step.icon;
@@ -332,7 +452,6 @@ export const BerandaPage: React.FC = () => {
           })}
         </div>
 
-        {/* Panel Detail Animatif untuk Tahap yang Dipilih */}
         <div
           key={selectedStep.id}
           className="mt-5 gradient-card rounded-[16px] p-6 md:p-7 animate-panel-enter"
@@ -398,7 +517,7 @@ export const BerandaPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Arsitektur Tiga Buku & Simulasi Indikator AI */}
+      {/* Arsitektur Tiga Buku Interaktif & Simulasi Indikator AI */}
       <section
         id="tiga-buku"
         className="max-w-[1280px] w-full mx-auto px-5 md:px-9 pb-14 flex flex-col gap-6"
@@ -407,29 +526,49 @@ export const BerandaPage: React.FC = () => {
           <div className="flex-[1.2_1_360px] gradient-card-subtle rounded-[16px] p-6">
             <div className="flex items-center gap-2 text-[#FDE047] text-[12px] font-bold uppercase tracking-[0.06em]">
               <ShieldCheck className="w-4 h-4" />
-              <span>Rekonsiliasi Tripartit</span>
+              <span>Rekonsiliasi Tripartit · Klik Tiap Buku</span>
             </div>
             <h2 className="text-[20px] font-extrabold text-white mt-1.5">
               Tiga Buku dalam Satu Gerbang Cocok
             </h2>
             <div className="mt-4 flex flex-col gap-3 text-[13.5px]">
-              <div className="rounded-[11px] border border-[#38BDF8]/25 bg-[#04142E]/70 p-3.5">
-                <div className="font-bold text-[#7DD3FC]">1. Buku BAST (Pemberi Aset)</div>
-                <div className="text-[#E2EEFF] mt-0.5">
-                  Menetapkan nomor aset tunggal dan nilai penyerahan resmi gerai KDMP.
-                </div>
+              {BUKU_DETAILS.map((buku) => {
+                const isSelected = buku.id === activeBukuId;
+                return (
+                  <button
+                    key={buku.id}
+                    type="button"
+                    onClick={() => setActiveBukuId(buku.id)}
+                    className={`w-full text-left rounded-[11px] border p-3.5 transition-all cursor-pointer ${
+                      isSelected
+                        ? 'border-[#FACC15] bg-[#0B2A4A]'
+                        : 'border-[#38BDF8]/25 bg-[#04142E]/70 hover:border-[#7DD3FC]/60'
+                    }`}
+                  >
+                    <div className="font-bold text-[#FDE047]">{buku.label}</div>
+                    <div className="text-[#E2EEFF] mt-0.5">{buku.ringkas}</div>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div
+              key={selectedBuku.id}
+              className="mt-4 rounded-[12px] border border-[#38BDF8]/35 bg-[#04142E]/85 p-4 animate-panel-enter"
+            >
+              <div className="text-[13px] font-bold text-[#7DD3FC]">
+                Penjelasan {selectedBuku.label}
               </div>
-              <div className="rounded-[11px] border border-[#38BDF8]/25 bg-[#04142E]/70 p-3.5">
-                <div className="font-bold text-[#FDE047]">2. Buku Desa (Neraca Pemerintah Desa)</div>
-                <div className="text-[#E2EEFF] mt-0.5">
-                  Memastikan aset desa tercatat sama dengan BAST dan dilengkapi bukti operasi A/B.
-                </div>
-              </div>
-              <div className="rounded-[11px] border border-[#38BDF8]/25 bg-[#04142E]/70 p-3.5">
-                <div className="font-bold text-[#4ADE80]">3. Buku Bank / KPA BUN (Kewajiban)</div>
-                <div className="text-[#E2EEFF] mt-0.5">
-                  Menahan tagihan cicilan apabila masih ada selisih atau bukti belum memadai.
-                </div>
+              <p className="text-[13px] text-[#E2EEFF] mt-1 leading-relaxed">
+                {selectedBuku.detail}
+              </p>
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-[#38BDF8]/20">
+                <span className="text-[12px] font-medium text-[#FDE047]">
+                  {selectedBuku.contoh}
+                </span>
+                <GradientButton asChild variant="secondary">
+                  <a href={selectedBuku.href}>{selectedBuku.cta}</a>
+                </GradientButton>
               </div>
             </div>
           </div>

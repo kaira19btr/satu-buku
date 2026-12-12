@@ -4,12 +4,37 @@ import { DEFAULT_GERAI_ID } from '../data/seed';
 import { PageHeader, StatusChip } from '../components/UiPrimitives';
 import { GradientButton } from '../components/ui/gradient-button';
 
+const PILAR_PUBLIK = [
+  {
+    id: 'aset',
+    judul: '1. Nilai Aset BAST Terbuka',
+    ringkas: 'Warga dapat mengecek nilai aset gerai desa sesuai BAST.',
+    detail:
+      'Setiap gerai yang berdiri di desa tercatat nilainya secara terbuka agar masyarakat dapat mengawasi kesesuaian fisik bangunan dengan nilai yang diserahkan.',
+  },
+  {
+    id: 'bukti',
+    judul: '2. Syarat Bukti Operasi Nyata',
+    ringkas: 'Gerai harus beroperasi aktif dengan bukti peringkat A atau B.',
+    detail:
+      'Apabila gerai belum memiliki catatan transaksi POS atau BA verval lapangan (peringkat C), statusnya otomatis Ditahan dan warga dapat melaporkannya melalui formulir aduan.',
+  },
+  {
+    id: 'danadesa',
+    judul: '3. Perlindungan Dana Desa (Rp0)',
+    ringkas: 'Dana Desa tidak dipotong selama status belum Cocok · terkirim.',
+    detail:
+      'Selama gerai masih Ditahan, Tidak cocok, atau belum dikirim rekomendasinya ke KPA BUN, kolom Dibayar dari Dana Desa selalu bernilai Rp0.',
+  },
+];
+
 export const PortalPublikPage: React.FC = () => {
   const { geraiList } = useApp();
 
   const [kataKunci, setKataKunci] = useState('');
   const [selectedId, setSelectedId] = useState<string>(DEFAULT_GERAI_ID);
   const [tidakDitemukan, setTidakDitemukan] = useState(false);
+  const [activePilarId, setActivePilarId] = useState<string>(PILAR_PUBLIK[0].id);
 
   const [namaPelapor, setNamaPelapor] = useState('');
   const [asetPelapor, setAsetPelapor] = useState('');
@@ -20,6 +45,9 @@ export const PortalPublikPage: React.FC = () => {
     geraiList.find((g) => g.id === selectedId) ||
     geraiList.find((g) => g.id === DEFAULT_GERAI_ID) ||
     geraiList[0];
+
+  const pilarAktif =
+    PILAR_PUBLIK.find((p) => p.id === activePilarId) || PILAR_PUBLIK[0];
 
   const handleCari = (e: React.FormEvent) => {
     e.preventDefault();
@@ -44,6 +72,12 @@ export const PortalPublikPage: React.FC = () => {
     }
   };
 
+  const handlePilihCepat = (id: string, desa: string) => {
+    setKataKunci(desa);
+    setSelectedId(id);
+    setTidakDitemukan(false);
+  };
+
   const handleKirimAduan = (e: React.FormEvent) => {
     e.preventDefault();
     setNamaPelapor('');
@@ -62,6 +96,16 @@ export const PortalPublikPage: React.FC = () => {
       <PageHeader
         eyebrow="TRANSPARANSI PUBLIK · WARGA DESA"
         title="Portal Publik KDMP"
+        menuGuide={{
+          ringkas:
+            'Portal Publik memungkinkan warga desa memeriksa status rekonsiliasi gerai serta memastikan apakah Dana Desa sudah dibayarkan atau masih Rp0.',
+          tujuan:
+            'Menghadirkan kontrol sosial warga desa atas keberadaan fisik, nilai aset BAST, dan pemotongan Dana Desa.',
+          aturanKunci:
+            'Kolom Dibayar dari Dana Desa hanya menampilkan nominal cicilan apabila gerai berstatus Cocok dan telah dikirim ke KPA BUN.',
+          caraPakai:
+            'Pilih nama desa atau cari nomor aset di bawah, klik pilar transparansi untuk penjelasan, atau kirim aduan warga.',
+        }}
       />
 
       {/* Cek status gerai */}
@@ -70,7 +114,7 @@ export const PortalPublikPage: React.FC = () => {
           Cek status gerai desa
         </h2>
         <p className="text-[13px] text-[#BFDBFE] mt-0.5">
-          Masukkan nama desa atau nomor aset untuk melihat status rekonsiliasi dan pembayaran dari Dana Desa
+          Masukkan atau pilih nama desa / nomor aset untuk melihat status rekonsiliasi dan pembayaran dari Dana Desa
         </p>
 
         <form onSubmit={handleCari} className="flex flex-wrap gap-3 mt-4">
@@ -87,12 +131,34 @@ export const PortalPublikPage: React.FC = () => {
           </GradientButton>
         </form>
 
+        {/* Tombol pilih desa cepat */}
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <span className="text-[12px] font-semibold text-[#93C5FD]">Pilih cepat:</span>
+          {geraiList.map((g) => (
+            <button
+              key={g.id}
+              type="button"
+              onClick={() => handlePilihCepat(g.id, g.desa)}
+              className={`rounded-[8px] px-2.5 py-1 text-[12px] font-semibold transition-all cursor-pointer border ${
+                !tidakDitemukan && geraiDitampilkan.id === g.id
+                  ? 'bg-[#C9A227] text-[#04142E] border-[#FDE047]'
+                  : 'bg-[#04142E]/80 text-[#BFDBFE] border-[#38BDF8]/30 hover:border-[#FACC15]/70'
+              }`}
+            >
+              {g.desa}
+            </button>
+          ))}
+        </div>
+
         {tidakDitemukan ? (
-          <div className="mt-4 rounded-[12px] border border-[#38BDF8]/30 bg-[#04142E]/85 px-4 py-3 text-[13.5px] text-[#E2EEFF]">
+          <div className="mt-4 rounded-[12px] border border-[#38BDF8]/30 bg-[#04142E]/85 px-4 py-3 text-[13.5px] text-[#E2EEFF] animate-panel-enter">
             Data gerai dengan kata kunci "{kataKunci}" tidak ditemukan dalam daftar contoh. Coba kata kunci: Sukamaju, Karanganyar, Tegalsari, Wonosari, Mulyorejo, Banyuurip, atau Ngemplak.
           </div>
         ) : (
-          <div className="mt-4 gradient-card rounded-[12px] px-4 py-4">
+          <div
+            key={geraiDitampilkan.id}
+            className="mt-4 gradient-card rounded-[12px] px-4 py-4 animate-panel-enter"
+          >
             <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#38BDF8]/25">
               <div>
                 <div className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#FDE047] font-mono">
@@ -138,6 +204,45 @@ export const PortalPublikPage: React.FC = () => {
             </p>
           </div>
         )}
+      </section>
+
+      {/* Pilar Transparansi Publik Interaktif */}
+      <section className="gradient-card-subtle rounded-[14px] px-5 py-[18px]">
+        <h2 className="text-[16px] font-bold text-white">
+          Bagaimana Dana Desa Dilindungi?
+        </h2>
+        <p className="text-[13px] text-[#BFDBFE] mt-0.5">
+          Klik tiap pilar di bawah untuk memahami hak informasi dan pengawasan warga
+        </p>
+
+        <div className="mt-4 flex flex-wrap gap-3">
+          {PILAR_PUBLIK.map((pilar) => {
+            const active = pilar.id === activePilarId;
+            return (
+              <button
+                key={pilar.id}
+                type="button"
+                onClick={() => setActivePilarId(pilar.id)}
+                className={`flex-[1_1_220px] text-left rounded-[12px] p-4 transition-all cursor-pointer ${
+                  active
+                    ? 'gradient-card-gold ring-2 ring-[#FACC15]'
+                    : 'gradient-card hover:brightness-110'
+                }`}
+              >
+                <div className="text-[14px] font-bold text-[#FDE047]">{pilar.judul}</div>
+                <div className="text-[12.5px] text-[#E2EEFF] mt-1">{pilar.ringkas}</div>
+              </button>
+            );
+          })}
+        </div>
+
+        <div
+          key={pilarAktif.id}
+          className="mt-3 rounded-[12px] border border-[#38BDF8]/35 bg-[#04142E]/85 px-4 py-3.5 animate-panel-enter"
+        >
+          <div className="text-[13.5px] font-bold text-[#FDE047]">{pilarAktif.judul}</div>
+          <p className="text-[13px] text-[#E2EEFF] mt-1 leading-relaxed">{pilarAktif.detail}</p>
+        </div>
       </section>
 
       {/* Form aduan warga */}
