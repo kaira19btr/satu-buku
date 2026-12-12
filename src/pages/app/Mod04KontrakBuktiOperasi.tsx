@@ -1,6 +1,8 @@
 import { FileSignature, Link2, Lock, Store } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { IllustrativeBadge, StatusBadge } from '../../components/StatusBadge';
+import { AnimatedNumber } from '../../components/ui/animated-number';
+import { GradientButton } from '../../components/ui/gradient-button';
 import { useApp } from '../../context/AppContext';
 import { computeStatus, formatRupiah } from '../../lib/scoring';
 
@@ -69,12 +71,12 @@ export function Mod04KontrakBuktiOperasi() {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 flex-wrap">
-            <h1 className="text-2xl font-bold text-[#0B1C30] dark:text-white">
+            <h1 className="text-2xl font-bold text-[#0B1C30] dark:text-[#E2EEFF]">
               Kontrak &amp; Bukti Operasi
             </h1>
             <IllustrativeBadge />
           </div>
-          <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
+          <p className="text-sm text-slate-600 dark:text-blue-200/85 mt-1">
             Pilar 4: menautkan kontrak pemanfaatan gerai dengan peringkat bukti operasi independen.
           </p>
         </div>
@@ -85,13 +87,13 @@ export function Mod04KontrakBuktiOperasi() {
         {KLAUSUL_BAKU.map((k) => (
           <div
             key={k.judul}
-            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm"
+            className="gradient-card rounded-2xl p-5 shadow-lg"
           >
-            <p className="text-xs font-bold text-violet-700 dark:text-violet-300 flex items-center gap-1.5">
+            <p className="text-xs font-bold text-[#FACC15] flex items-center gap-1.5">
               <FileSignature className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>{k.judul}</span>
             </p>
-            <p className="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+            <p className="text-xs text-blue-100/85 mt-2 leading-relaxed">
               {k.isi}
             </p>
           </div>
@@ -100,15 +102,15 @@ export function Mod04KontrakBuktiOperasi() {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Tabel Gerai & Status Kontrak */}
-        <section className="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm flex flex-col gap-4">
-          <h2 className="text-base font-bold text-[#0B1C30] dark:text-white flex items-center gap-2">
-            <Store className="w-4 h-4 text-[#0E9F8E]" aria-hidden="true" />
+        <section className="lg:col-span-7 gradient-card rounded-2xl p-5 shadow-lg flex flex-col gap-4">
+          <h2 className="text-base font-bold text-[#E2EEFF] flex items-center gap-2">
+            <Store className="w-4 h-4 text-[#FACC15]" aria-hidden="true" />
             <span>Status Kontrak &amp; Peringkat Bukti Operasi</span>
           </h2>
 
-          <div className="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-xl">
+          <div className="overflow-x-auto gradient-card-subtle rounded-xl">
             <table className="w-full text-left border-collapse text-xs">
-              <thead className="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+              <thead className="bg-[#04142E]/85 text-[#FACC15] border-b border-blue-400/25">
                 <tr>
                   <th className="px-3.5 py-2.5 font-semibold">Gerai</th>
                   <th className="px-3.5 py-2.5 font-semibold">Kontrak</th>
@@ -116,7 +118,7 @@ export function Mod04KontrakBuktiOperasi() {
                   <th className="px-3.5 py-2.5 font-semibold">Peringkat &amp; Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+              <tbody className="divide-y divide-blue-400/15">
                 {visibleGeraiList.map((g) => {
                   const active = selectedGerai?.id === g.id;
                   return (
@@ -125,29 +127,33 @@ export function Mod04KontrakBuktiOperasi() {
                       onClick={() => setSelectedId(g.id)}
                       className={`cursor-pointer transition-colors ${
                         active
-                          ? 'bg-violet-50/50 dark:bg-violet-950/30'
-                          : 'hover:bg-slate-50 dark:hover:bg-slate-800/40'
+                          ? 'bg-blue-800/45'
+                          : 'hover:bg-blue-900/35'
                       }`}
                     >
                       <td className="px-3.5 py-3">
-                        <div className="font-mono font-bold text-[#0B2A4A] dark:text-blue-300">
+                        <div className="font-mono font-bold text-[#FACC15]">
                           {g.nomorAset}
                         </div>
-                        <div className="text-[11px] text-slate-500">{g.desa}</div>
+                        <div className="text-[11px] text-blue-200/80">{g.desa}</div>
                       </td>
                       <td className="px-3.5 py-3">
                         {g.kontrak ? (
-                          <span className="text-[#2E9E5B] font-semibold">Ada kontrak</span>
+                          <span className="text-[#4ADE80] font-semibold">Ada kontrak</span>
                         ) : (
-                          <span className="text-[#D64545] font-semibold">Belum ada</span>
+                          <span className="text-[#F87171] font-semibold">Belum ada</span>
                         )}
                       </td>
-                      <td className="px-3.5 py-3 font-mono">
-                        {g.omzetBulananTerakhir ? formatRupiah(g.omzetBulananTerakhir) : '-'}
+                      <td className="px-3.5 py-3 font-mono text-[#7DD3FC]">
+                        {g.omzetBulananTerakhir ? (
+                          <AnimatedNumber value={g.omzetBulananTerakhir} formatter={formatRupiah} duration={550} />
+                        ) : (
+                          '-'
+                        )}
                       </td>
                       <td className="px-3.5 py-3">
                         <div className="flex items-center gap-2">
-                          <span className="font-mono font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">
+                          <span className="font-mono font-bold px-2 py-0.5 rounded bg-[#04142E] border border-blue-400/30 text-[#FACC15]">
                             {g.buktiOperasi.peringkat ?? '-'}
                           </span>
                           <StatusBadge status={computeStatus(g)} size="sm" />
@@ -162,17 +168,17 @@ export function Mod04KontrakBuktiOperasi() {
         </section>
 
         {/* Form Laporan Omzet & Tautan Pihak Ketiga */}
-        <section className="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm flex flex-col gap-5">
+        <section className="lg:col-span-5 gradient-card rounded-2xl p-6 shadow-lg flex flex-col gap-5">
           {selectedGerai ? (
             <>
-              <div className="pb-3 border-b border-slate-100 dark:border-slate-800">
-                <span className="font-mono text-xs font-bold text-[#0B2A4A] dark:text-blue-300">
+              <div className="pb-3 border-b border-blue-400/20">
+                <span className="font-mono text-xs font-bold text-[#FACC15]">
                   {selectedGerai.nomorAset}
                 </span>
-                <h3 className="text-base font-bold text-[#0B1C30] dark:text-white">
+                <h3 className="text-base font-bold text-[#E2EEFF]">
                   {selectedGerai.desa}
                 </h3>
-                <p className="text-xs text-slate-500 mt-1">
+                <p className="text-xs text-blue-200/80 mt-1">
                   Sumber bukti saat ini: {selectedGerai.buktiOperasi.sumber}
                 </p>
               </div>
@@ -180,11 +186,11 @@ export function Mod04KontrakBuktiOperasi() {
               {/* Form Laporan Omzet (khusus Pengelola Koperasi) */}
               <form onSubmit={handleSaveOmzet} className="flex flex-col gap-3">
                 <div className="flex items-center justify-between">
-                  <label htmlFor="omzet-input" className="text-xs font-bold">
+                  <label htmlFor="omzet-input" className="text-xs font-bold text-blue-100">
                     Laporan Omzet Bulanan Pengelola (Rp)
                   </label>
                   {!isKoperasi && (
-                    <span className="inline-flex items-center gap-1 text-[11px] text-slate-500">
+                    <span className="inline-flex items-center gap-1 text-[11px] text-[#7DD3FC]">
                       <Lock className="w-3 h-3" aria-hidden="true" />
                       <span>Khusus Pengelola Koperasi</span>
                     </span>
@@ -198,24 +204,25 @@ export function Mod04KontrakBuktiOperasi() {
                   disabled={!isKoperasi}
                   value={omzetInput}
                   onChange={(e) => setOmzetInput(Number(e.target.value))}
-                  className="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F8FAFC] dark:bg-slate-800 text-xs font-mono disabled:opacity-50"
+                  className="px-3.5 py-2 rounded-xl gradient-input text-xs font-mono disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-[#FACC15]"
                 />
-                <button
+                <GradientButton
                   type="submit"
+                  variant="amber"
+                  size="md"
                   disabled={!isKoperasi}
-                  className="px-4 py-2 rounded-xl bg-[#E0A800] text-white text-xs font-semibold hover:opacity-95 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
                 >
                   Simpan Laporan Omzet (Otomatis Peringkat C)
-                </button>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                </GradientButton>
+                <p className="text-[11px] text-blue-200/80">
                   Laporan mandiri pengelola koperasi selalu tercatat sebagai Peringkat C dan ditahan sampai ditautkan ke jejak pihak ketiga.
                 </p>
               </form>
 
               {/* Tautkan ke Jejak Pihak Ketiga */}
-              <div className="border-t border-slate-100 dark:border-slate-800 pt-4 flex flex-col gap-3">
-                <label htmlFor="third-party-select" className="text-xs font-bold flex items-center gap-1.5">
-                  <Link2 className="w-3.5 h-3.5 text-[#0E9F8E]" aria-hidden="true" />
+              <div className="border-t border-blue-400/20 pt-4 flex flex-col gap-3">
+                <label htmlFor="third-party-select" className="text-xs font-bold text-blue-100 flex items-center gap-1.5">
+                  <Link2 className="w-3.5 h-3.5 text-[#FACC15]" aria-hidden="true" />
                   <span>Tautkan ke Jejak Pihak Ketiga</span>
                 </label>
                 <select
@@ -224,7 +231,7 @@ export function Mod04KontrakBuktiOperasi() {
                   onChange={(e) =>
                     setSumberChoice(e.target.value as (typeof SUMBER_PIHAK_KETIGA)[number])
                   }
-                  className="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F8FAFC] dark:bg-slate-800 text-xs"
+                  className="px-3 py-2.5 rounded-xl gradient-input text-xs focus:outline-none focus:ring-2 focus:ring-[#FACC15]"
                 >
                   {SUMBER_PIHAK_KETIGA.map((s) => (
                     <option key={s} value={s}>
@@ -232,17 +239,18 @@ export function Mod04KontrakBuktiOperasi() {
                     </option>
                   ))}
                 </select>
-                <button
+                <GradientButton
                   type="button"
+                  variant="teal"
+                  size="md"
                   onClick={handleLinkThirdParty}
-                  className="px-4 py-2.5 rounded-xl bg-[#0E9F8E] text-white text-xs font-semibold hover:opacity-95 cursor-pointer"
                 >
                   Tautkan ke Jejak Pihak Ketiga (Naikkan ke A / B)
-                </button>
+                </GradientButton>
               </div>
             </>
           ) : (
-            <p className="text-xs text-slate-500">Tidak ada gerai pada cakupan peran ini.</p>
+            <p className="text-xs text-blue-200">Tidak ada gerai pada cakupan peran ini.</p>
           )}
         </section>
       </div>

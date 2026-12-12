@@ -23,6 +23,9 @@ import {
   YAxis,
 } from 'recharts';
 import { SatuBukuLogo } from '../../components/SatuBukuLogo';
+import { AnimatedNumber } from '../../components/ui/animated-number';
+import { GradientButton } from '../../components/ui/gradient-button';
+import { ScrollingGridShader } from '../../components/ui/grid-shader';
 import { ENAM_LANGKAH_MEKANISME, LIMA_AKAR, LIMA_PILAR } from '../../data/seed';
 
 const GROWTH_DATA = [
@@ -61,37 +64,31 @@ export function BerandaPublicPage({
 
   return (
     <div className="flex flex-col">
-      {/* a. Hero Biru & Kuning Futuristik */}
-      <section className="relative overflow-hidden py-14 md:py-20 bg-gradient-to-br from-[#04142E] via-[#0B2A4A] to-[#164291] text-white border-b border-blue-900">
-        {/* Futuristic Blueprint Grid & Blue-Gold Atmospheric Glow */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-20"
-          style={{
-            backgroundImage:
-              'linear-gradient(to right, rgba(250, 204, 21, 0.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(96, 165, 250, 0.18) 1px, transparent 1px)',
-            backgroundSize: '44px 44px',
-          }}
+      {/* a. Hero Biru & Kuning Futuristik dengan ScrollingGridShader */}
+      <section className="relative overflow-hidden py-14 md:py-20 bg-[#04142E] text-[#E2EEFF] border-b border-blue-900">
+        <ScrollingGridShader
+          className="pointer-events-none absolute inset-0"
+          speed={0.09}
+          scale={11.5}
+          baseColor="#04142E"
+          lineColor="#2563EB"
+          accentColor="#FACC15"
         />
+        {/* Readability gradient veil without backdrop-blur */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#FACC15]/15 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-[#38BDF8]/20 blur-3xl"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#04142E]/88 via-[#071D40]/65 to-[#04142E]/50"
         />
 
         <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7 flex flex-col gap-5">
-            {/* Clean Metadata Text Kicker */}
             <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#FACC15]">
               <span>INESCO ACC OF UMP 2026</span>
               <span aria-hidden="true">·</span>
               <span className="text-blue-200">Ethics, Governance &amp; Integrity</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-bold tracking-tight text-white text-balance leading-[1.1]">
+            <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-bold tracking-tight text-[#E2EEFF] text-balance leading-[1.1]">
               Satu Aset,{' '}
               <span className="text-[#FACC15]">Tiga Buku.</span>
             </h1>
@@ -102,27 +99,29 @@ export function BerandaPublicPage({
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-2">
-              <a
-                href="#/masuk"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigateHash('#/masuk');
-                }}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#FACC15] hover:bg-[#FDE047] text-[#061B3A] text-sm font-bold shadow-lg shadow-yellow-500/20 transition-colors whitespace-nowrap"
-              >
-                <span>Masuk Portal Demo</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </a>
-              <button
+              <GradientButton asChild variant="variant" size="default">
+                <a
+                  href="#/masuk"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigateHash('#/masuk');
+                  }}
+                >
+                  <span>Masuk Portal Demo</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </a>
+              </GradientButton>
+              <GradientButton
                 type="button"
+                variant="default"
+                size="default"
                 onClick={() => {
                   const el = document.getElementById('konsep');
                   if (el) el.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-blue-400/40 bg-white/10 hover:bg-white/15 text-white text-sm font-semibold backdrop-blur-xs cursor-pointer transition-colors whitespace-nowrap"
               >
                 <span>Pahami Konsepnya</span>
-              </button>
+              </GradientButton>
             </div>
 
             <p className="text-xs text-blue-200/80">
@@ -132,7 +131,7 @@ export function BerandaPublicPage({
 
           {/* Kanan: Interactive Futuristic Emblem & Tri-Buku Core Visual */}
           <div className="lg:col-span-5 flex justify-center">
-            <div className="w-full max-w-[440px] rounded-2xl bg-[#061B3A]/85 border border-blue-400/30 p-6 shadow-2xl backdrop-blur-md flex flex-col items-center gap-5">
+            <div className="w-full max-w-[440px] rounded-2xl gradient-card-gold p-6 shadow-2xl flex flex-col items-center gap-5">
               <div className="text-center">
                 <p className="text-xs font-semibold text-[#FACC15]">
                   Kunci Rekonsiliasi Tunggal
@@ -142,7 +141,6 @@ export function BerandaPublicPage({
                 </p>
               </div>
 
-              {/* Super Interactive Futuristic Logo */}
               <div className="py-2 flex flex-col items-center gap-2">
                 <SatuBukuLogo
                   size="xl"
@@ -151,7 +149,7 @@ export function BerandaPublicPage({
                 />
                 {heroBurstCount > 0 && (
                   <p className="text-xs font-semibold text-[#FACC15] transition-opacity">
-                    Tiga buku tersinkron pada satu nomor aset (klik #{heroBurstCount})
+                    Tiga buku tersinkron pada satu nomor aset (klik #<AnimatedNumber value={heroBurstCount} duration={300} />)
                   </p>
                 )}
               </div>
@@ -159,38 +157,38 @@ export function BerandaPublicPage({
               {/* Three Connected Ledger Nodes */}
               <div className="grid grid-cols-3 gap-2.5 w-full">
                 <div
-                  className={`rounded-xl p-3 border text-center transition-colors ${
+                  className={`rounded-xl p-3 text-center transition-colors ${
                     heroBurstCount > 0
-                      ? 'bg-[#1D4ED8]/35 border-[#FACC15]/70'
-                      : 'bg-white/5 border-blue-400/20'
+                      ? 'gradient-card-gold'
+                      : 'gradient-card-subtle'
                   }`}
                 >
                   <Landmark className="w-4 h-4 text-[#FACC15] mx-auto mb-1" aria-hidden="true" />
-                  <p className="text-[11px] font-bold text-white">Buku 1</p>
+                  <p className="text-[11px] font-bold text-[#E2EEFF]">Buku 1</p>
                   <p className="text-[10px] text-blue-200">Agrinas &amp; Bank</p>
                 </div>
 
                 <div
-                  className={`rounded-xl p-3 border text-center transition-colors ${
+                  className={`rounded-xl p-3 text-center transition-colors ${
                     heroBurstCount > 0
-                      ? 'bg-[#1D4ED8]/35 border-[#FACC15]/70'
-                      : 'bg-white/5 border-blue-400/20'
+                      ? 'gradient-card-gold'
+                      : 'gradient-card-subtle'
                   }`}
                 >
                   <Building2 className="w-4 h-4 text-[#FACC15] mx-auto mb-1" aria-hidden="true" />
-                  <p className="text-[11px] font-bold text-white">Buku 2</p>
+                  <p className="text-[11px] font-bold text-[#E2EEFF]">Buku 2</p>
                   <p className="text-[10px] text-blue-200">Pemilik Aset</p>
                 </div>
 
                 <div
-                  className={`rounded-xl p-3 border text-center transition-colors ${
+                  className={`rounded-xl p-3 text-center transition-colors ${
                     heroBurstCount > 0
-                      ? 'bg-[#1D4ED8]/35 border-[#FACC15]/70'
-                      : 'bg-white/5 border-blue-400/20'
+                      ? 'gradient-card-gold'
+                      : 'gradient-card-subtle'
                   }`}
                 >
                   <Store className="w-4 h-4 text-[#FACC15] mx-auto mb-1" aria-hidden="true" />
-                  <p className="text-[11px] font-bold text-white">Buku 3</p>
+                  <p className="text-[11px] font-bold text-[#E2EEFF]">Buku 3</p>
                   <p className="text-[10px] text-blue-200">Koperasi Desa</p>
                 </div>
               </div>
@@ -200,83 +198,91 @@ export function BerandaPublicPage({
       </section>
 
       {/* b. Tiga Kartu Angka Resmi */}
-      <section className="py-12 bg-[#F4F8FF] dark:bg-slate-950">
+      <section className="py-12 bg-white dark:bg-[#04142E]">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 flex flex-col gap-4">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <article className="bg-white dark:bg-slate-900 border border-blue-200/80 dark:border-blue-900 rounded-2xl p-6 shadow-sm flex flex-col gap-2">
+            <article className="gradient-card rounded-2xl p-6 shadow-lg flex flex-col gap-2 transition-transform duration-200 hover:-translate-y-0.5">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-3xl font-bold text-[#1D4ED8] dark:text-[#FACC15] tabular-nums">
-                  30.725
+                <span className="font-mono text-3xl font-bold text-[#FACC15]">
+                  <AnimatedNumber value={30725} duration={1100} />
                 </span>
-                <span className="w-10 h-10 rounded-xl bg-[#FACC15]/20 flex items-center justify-center">
-                  <Store className="w-5 h-5 text-[#B45309] dark:text-[#FACC15]" aria-hidden="true" />
+                <span className="w-10 h-10 rounded-xl bg-[#FACC15]/15 border border-[#FACC15]/35 flex items-center justify-center">
+                  <Store className="w-5 h-5 text-[#FACC15]" aria-hidden="true" />
                 </span>
               </div>
-              <p className="text-sm text-slate-700 dark:text-slate-300">
+              <p className="text-sm text-blue-100">
                 gerai rampung dibangun (23 Nov 2026)
               </p>
             </article>
 
-            <article className="bg-white dark:bg-slate-900 border border-blue-200/80 dark:border-blue-900 rounded-2xl p-6 shadow-sm flex flex-col gap-2">
+            <article className="gradient-card rounded-2xl p-6 shadow-lg flex flex-col gap-2 transition-transform duration-200 hover:-translate-y-0.5">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-3xl font-bold text-[#1D4ED8] dark:text-[#FACC15] tabular-nums">
-                  2.589
+                <span className="font-mono text-3xl font-bold text-[#7DD3FC]">
+                  <AnimatedNumber value={2589} duration={1050} />
                 </span>
-                <span className="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-900/60 flex items-center justify-center">
-                  <ReceiptText className="w-5 h-5 text-[#1D4ED8] dark:text-blue-300" aria-hidden="true" />
+                <span className="w-10 h-10 rounded-xl bg-sky-400/15 border border-sky-400/35 flex items-center justify-center">
+                  <ReceiptText className="w-5 h-5 text-[#7DD3FC]" aria-hidden="true" />
                 </span>
               </div>
-              <p className="text-sm text-slate-700 dark:text-slate-300">
-                tercatat bertransaksi (8,43%)
+              <p className="text-sm text-blue-100">
+                tercatat bertransaksi (<AnimatedNumber value={8.43} decimals={2} suffix="%" duration={1000} className="font-mono font-semibold text-[#FACC15]" />)
               </p>
             </article>
 
-            <article className="bg-white dark:bg-slate-900 border border-blue-200/80 dark:border-blue-900 rounded-2xl p-6 shadow-sm flex flex-col gap-2">
+            <article className="gradient-card rounded-2xl p-6 shadow-lg flex flex-col gap-2 transition-transform duration-200 hover:-translate-y-0.5">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-3xl font-bold text-[#1D4ED8] dark:text-[#FACC15] tabular-nums">
-                  58,03%
+                <span className="font-mono text-3xl font-bold text-[#FACC15]">
+                  <AnimatedNumber value={58.03} decimals={2} suffix="%" duration={1150} />
                 </span>
-                <span className="w-10 h-10 rounded-xl bg-[#FACC15]/20 flex items-center justify-center">
-                  <Landmark className="w-5 h-5 text-[#B45309] dark:text-[#FACC15]" aria-hidden="true" />
+                <span className="w-10 h-10 rounded-xl bg-[#FACC15]/15 border border-[#FACC15]/35 flex items-center justify-center">
+                  <Landmark className="w-5 h-5 text-[#FACC15]" aria-hidden="true" />
                 </span>
               </div>
-              <p className="text-sm text-slate-700 dark:text-slate-300">
-                pagu Dana Desa 2026 untuk dukungan KDMP (Rp34,57 triliun)
+              <p className="text-sm text-blue-100">
+                pagu Dana Desa 2026 untuk dukungan KDMP (<AnimatedNumber value={34.57} decimals={2} prefix="Rp" suffix=" triliun" duration={1150} className="font-mono font-semibold text-[#7DD3FC]" />)
               </p>
             </article>
           </div>
 
-          <p className="text-xs text-slate-600 dark:text-slate-400 flex items-start sm:items-center gap-1.5">
+          <p className="text-xs text-slate-600 dark:text-blue-200/80 flex items-start sm:items-center gap-1.5">
             <Info className="w-4 h-4 shrink-0 mt-0.5 sm:mt-0 text-[#1D4ED8] dark:text-[#FACC15]" aria-hidden="true" />
             <span>
-              Catatan: status operasi Mei (1.061 diresmikan) dan November (2.589 bertransaksi) berbeda definisi, tidak dibandingkan sebagai tren.
+              Catatan: status operasi Mei (<AnimatedNumber value={1061} duration={800} className="font-mono" /> diresmikan) dan November (<AnimatedNumber value={2589} duration={800} className="font-mono" /> bertransaksi) berbeda definisi, tidak dibandingkan sebagai tren.
             </span>
           </p>
         </div>
       </section>
 
       {/* c. Mengapa penting */}
-      <section className="py-12 bg-white dark:bg-slate-900 border-y border-blue-100 dark:border-blue-900/60">
+      <section className="py-12 bg-white dark:bg-[#04142E] border-y border-slate-200 dark:border-blue-900/60">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-6 bg-[#F4F8FF] dark:bg-slate-800/50 border border-blue-200 dark:border-blue-900 rounded-2xl p-6 shadow-sm">
-            <h2 className="text-sm font-bold text-[#0B2A4A] dark:text-white mb-4">
+          <div className="lg:col-span-6 gradient-card rounded-2xl p-6 shadow-lg">
+            <h2 className="text-sm font-bold text-[#E2EEFF] mb-4">
               Perkembangan Gerai Rampung Dibangun (2026)
             </h2>
             <div className="h-56 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={GROWTH_DATA} margin={{ top: 10, right: 12, left: 0, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#CBD5E1" vertical={false} />
-                  <XAxis dataKey="tahap" tick={{ fontSize: 12 }} />
-                  <YAxis tick={{ fontSize: 11 }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(56, 189, 248, 0.16)" vertical={false} />
+                  <XAxis dataKey="tahap" tick={{ fontSize: 12, fill: '#93C5FD' }} axisLine={{ stroke: '#1E4976' }} tickLine={false} />
+                  <YAxis tick={{ fontSize: 11, fill: '#93C5FD' }} axisLine={{ stroke: '#1E4976' }} tickLine={false} />
                   <Tooltip
                     formatter={(val) => [
                       `${Number(val ?? 0).toLocaleString('id-ID')} gerai`,
                       'Gerai rampung',
                     ]}
+                    contentStyle={{
+                      backgroundColor: '#04142E',
+                      borderColor: '#1E4976',
+                      borderRadius: '12px',
+                      color: '#E2EEFF',
+                      fontSize: '12px',
+                    }}
+                    itemStyle={{ color: '#FACC15' }}
                   />
                   <Bar dataKey="gerai" radius={[8, 8, 0, 0]}>
                     {GROWTH_DATA.map((_, idx) => (
-                      <Cell key={idx} fill={idx === 3 ? '#F59E0B' : '#1D4ED8'} />
+                      <Cell key={idx} fill={idx === 3 ? '#FACC15' : '#38BDF8'} />
                     ))}
                   </Bar>
                 </BarChart>
@@ -288,10 +294,10 @@ export function BerandaPublicPage({
             <span className="text-xs font-bold uppercase tracking-wider text-[#1D4ED8] dark:text-[#FACC15]">
               Urgensi Pengendalian
             </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#0B1C30] dark:text-white">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#0B1C30] dark:text-[#E2EEFF]">
               Mengapa penting
             </h2>
-            <p className="text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+            <p className="text-base text-slate-600 dark:text-blue-100 leading-relaxed">
               Gerai baru rampung wajar belum bertransaksi, dan pemerintah membingkai kendalanya sebagai pasokan barang subsidi dari BUMN. Namun pembayaran cicilan belum disyaratkan pada gerai yang terbukti berfungsi. Celah itu yang dapat ditutup akuntansi.
             </p>
           </div>
@@ -299,14 +305,14 @@ export function BerandaPublicPage({
       </section>
 
       {/* d. Diagram Satu gerai hidup di tiga buku */}
-      <section className="py-12 bg-[#F4F8FF] dark:bg-slate-950">
+      <section className="py-12 bg-white dark:bg-[#04142E]">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 flex flex-col gap-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h2 className="text-2xl font-bold text-[#0B1C30] dark:text-white">
+              <h2 className="text-2xl font-bold text-[#0B1C30] dark:text-[#E2EEFF]">
                 Satu gerai hidup di tiga buku
               </h2>
-              <p className="text-sm text-slate-600 dark:text-slate-400">
+              <p className="text-sm text-slate-600 dark:text-blue-200/85">
                 Bandingkan kondisi tanpa kunci rekonsiliasi dengan kondisi setelah aturan SATU-BUKU diterapkan.
               </p>
             </div>
@@ -314,76 +320,70 @@ export function BerandaPublicPage({
             <div
               role="tablist"
               aria-label="Toggle diagram tiga buku"
-              className="inline-flex p-1 rounded-xl bg-blue-100/80 dark:bg-slate-800 border border-blue-200 dark:border-blue-800"
+              className="inline-flex items-center gap-2 p-1.5 rounded-2xl gradient-card-subtle"
             >
-              <button
+              <GradientButton
                 type="button"
                 role="tab"
+                size="sm"
+                variant={diagramMode === 'sebelum' ? 'variant' : 'secondary'}
                 aria-selected={diagramMode === 'sebelum'}
                 onClick={() => setDiagramMode('sebelum')}
-                className={`px-4 py-1.5 rounded-lg text-sm font-semibold cursor-pointer transition-colors ${
-                  diagramMode === 'sebelum'
-                    ? 'bg-[#0B2A4A] text-[#FACC15] shadow-sm'
-                    : 'text-slate-700 dark:text-slate-300'
-                }`}
               >
                 Sebelum
-              </button>
-              <button
+              </GradientButton>
+              <GradientButton
                 type="button"
                 role="tab"
+                size="sm"
+                variant={diagramMode === 'sesudah' ? 'variant' : 'secondary'}
                 aria-selected={diagramMode === 'sesudah'}
                 onClick={() => setDiagramMode('sesudah')}
-                className={`px-4 py-1.5 rounded-lg text-sm font-semibold cursor-pointer transition-colors ${
-                  diagramMode === 'sesudah'
-                    ? 'bg-[#0B2A4A] text-[#FACC15] shadow-sm'
-                    : 'text-slate-700 dark:text-slate-300'
-                }`}
               >
                 Sesudah
-              </button>
+              </GradientButton>
             </div>
           </div>
 
           {diagramMode === 'sebelum' ? (
-            <div className="bg-white dark:bg-slate-900 border border-blue-200/80 dark:border-slate-800 rounded-2xl p-6 shadow-sm flex flex-col items-center gap-6">
-              <div className="px-6 py-4 rounded-2xl border-2 border-[#D64545]/50 bg-[#D64545]/10 text-center">
-                <p className="font-semibold text-[#0B1C30] dark:text-white">
-                  1 gerai, plafon kredit Rp3 miliar
+            <div className="gradient-card rounded-2xl p-6 shadow-lg flex flex-col items-center gap-6">
+              <div className="px-6 py-4 rounded-2xl gradient-card-danger text-center">
+                <p className="font-semibold text-[#FEE2E2]">
+                  <AnimatedNumber value={1} duration={400} /> gerai, plafon kredit Rp<AnimatedNumber value={3} duration={600} /> miliar
                 </p>
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#B12A2E] dark:text-red-300 mt-1">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-red-300 mt-1">
                   <LockOpen className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>tanpa kunci rekonsiliasi</span>
                 </span>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full">
-                <article className="rounded-2xl border border-[#D64545]/40 bg-[#F8FAFC] dark:bg-slate-800/50 p-5">
-                  <span className="text-xs font-semibold text-[#B12A2E] dark:text-red-300">Buku 1</span>
-                  <h3 className="font-bold text-[#0B1C30] dark:text-white mt-1">Agrinas &amp; bank</h3>
-                  <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
+                <article className="rounded-2xl gradient-card-danger p-5">
+                  <span className="text-xs font-semibold text-red-300">Buku 1</span>
+                  <h3 className="font-bold text-[#E2EEFF] mt-1">Agrinas &amp; bank</h3>
+                  <p className="text-sm text-blue-100/90 mt-1">
                     Utang kredit dicatat dan ditagih berdasarkan dokumen serah terima.
                   </p>
                 </article>
-                <article className="rounded-2xl border border-[#D64545]/40 bg-[#F8FAFC] dark:bg-slate-800/50 p-5">
-                  <span className="text-xs font-semibold text-[#B12A2E] dark:text-red-300">Buku 2</span>
-                  <h3 className="font-bold text-[#0B1C30] dark:text-white mt-1">Pemilik aset</h3>
-                  <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
+                <article className="rounded-2xl gradient-card-danger p-5">
+                  <span className="text-xs font-semibold text-red-300">Buku 2</span>
+                  <h3 className="font-bold text-[#E2EEFF] mt-1">Pemilik aset</h3>
+                  <p className="text-sm text-blue-100/90 mt-1">
                     Nilai perolehan belum jelas dasar pengakuannya di buku desa/daerah.
                   </p>
                 </article>
-                <article className="rounded-2xl border border-[#D64545]/40 bg-[#F8FAFC] dark:bg-slate-800/50 p-5">
-                  <span className="text-xs font-semibold text-[#B12A2E] dark:text-red-300">Buku 3</span>
-                  <h3 className="font-bold text-[#0B1C30] dark:text-white mt-1">Koperasi</h3>
-                  <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
+                <article className="rounded-2xl gradient-card-danger p-5">
+                  <span className="text-xs font-semibold text-red-300">Buku 3</span>
+                  <h3 className="font-bold text-[#E2EEFF] mt-1">Koperasi</h3>
+                  <p className="text-sm text-blue-100/90 mt-1">
                     Gedung digunakan tanpa dasar pencatatan dan kontrak pemanfaatan yang baku.
                   </p>
                 </article>
               </div>
             </div>
           ) : (
-            <div className="bg-white dark:bg-slate-900 border border-[#1D4ED8]/40 rounded-2xl p-6 shadow-sm flex flex-col items-center gap-6">
-              <div className="px-6 py-4 rounded-2xl border-2 border-[#FACC15] bg-[#0B2A4A] text-white text-center shadow-md">
+            <div className="gradient-card rounded-2xl p-6 shadow-lg flex flex-col items-center gap-6">
+              <div className="px-6 py-4 rounded-2xl gradient-card-gold text-center shadow-md">
                 <div className="inline-flex items-center gap-2 font-bold text-[#FACC15]">
                   <Lock className="w-4 h-4" aria-hidden="true" />
                   <span>Satu nomor aset</span>
@@ -394,30 +394,30 @@ export function BerandaPublicPage({
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full">
-                <article className="rounded-2xl border border-blue-200 dark:border-blue-800 bg-[#F4F8FF] dark:bg-slate-800/50 p-5">
-                  <span className="text-xs font-semibold text-[#1D4ED8] dark:text-[#FACC15]">
+                <article className="rounded-2xl gradient-card-subtle p-5">
+                  <span className="text-xs font-semibold text-[#FACC15]">
                     Tersinkron · Buku 1
                   </span>
-                  <h3 className="font-bold text-[#0B1C30] dark:text-white mt-1">Agrinas &amp; bank</h3>
-                  <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
+                  <h3 className="font-bold text-[#E2EEFF] mt-1">Agrinas &amp; bank</h3>
+                  <p className="text-sm text-blue-100/90 mt-1">
                     KPA BUN merekomendasikan pemotongan hanya bila empat bukti berstatus Cocok.
                   </p>
                 </article>
-                <article className="rounded-2xl border border-blue-200 dark:border-blue-800 bg-[#F4F8FF] dark:bg-slate-800/50 p-5">
-                  <span className="text-xs font-semibold text-[#1D4ED8] dark:text-[#FACC15]">
+                <article className="rounded-2xl gradient-card-subtle p-5">
+                  <span className="text-xs font-semibold text-[#FACC15]">
                     Tersinkron · Buku 2
                   </span>
-                  <h3 className="font-bold text-[#0B1C30] dark:text-white mt-1">Pemilik aset</h3>
-                  <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
+                  <h3 className="font-bold text-[#E2EEFF] mt-1">Pemilik aset</h3>
+                  <p className="text-sm text-blue-100/90 mt-1">
                     Aset tetap dicatat sebesar biaya perolehan pada BAST di Sipades/Siskeudes.
                   </p>
                 </article>
-                <article className="rounded-2xl border border-blue-200 dark:border-blue-800 bg-[#F4F8FF] dark:bg-slate-800/50 p-5">
-                  <span className="text-xs font-semibold text-[#1D4ED8] dark:text-[#FACC15]">
+                <article className="rounded-2xl gradient-card-subtle p-5">
+                  <span className="text-xs font-semibold text-[#FACC15]">
                     Tersinkron · Buku 3
                   </span>
-                  <h3 className="font-bold text-[#0B1C30] dark:text-white mt-1">Koperasi</h3>
-                  <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
+                  <h3 className="font-bold text-[#E2EEFF] mt-1">Koperasi</h3>
+                  <p className="text-sm text-blue-100/90 mt-1">
                     Kontrak pemanfaatan ditandatangani dan laporan operasi ditautkan ke jejak pihak ketiga.
                   </p>
                 </article>
@@ -428,22 +428,26 @@ export function BerandaPublicPage({
       </section>
 
       {/* e. Konsep (#konsep) */}
-      <section id="konsep" className="scroll-mt-20 py-14 bg-white dark:bg-slate-900 border-t border-blue-100 dark:border-blue-900/60">
+      <section id="konsep" className="scroll-mt-20 py-14 bg-white dark:bg-[#04142E] border-t border-slate-200 dark:border-blue-900/60">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 flex flex-col gap-12">
           {/* Lima Akar Masalah */}
           <div className="flex flex-col gap-4">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
-                <h2 className="text-2xl font-bold text-[#0B1C30] dark:text-white">
+                <h2 className="text-2xl font-bold text-[#0B1C30] dark:text-[#E2EEFF]">
                   Lima akar masalah
                 </h2>
-                <p className="text-sm text-slate-600 dark:text-slate-400">
+                <p className="text-sm text-slate-600 dark:text-blue-200/85">
                   Diagnosis akuntansi atas tata kelola pencatatan dan otorisasi gerai KDMP.
                 </p>
               </div>
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-[#FACC15]/60 text-amber-900 dark:text-amber-200 text-xs">
-                <Info className="w-4 h-4 shrink-0 text-[#B45309] dark:text-[#FACC15]" aria-hidden="true" />
-                <span>77 dari 364 kasus korupsi sektor desa (ICW 2024) · Ombudsman meninjau 14 gerai di enam daerah.</span>
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl gradient-card-amber text-xs">
+                <Info className="w-4 h-4 shrink-0 text-[#FACC15]" aria-hidden="true" />
+                <span>
+                  <AnimatedNumber value={77} duration={800} className="font-mono font-bold text-[#FACC15]" /> dari{' '}
+                  <AnimatedNumber value={364} duration={900} className="font-mono font-bold text-[#FACC15]" /> kasus korupsi sektor desa (ICW 2024) · Ombudsman meninjau{' '}
+                  <AnimatedNumber value={14} duration={700} className="font-mono font-bold text-[#FACC15]" /> gerai di enam daerah.
+                </span>
               </div>
             </div>
 
@@ -451,13 +455,13 @@ export function BerandaPublicPage({
               {LIMA_AKAR.map((akar) => (
                 <article
                   key={akar.id}
-                  className="bg-[#F4F8FF] dark:bg-slate-800/50 border border-blue-200 dark:border-blue-900 rounded-2xl p-4 flex flex-col gap-2"
+                  className="gradient-card rounded-2xl p-4 flex flex-col gap-2"
                 >
-                  <span className="font-mono text-xs font-bold text-[#1D4ED8] dark:text-[#FACC15]">
+                  <span className="font-mono text-xs font-bold text-[#FACC15]">
                     {akar.id} · Akar Masalah
                   </span>
-                  <h3 className="font-bold text-sm text-[#0B1C30] dark:text-white">{akar.judul}</h3>
-                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">{akar.deskripsi}</p>
+                  <h3 className="font-bold text-sm text-[#E2EEFF]">{akar.judul}</h3>
+                  <p className="text-xs text-blue-100/85 leading-relaxed">{akar.deskripsi}</p>
                 </article>
               ))}
             </div>
@@ -465,51 +469,49 @@ export function BerandaPublicPage({
 
           {/* Lima Pilar sebagai Tab */}
           <div className="flex flex-col gap-4">
-            <h2 className="text-2xl font-bold text-[#0B1C30] dark:text-white">Lima pilar SATU-BUKU</h2>
+            <h2 className="text-2xl font-bold text-[#0B1C30] dark:text-[#E2EEFF]">Lima pilar SATU-BUKU</h2>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
               <div role="tablist" aria-label="Lima pilar" className="lg:col-span-4 flex flex-col gap-2">
                 {LIMA_PILAR.map((pilar, idx) => (
-                  <button
+                  <GradientButton
                     key={pilar.id}
                     type="button"
                     role="tab"
+                    size="md"
+                    variant={activePilar === idx ? 'variant' : 'secondary'}
                     aria-selected={activePilar === idx}
                     onClick={() => setActivePilar(idx)}
-                    className={`text-left px-4 py-3 rounded-xl border text-sm font-semibold cursor-pointer transition-colors ${
-                      activePilar === idx
-                        ? 'bg-[#0B2A4A] text-[#FACC15] border-[#FACC15] shadow-sm'
-                        : 'bg-[#F4F8FF] dark:bg-slate-800/50 text-slate-700 dark:text-slate-200 border-blue-200 dark:border-slate-700 hover:bg-blue-100/70 dark:hover:bg-slate-800'
-                    }`}
+                    className="w-full justify-start text-left whitespace-normal py-3"
                   >
                     {pilar.judul}
-                  </button>
+                  </GradientButton>
                 ))}
               </div>
 
-              <div className="lg:col-span-8 bg-[#F4F8FF] dark:bg-slate-800/50 border border-blue-200 dark:border-blue-900 rounded-2xl p-6 flex flex-col gap-4">
+              <div className="lg:col-span-8 gradient-card rounded-2xl p-6 flex flex-col gap-4 shadow-lg">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="text-lg font-bold text-[#0B1C30] dark:text-white">
+                  <h3 className="text-lg font-bold text-[#E2EEFF]">
                     {selectedPilar.judul}
                   </h3>
-                  <span className="font-mono text-xs font-bold text-[#1D4ED8] dark:text-[#FACC15]">
+                  <span className="font-mono text-xs font-bold text-[#FACC15]">
                     Menjawab {selectedPilar.akar}
                   </span>
                 </div>
-                <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                <p className="text-sm text-blue-100 leading-relaxed">
                   {selectedPilar.uraian}
                 </p>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3 border-t border-blue-200 dark:border-slate-700 text-xs">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3 border-t border-blue-400/25 text-xs">
                   <div>
-                    <p className="text-slate-500 dark:text-slate-400 font-semibold">Sistem terkait</p>
-                    <p className="text-[#0B1C30] dark:text-slate-100 mt-0.5">{selectedPilar.sistem}</p>
+                    <p className="text-[#7DD3FC] font-semibold">Sistem terkait</p>
+                    <p className="text-[#E2EEFF] mt-0.5">{selectedPilar.sistem}</p>
                   </div>
                   <div>
-                    <p className="text-slate-500 dark:text-slate-400 font-semibold">Indikator</p>
-                    <p className="text-[#0B1C30] dark:text-slate-100 mt-0.5">{selectedPilar.indikator}</p>
+                    <p className="text-[#7DD3FC] font-semibold">Indikator</p>
+                    <p className="text-[#E2EEFF] mt-0.5">{selectedPilar.indikator}</p>
                   </div>
                   <div>
-                    <p className="text-slate-500 dark:text-slate-400 font-semibold">Penanggung jawab</p>
-                    <p className="text-[#0B1C30] dark:text-slate-100 mt-0.5">{selectedPilar.pj}</p>
+                    <p className="text-[#7DD3FC] font-semibold">Penanggung jawab</p>
+                    <p className="text-[#E2EEFF] mt-0.5">{selectedPilar.pj}</p>
                   </div>
                 </div>
               </div>
@@ -518,25 +520,25 @@ export function BerandaPublicPage({
 
           {/* Stepper 6 Langkah Mekanisme */}
           <div className="flex flex-col gap-4">
-            <h2 className="text-2xl font-bold text-[#0B1C30] dark:text-white">
+            <h2 className="text-2xl font-bold text-[#0B1C30] dark:text-[#E2EEFF]">
               Enam langkah mekanisme
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {ENAM_LANGKAH_MEKANISME.map((step) => (
                 <article
                   key={step.langkah}
-                  className="bg-[#F4F8FF] dark:bg-slate-800/50 border border-blue-200 dark:border-blue-900 rounded-2xl p-5 flex flex-col gap-2"
+                  className="gradient-card rounded-2xl p-5 flex flex-col gap-2"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-bold text-[#1D4ED8] dark:text-[#FACC15]">
-                      Langkah {step.langkah}
+                    <span className="font-mono text-xs font-bold text-[#FACC15]">
+                      Langkah <AnimatedNumber value={step.langkah} duration={500} />
                     </span>
-                    <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                    <span className="text-[11px] font-medium text-sky-300">
                       {step.aktor}
                     </span>
                   </div>
-                  <h3 className="font-bold text-sm text-[#0B1C30] dark:text-white">{step.judul}</h3>
-                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                  <h3 className="font-bold text-sm text-[#E2EEFF]">{step.judul}</h3>
+                  <p className="text-xs text-blue-100/85 leading-relaxed">
                     {step.ringkas}
                   </p>
                 </article>
@@ -546,13 +548,13 @@ export function BerandaPublicPage({
 
           {/* Bukan Hal Baru vs Yang Baru */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <article className="bg-[#F4F8FF] dark:bg-slate-800/50 border border-blue-200 dark:border-slate-700 rounded-2xl p-6">
-              <h3 className="text-lg font-bold text-[#0B1C30] dark:text-white">Bukan hal baru</h3>
-              <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+            <article className="gradient-card rounded-2xl p-6">
+              <h3 className="text-lg font-bold text-[#E2EEFF]">Bukan hal baru</h3>
+              <p className="text-sm text-blue-100/90 mt-2 leading-relaxed">
                 Pencocokan dokumen lazim dalam pengendalian pembayaran di sektor publik maupun komersial.
               </p>
             </article>
-            <article className="bg-[#0B2A4A] text-white border-2 border-[#FACC15] rounded-2xl p-6 shadow-sm">
+            <article className="gradient-card-gold rounded-2xl p-6 shadow-md">
               <h3 className="text-lg font-bold text-[#FACC15]">Yang baru</h3>
               <p className="text-sm text-blue-100 mt-2 leading-relaxed">
                 Aturan keputusan yang mengikat empat sistem yang sudah ada pada transfer Dana Desa ditambah peringkat bukti operasi dari sumber independen.
@@ -562,7 +564,7 @@ export function BerandaPublicPage({
 
           {/* 3 Accordion Keberatan */}
           <div className="flex flex-col gap-3">
-            <h2 className="text-2xl font-bold text-[#0B1C30] dark:text-white">
+            <h2 className="text-2xl font-bold text-[#0B1C30] dark:text-[#E2EEFF]">
               Pertanyaan &amp; keberatan utama
             </h2>
             {KEBERATAN_ITEMS.map((item, idx) => {
@@ -570,7 +572,7 @@ export function BerandaPublicPage({
               return (
                 <div
                   key={item.q}
-                  className="bg-[#F4F8FF] dark:bg-slate-800/50 border border-blue-200 dark:border-blue-900 rounded-2xl overflow-hidden"
+                  className="gradient-card rounded-2xl overflow-hidden"
                 >
                   <button
                     type="button"
@@ -578,17 +580,17 @@ export function BerandaPublicPage({
                     onClick={() => setOpenAcc(open ? null : idx)}
                     className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left cursor-pointer"
                   >
-                    <span className="text-sm font-semibold text-[#0B1C30] dark:text-white">
+                    <span className="text-sm font-semibold text-[#E2EEFF]">
                       {item.q}
                     </span>
                     {open ? (
-                      <ChevronUp className="w-4 h-4 shrink-0 text-[#1D4ED8] dark:text-[#FACC15]" />
+                      <ChevronUp className="w-4 h-4 shrink-0 text-[#FACC15]" />
                     ) : (
-                      <ChevronDown className="w-4 h-4 shrink-0 text-slate-500" />
+                      <ChevronDown className="w-4 h-4 shrink-0 text-sky-300" />
                     )}
                   </button>
                   {open && (
-                    <div className="px-5 pb-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    <div className="px-5 pb-4 text-sm text-blue-100/90 leading-relaxed">
                       {item.a}
                     </div>
                   )}
@@ -600,52 +602,54 @@ export function BerandaPublicPage({
       </section>
 
       {/* f. Dampak bagi warga desa + Pita CTA */}
-      <section className="py-12 bg-[#F4F8FF] dark:bg-slate-950 border-t border-blue-100 dark:border-blue-900/60">
+      <section className="py-12 bg-white dark:bg-[#04142E] border-t border-slate-200 dark:border-blue-900/60">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 flex flex-col gap-8">
-          <article className="bg-white dark:bg-slate-900 border border-blue-200 dark:border-blue-900 rounded-2xl p-6 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <article className="gradient-card-teal rounded-2xl p-6 shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="flex flex-col gap-2 max-w-3xl">
-              <div className="inline-flex items-center gap-2 text-[#1D4ED8] dark:text-[#FACC15]">
+              <div className="inline-flex items-center gap-2 text-[#FACC15]">
                 <Users className="w-5 h-5" aria-hidden="true" />
-                <h2 className="text-lg font-bold text-[#0B1C30] dark:text-white">
+                <h2 className="text-lg font-bold text-[#E2EEFF]">
                   Dampak bagi warga desa
                 </h2>
               </div>
-              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              <p className="text-sm text-blue-100 leading-relaxed">
                 Aturan ini berpotensi mencegah pemotongan Dana Desa sebelum gerai berfungsi, berpotensi menjaga likuiditas belanja prioritas desa, dan berpotensi memperkuat pengawasan partisipatif warga melalui pengumuman status rekonsiliasi di tingkat desa.
               </p>
             </div>
-            <a
-              href="#/status"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigateHash('#/status');
-              }}
-              className="px-4 py-2.5 rounded-xl border border-blue-300 dark:border-blue-700 text-sm font-semibold text-[#1D4ED8] dark:text-[#FACC15] hover:bg-blue-50 dark:hover:bg-slate-800 whitespace-nowrap shrink-0"
-            >
-              Cek Status Gerai
-            </a>
+            <GradientButton asChild variant="default" size="md" className="shrink-0">
+              <a
+                href="#/status"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigateHash('#/status');
+                }}
+              >
+                Cek Status Gerai
+              </a>
+            </GradientButton>
           </article>
 
-          <div className="rounded-2xl bg-gradient-to-r from-[#04142E] via-[#0B2A4A] to-[#1D4ED8] text-white p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border border-[#FACC15]/40 shadow-lg">
+          <div className="rounded-2xl gradient-card-gold p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-lg">
             <div className="flex flex-col gap-1">
-              <h2 className="text-2xl sm:text-3xl font-bold">
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#E2EEFF]">
                 Cocok dulu, <span className="text-[#FACC15]">baru potong.</span>
               </h2>
               <p className="text-sm text-blue-100">
                 Uji simulasi antarperan, rekonsiliasi tiga buku, dan jejak audit berantai hash secara langsung.
               </p>
             </div>
-            <a
-              href="#/masuk"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigateHash('#/masuk');
-              }}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#FACC15] hover:bg-[#FDE047] text-[#061B3A] text-sm font-bold transition-colors whitespace-nowrap shrink-0"
-            >
-              <span>Masuk Portal Demo</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </a>
+            <GradientButton asChild variant="variant" size="default" className="shrink-0">
+              <a
+                href="#/masuk"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigateHash('#/masuk');
+                }}
+              >
+                <span>Masuk Portal Demo</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </a>
+            </GradientButton>
           </div>
         </div>
       </section>

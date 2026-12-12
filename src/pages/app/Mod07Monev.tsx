@@ -3,12 +3,14 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
+  Cell,
   ResponsiveContainer,
   Tooltip,
   XAxis,
   YAxis,
 } from 'recharts';
 import { IllustrativeBadge } from '../../components/StatusBadge';
+import { AnimatedNumber } from '../../components/ui/animated-number';
 import { useApp } from '../../context/AppContext';
 import {
   computeSelisihPersen,
@@ -74,45 +76,17 @@ export function Mod07Monev() {
     { label: 'Reviu ≤30h', nilai: pctHighRiskTimely },
   ];
 
-  const indicators = [
-    {
-      judul: '% pemotongan didahului empat bukti cocok',
-      nilai: `${pctPotongCocok}%`,
-      catatan: `${recommendedCount} draf telah direkomendasikan dari ${draftList.length} berkas`,
-    },
-    {
-      judul: '% gerai berbukti operasi A atau B',
-      nilai: `${pctAB}%`,
-      catatan: `${abCount} dari ${total} gerai memiliki jejak pihak ketiga`,
-    },
-    {
-      judul: 'Selisih nilai BAST vs catatan desa (rata-rata)',
-      nilai: `${avgSelisih}%`,
-      catatan: 'Semakin rendah semakin sinkron antar-buku',
-    },
-    {
-      judul: '% gerai beroperasi saat cicilan pertama',
-      nilai: `${pctBeroperasi}%`,
-      catatan: 'Gerai dengan masa berjalan ≥ 6 bulan yang memiliki bukti operasi',
-    },
-    {
-      judul: '% gerai berskor tinggi direviu ≤ 30 hari',
-      nilai: `${pctHighRiskTimely}%`,
-      catatan: `${highRiskReviewedTimely} dari ${highRiskList.length} gerai prioritas ditangani tepat waktu`,
-    },
-  ];
-
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 flex-wrap">
-            <h1 className="text-2xl font-bold text-[#0B1C30] dark:text-white">
+            <h1 className="text-2xl font-bold text-[#0B1C30] dark:text-[#E2EEFF]">
               Monitoring &amp; Evaluasi
             </h1>
             <IllustrativeBadge />
           </div>
-          <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
+          <p className="text-sm text-slate-600 dark:text-blue-200/85 mt-1">
             Lima indikator kinerja lintas-pilar yang dihitung dinamis dari kondisi gerai dan draf rekomendasi saat ini.
           </p>
         </div>
@@ -120,28 +94,76 @@ export function Mod07Monev() {
 
       {/* 5 Indicator Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-        {indicators.map((ind) => (
-          <div
-            key={ind.judul}
-            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm flex flex-col justify-between gap-2"
-          >
-            <p className="text-xs font-semibold text-slate-600 dark:text-slate-300 leading-snug">
-              {ind.judul}
-            </p>
-            <p className="font-mono text-3xl font-bold text-[#0B2A4A] dark:text-blue-300">
-              {ind.nilai}
-            </p>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400">{ind.catatan}</p>
-          </div>
-        ))}
+        <div className="gradient-card rounded-2xl p-5 shadow-lg flex flex-col justify-between gap-2">
+          <p className="text-xs font-semibold text-blue-100 leading-snug">
+            % pemotongan didahului empat bukti cocok
+          </p>
+          <p className="font-mono text-3xl font-bold text-[#FACC15]">
+            <AnimatedNumber value={pctPotongCocok} suffix="%" duration={700} />
+          </p>
+          <p className="text-[11px] text-blue-200/80">
+            <AnimatedNumber value={recommendedCount} duration={500} className="font-mono text-[#7DD3FC]" /> draf telah direkomendasikan dari{' '}
+            <AnimatedNumber value={draftList.length} duration={500} className="font-mono text-[#7DD3FC]" /> berkas
+          </p>
+        </div>
+
+        <div className="gradient-card rounded-2xl p-5 shadow-lg flex flex-col justify-between gap-2">
+          <p className="text-xs font-semibold text-blue-100 leading-snug">
+            % gerai berbukti operasi A atau B
+          </p>
+          <p className="font-mono text-3xl font-bold text-[#7DD3FC]">
+            <AnimatedNumber value={pctAB} suffix="%" duration={700} />
+          </p>
+          <p className="text-[11px] text-blue-200/80">
+            <AnimatedNumber value={abCount} duration={500} className="font-mono text-[#FACC15]" /> dari{' '}
+            <AnimatedNumber value={total} duration={500} className="font-mono text-[#FACC15]" /> gerai memiliki jejak pihak ketiga
+          </p>
+        </div>
+
+        <div className="gradient-card rounded-2xl p-5 shadow-lg flex flex-col justify-between gap-2">
+          <p className="text-xs font-semibold text-blue-100 leading-snug">
+            Selisih nilai BAST vs catatan desa (rata-rata)
+          </p>
+          <p className="font-mono text-3xl font-bold text-[#4ADE80]">
+            <AnimatedNumber value={avgSelisih} decimals={2} suffix="%" duration={700} />
+          </p>
+          <p className="text-[11px] text-blue-200/80">
+            Semakin rendah semakin sinkron antar-buku
+          </p>
+        </div>
+
+        <div className="gradient-card rounded-2xl p-5 shadow-lg flex flex-col justify-between gap-2">
+          <p className="text-xs font-semibold text-blue-100 leading-snug">
+            % gerai beroperasi saat cicilan pertama
+          </p>
+          <p className="font-mono text-3xl font-bold text-[#FACC15]">
+            <AnimatedNumber value={pctBeroperasi} suffix="%" duration={700} />
+          </p>
+          <p className="text-[11px] text-blue-200/80">
+            Gerai dengan masa berjalan ≥ 6 bulan yang memiliki bukti operasi
+          </p>
+        </div>
+
+        <div className="gradient-card rounded-2xl p-5 shadow-lg flex flex-col justify-between gap-2">
+          <p className="text-xs font-semibold text-blue-100 leading-snug">
+            % gerai berskor tinggi direviu ≤ 30 hari
+          </p>
+          <p className="font-mono text-3xl font-bold text-[#7DD3FC]">
+            <AnimatedNumber value={pctHighRiskTimely} suffix="%" duration={700} />
+          </p>
+          <p className="text-[11px] text-blue-200/80">
+            <AnimatedNumber value={highRiskReviewedTimely} duration={500} className="font-mono text-[#FACC15]" /> dari{' '}
+            <AnimatedNumber value={highRiskList.length} duration={500} className="font-mono text-[#FACC15]" /> gerai prioritas ditangani tepat waktu
+          </p>
+        </div>
       </div>
 
       {/* Chart + Pilot Design */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <section className="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm flex flex-col gap-4">
+        <section className="lg:col-span-7 gradient-card rounded-2xl p-6 shadow-lg flex flex-col gap-4">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-base font-bold text-[#0B1C30] dark:text-white flex items-center gap-2">
-              <BarChart3 className="w-4 h-4 text-[#0E9F8E]" aria-hidden="true" />
+            <h2 className="text-base font-bold text-[#E2EEFF] flex items-center gap-2">
+              <BarChart3 className="w-4 h-4 text-[#FACC15]" aria-hidden="true" />
               <span>Capaian Indikator Persentase (Dinamis)</span>
             </h2>
             <IllustrativeBadge />
@@ -150,38 +172,49 @@ export function Mod07Monev() {
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData} margin={{ top: 10, right: 16, left: -10, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                <XAxis dataKey="label" tick={{ fontSize: 12 }} />
-                <YAxis domain={[0, 100]} tick={{ fontSize: 12 }} unit="%" />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(56, 189, 248, 0.16)" vertical={false} />
+                <XAxis dataKey="label" tick={{ fontSize: 12, fill: '#93C5FD' }} axisLine={{ stroke: '#1E4976' }} tickLine={false} />
+                <YAxis domain={[0, 100]} tick={{ fontSize: 12, fill: '#93C5FD' }} unit="%" axisLine={{ stroke: '#1E4976' }} tickLine={false} />
                 <Tooltip
                   formatter={(v) => [`${v ?? 0}%`, 'Capaian']}
-                  contentStyle={{ borderRadius: '12px', fontSize: '12px' }}
+                  contentStyle={{
+                    backgroundColor: '#04142E',
+                    borderColor: '#1E4976',
+                    borderRadius: '12px',
+                    color: '#E2EEFF',
+                    fontSize: '12px',
+                  }}
+                  itemStyle={{ color: '#FACC15' }}
                 />
-                <Bar dataKey="nilai" fill="#0E9F8E" radius={[8, 8, 0, 0]} maxBarSize={54} />
+                <Bar dataKey="nilai" radius={[8, 8, 0, 0]} maxBarSize={54}>
+                  {chartData.map((_, idx) => (
+                    <Cell key={idx} fill={idx % 2 === 0 ? '#38BDF8' : '#FACC15'} />
+                  ))}
+                </Bar>
               </BarChart>
             </ResponsiveContainer>
           </div>
         </section>
 
-        <section className="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm flex flex-col gap-4">
+        <section className="lg:col-span-5 gradient-card rounded-2xl p-6 shadow-lg flex flex-col gap-4">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-base font-bold text-[#0B1C30] dark:text-white flex items-center gap-2">
-              <FlaskConical className="w-4 h-4 text-[#0E9F8E]" aria-hidden="true" />
+            <h2 className="text-base font-bold text-[#E2EEFF] flex items-center gap-2">
+              <FlaskConical className="w-4 h-4 text-[#FACC15]" aria-hidden="true" />
               <span>Desain Uji Coba (Pilot)</span>
             </h2>
             <IllustrativeBadge />
           </div>
 
-          <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            Penerapan awal diusulkan pada <strong>satu kabupaten di Jawa Tengah dengan evaluasi beda-dalam-beda (difference-in-differences) terhadap kabupaten pembanding (ilustratif)</strong> sebelum diperluas secara nasional.
+          <p className="text-sm text-blue-100/90 leading-relaxed">
+            Penerapan awal diusulkan pada <strong className="text-[#FACC15]">satu kabupaten di Jawa Tengah dengan evaluasi beda-dalam-beda (difference-in-differences) terhadap kabupaten pembanding (ilustratif)</strong> sebelum diperluas secara nasional.
           </p>
 
-          <div className="rounded-xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 text-xs space-y-2">
-            <p className="font-bold text-[#0B1C30] dark:text-white flex items-center gap-1.5">
-              <Activity className="w-3.5 h-3.5 text-[#0E9F8E]" aria-hidden="true" />
+          <div className="rounded-xl gradient-card-subtle p-4 text-xs space-y-2">
+            <p className="font-bold text-[#7DD3FC] flex items-center gap-1.5">
+              <Activity className="w-3.5 h-3.5 text-[#FACC15]" aria-hidden="true" />
               <span>Parameter Pengukuran Pilot</span>
             </p>
-            <ul className="list-disc pl-4 space-y-1 text-slate-600 dark:text-slate-300">
+            <ul className="list-disc pl-4 space-y-1 text-blue-100/85">
               <li>Kelompok perlakuan: kabupaten uji coba SATU-BUKU.</li>
               <li>Kelompok pembanding: kabupaten berkarakteristik fiskal desa sebanding.</li>
               <li>Keluaran yang dibandingkan: ketepatan pencatatan BAST, kecepatan reviu risiko, dan porsi gerai beroperasi saat jatuh tempo cicilan pertama.</li>

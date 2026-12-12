@@ -24,6 +24,7 @@ import { AuditModal } from './AuditModal';
 import { SatuBukuLogo } from './SatuBukuLogo';
 import { SearchPalette } from './SearchPalette';
 import { StageBadge } from './StatusBadge';
+import { GradientButton } from './ui/gradient-button';
 
 const ROLE_TABS: UserRole[] = [
   'pusat',
@@ -101,28 +102,50 @@ export function AppShell({
   };
 
   const sidebarContent = (
-    <div className="relative h-full w-[288px] bg-gradient-to-b from-[#051324] via-[#09223E] to-[#061D2C] text-[#CBD8E8] border-r border-[#163A5E] flex flex-col overflow-hidden select-none">
-      {/* Dua blob blur samar sebagai hiasan */}
+    <div className="relative h-full w-[288px] bg-gradient-to-b from-[#041842] via-[#0B337A] to-[#061D4D] text-[#DCEBFF] border-r border-[#38BDF8]/35 flex flex-col overflow-hidden select-none shadow-[4px_0_28px_rgba(13,45,94,0.38)]">
+      {/* Futuristic Animated Cyber-Grid Overlay */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-16 -left-16 w-56 h-56 rounded-full bg-teal-500/10 blur-3xl"
+        className="pointer-events-none absolute inset-0 sidebar-futuristic-grid opacity-75"
+      />
+
+      {/* Animated Energy Orbs */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-14 -left-14 w-64 h-64 rounded-full bg-[#2563EB]/40 blur-3xl animate-sidebar-aurora"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-16 -right-16 w-60 h-60 rounded-full bg-blue-500/15 blur-3xl"
+        className="pointer-events-none absolute top-1/3 -right-20 w-56 h-56 rounded-full bg-[#06B6D4]/25 blur-3xl animate-sidebar-aurora-alt"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-16 -left-10 w-60 h-60 rounded-full bg-[#1D4ED8]/35 blur-3xl animate-sidebar-aurora"
+      />
+
+      {/* Vertical Right-Edge Laser Scan Beam */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 right-0 w-[2px] h-28 bg-gradient-to-b from-transparent via-[#38BDF8] to-[#FACC15] sidebar-scan-beam"
       />
 
       {/* Brand Header */}
-      <div className="relative z-10 px-4 py-3.5 border-b border-[#163A5E] bg-[#04101E]/60 flex items-center justify-between">
+      <div className="relative z-10 px-4 py-3.5 border-b border-[#38BDF8]/30 bg-gradient-to-r from-[#041438]/90 via-[#0A2B6B]/85 to-[#062052]/90 flex items-center justify-between">
         <SatuBukuLogo size="sm" showWordmark darkSurface />
-        <button
+        <GradientButton
           type="button"
+          variant="sidebar"
+          size="icon"
           onClick={() => setMobileSidebarOpen(false)}
           aria-label="Tutup sidebar"
-          className="lg:hidden p-1.5 rounded-lg text-[#9AB3CC] hover:bg-[#103254] cursor-pointer"
+          className="lg:hidden w-8 h-8 text-[#93C5FD]"
         >
           <X className="w-4 h-4" />
-        </button>
+        </GradientButton>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#38BDF8]/80 to-[#FACC15]/70"
+        />
       </div>
 
       {/* Navigation Groups */}
@@ -133,12 +156,13 @@ export function AppShell({
         {/* Grup 1 */}
         <div>
           <div className="px-2.5 mb-2.5">
-            <p className="text-[10px] font-bold tracking-wider uppercase text-teal-300">
-              ALUR REKONSILIASI SATU-BUKU
+            <p className="text-[10px] font-bold tracking-wider uppercase text-[#FACC15] flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8] shadow-[0_0_8px_#38BDF8] animate-pulse" aria-hidden="true" />
+              <span>ALUR REKONSILIASI SATU-BUKU</span>
             </p>
-            <p className="text-[11px] text-[#7D98B5]">Dari Gerai Rampung hingga Pemotongan</p>
+            <p className="text-[11px] text-[#93C5FD]/85 mt-0.5">Dari Gerai Rampung hingga Pemotongan</p>
           </div>
-          <ul className="space-y-1">
+          <ul className="space-y-1.5">
             {group1Modules.map((mod) => {
               const allowed = canAccessModule(currentRole, mod.id);
               const isActive = activeModule === mod.id;
@@ -151,18 +175,26 @@ export function AppShell({
                     type="button"
                     onClick={() => handleModuleClick(mod.id)}
                     title={!allowed ? hint : undefined}
-                    className={`w-full text-left px-3 py-2.5 rounded-xl flex items-start justify-between gap-2 transition-all cursor-pointer border ${
+                    className={`group w-full text-left px-3 py-2.5 rounded-xl flex items-start justify-between gap-2 transition-all duration-200 cursor-pointer border ${
                       isActive
-                        ? 'bg-gradient-to-r from-[#133E7C] to-[#174A8B] text-[#E2EEFF] border-[#38BDF8]/40 shadow-sm'
+                        ? 'sidebar-active-card text-[#E2EEFF] border-[#38BDF8]/70'
                         : allowed
-                          ? 'border-transparent hover:bg-[#0D2C4D] text-[#CBD8E8]'
-                          : 'border-transparent opacity-50 hover:bg-[#0A223D] text-[#7D98B5]'
+                          ? 'border-transparent bg-[#062154]/45 hover:bg-gradient-to-r hover:from-[#123D8A]/90 hover:to-[#0C4E86]/80 hover:border-[#38BDF8]/45 hover:translate-x-0.5 text-[#DCEBFF]'
+                          : 'border-transparent opacity-50 hover:bg-[#082252]/60 text-[#93C5FD]'
                     }`}
                   >
-                    <div className="flex items-start gap-2.5 min-w-0">
+                    <div className="relative z-10 flex items-start gap-2.5 min-w-0">
+                      {isActive && (
+                        <span
+                          aria-hidden="true"
+                          className="w-1 self-stretch rounded-full bg-gradient-to-b from-[#FACC15] via-[#38BDF8] to-[#FACC15] shadow-[0_0_8px_rgba(250,204,21,0.8)] shrink-0"
+                        />
+                      )}
                       <span
-                        className={`font-mono text-[10px] mt-0.5 shrink-0 ${
-                          isActive ? 'text-[#FACC15] font-bold' : 'text-[#7D98B5]'
+                        className={`font-mono text-[10px] mt-0.5 shrink-0 px-1.5 py-0.5 rounded ${
+                          isActive
+                            ? 'bg-[#041438]/75 text-[#FACC15] font-bold border border-[#FACC15]/50'
+                            : 'text-[#7DD3FC] group-hover:text-[#FACC15]'
                         }`}
                       >
                         {mod.id}
@@ -170,19 +202,21 @@ export function AppShell({
                       <div className="min-w-0">
                         <p className="text-xs font-semibold leading-snug truncate">{mod.label}</p>
                         <div className="flex items-center gap-1.5 mt-1 flex-wrap">
-                          <span className="text-[10px] text-[#8FA8C4]">{mod.sublabel}</span>
+                          <span className={`text-[10px] ${isActive ? 'text-[#BAE6FD]' : 'text-[#93C5FD]/85'}`}>
+                            {mod.sublabel}
+                          </span>
                           <StageBadge label={mod.stageLabel} color={mod.stageColor} variant="dark" />
                         </div>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-1 shrink-0 mt-0.5">
+                    <div className="relative z-10 flex items-center gap-1 shrink-0 mt-0.5">
                       {count > 0 && (
-                        <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-[#123A61] text-[#7DD3FC] border border-[#24598A]">
+                        <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-gradient-to-r from-[#0E4A8A] to-[#0284C7] text-[#FEF08A] border border-[#38BDF8]/55 shadow-[0_0_8px_rgba(56,189,248,0.35)]">
                           {count}
                         </span>
                       )}
-                      {!allowed && <Lock className="w-3.5 h-3.5 text-[#7D98B5]" aria-hidden="true" />}
+                      {!allowed && <Lock className="w-3.5 h-3.5 text-[#7DD3FC]" aria-hidden="true" />}
                     </div>
                   </button>
                 </li>
@@ -192,19 +226,20 @@ export function AppShell({
         </div>
 
         {/* Grup 2 */}
-        <div className="pt-2 border-t border-[#143352]">
+        <div className="pt-3 border-t border-[#38BDF8]/25">
           <div className="px-2.5 mb-2.5 flex items-start justify-between gap-2">
             <div>
-              <p className="text-[10px] font-bold tracking-wider uppercase text-sky-300">
-                GOVERNANCE &amp; DATA ENGINE
+              <p className="text-[10px] font-bold tracking-wider uppercase text-[#7DD3FC] flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#FACC15] shadow-[0_0_8px_#FACC15] animate-pulse" aria-hidden="true" />
+                <span>GOVERNANCE &amp; DATA ENGINE</span>
               </p>
-              <p className="text-[11px] text-[#7D98B5]">Fondasi Lintas-Pilar</p>
+              <p className="text-[11px] text-[#93C5FD]/85 mt-0.5">Fondasi Lintas-Pilar</p>
             </div>
-            <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-[#0E2F52] text-[#7DD3FC] border border-[#1F4E7A] shrink-0">
+            <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-gradient-to-r from-[#134296] to-[#0284C7] text-[#FEF08A] border border-[#38BDF8]/50 shrink-0 shadow-[0_0_10px_rgba(56,189,248,0.28)]">
               Engine
             </span>
           </div>
-          <ul className="space-y-1">
+          <ul className="space-y-1.5">
             {group2Modules.map((mod) => {
               const allowed = canAccessModule(currentRole, mod.id);
               const isActive = activeModule === mod.id;
@@ -217,18 +252,26 @@ export function AppShell({
                     type="button"
                     onClick={() => handleModuleClick(mod.id)}
                     title={!allowed ? hint : undefined}
-                    className={`w-full text-left px-3 py-2.5 rounded-xl flex items-start justify-between gap-2 transition-all cursor-pointer border ${
+                    className={`group w-full text-left px-3 py-2.5 rounded-xl flex items-start justify-between gap-2 transition-all duration-200 cursor-pointer border ${
                       isActive
-                        ? 'bg-gradient-to-r from-[#133E7C] to-[#174A8B] text-[#E2EEFF] border-[#38BDF8]/40 shadow-sm'
+                        ? 'sidebar-active-card text-[#E2EEFF] border-[#38BDF8]/70'
                         : allowed
-                          ? 'border-transparent hover:bg-[#0D2C4D] text-[#CBD8E8]'
-                          : 'border-transparent opacity-50 hover:bg-[#0A223D] text-[#7D98B5]'
+                          ? 'border-transparent bg-[#062154]/45 hover:bg-gradient-to-r hover:from-[#123D8A]/90 hover:to-[#0C4E86]/80 hover:border-[#38BDF8]/45 hover:translate-x-0.5 text-[#DCEBFF]'
+                          : 'border-transparent opacity-50 hover:bg-[#082252]/60 text-[#93C5FD]'
                     }`}
                   >
-                    <div className="flex items-start gap-2.5 min-w-0">
+                    <div className="relative z-10 flex items-start gap-2.5 min-w-0">
+                      {isActive && (
+                        <span
+                          aria-hidden="true"
+                          className="w-1 self-stretch rounded-full bg-gradient-to-b from-[#FACC15] via-[#38BDF8] to-[#FACC15] shadow-[0_0_8px_rgba(250,204,21,0.8)] shrink-0"
+                        />
+                      )}
                       <span
-                        className={`font-mono text-[10px] mt-0.5 shrink-0 ${
-                          isActive ? 'text-[#FACC15] font-bold' : 'text-[#7D98B5]'
+                        className={`font-mono text-[10px] mt-0.5 shrink-0 px-1.5 py-0.5 rounded ${
+                          isActive
+                            ? 'bg-[#041438]/75 text-[#FACC15] font-bold border border-[#FACC15]/50'
+                            : 'text-[#7DD3FC] group-hover:text-[#FACC15]'
                         }`}
                       >
                         {mod.id}
@@ -236,19 +279,21 @@ export function AppShell({
                       <div className="min-w-0">
                         <p className="text-xs font-semibold leading-snug truncate">{mod.label}</p>
                         <div className="flex items-center gap-1.5 mt-1 flex-wrap">
-                          <span className="text-[10px] text-[#8FA8C4]">{mod.sublabel}</span>
+                          <span className={`text-[10px] ${isActive ? 'text-[#BAE6FD]' : 'text-[#93C5FD]/85'}`}>
+                            {mod.sublabel}
+                          </span>
                           <StageBadge label={mod.stageLabel} color={mod.stageColor} variant="dark" />
                         </div>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-1 shrink-0 mt-0.5">
+                    <div className="relative z-10 flex items-center gap-1 shrink-0 mt-0.5">
                       {count > 0 && (
-                        <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-[#123A61] text-[#7DD3FC] border border-[#24598A]">
+                        <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-gradient-to-r from-[#0E4A8A] to-[#0284C7] text-[#FEF08A] border border-[#38BDF8]/55 shadow-[0_0_8px_rgba(56,189,248,0.35)]">
                           {count}
                         </span>
                       )}
-                      {!allowed && <Lock className="w-3.5 h-3.5 text-[#7D98B5]" aria-hidden="true" />}
+                      {!allowed && <Lock className="w-3.5 h-3.5 text-[#7DD3FC]" aria-hidden="true" />}
                     </div>
                   </button>
                 </li>
@@ -259,58 +304,60 @@ export function AppShell({
       </nav>
 
       {/* Bottom: Simulasi Peran Aktif + Profil + Keluar */}
-      <div className="relative z-10 p-3.5 border-t border-[#163A5E] bg-[#04101E]/90 flex flex-col gap-3">
+      <div className="relative z-10 p-3.5 border-t border-[#38BDF8]/30 bg-gradient-to-b from-[#061E4F]/95 to-[#041336] flex flex-col gap-3">
         <div>
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-[#7D98B5] mb-1.5">
+          <p className="text-[10px] font-semibold uppercase tracking-wider text-[#7DD3FC] mb-1.5">
             Simulasi Peran Aktif
           </p>
-          <div className="grid grid-cols-5 gap-1 p-1 rounded-xl bg-[#092038] border border-[#163A5E]">
+          <div className="grid grid-cols-5 gap-1 p-1 rounded-xl bg-[#051840]/90 border border-[#38BDF8]/30">
             {ROLE_TABS.map((r) => {
               const active = currentRole === r;
               return (
-                <button
+                <GradientButton
                   key={r}
                   type="button"
+                  size="xs"
+                  variant={active ? 'default' : 'sidebar'}
                   onClick={() => switchRole(r)}
                   title={ROLE_PROFILES[r].label}
-                  className={`py-1.5 px-1 rounded-lg text-[10px] font-semibold text-center truncate cursor-pointer transition-colors ${
-                    active
-                      ? 'bg-[#1D4ED8] text-[#FACC15] shadow-sm'
-                      : 'text-[#9AB3CC] hover:bg-[#103254]'
+                  className={`py-1.5 px-1 rounded-lg text-[10px] font-semibold justify-center truncate ${
+                    active ? 'text-[#FACC15]' : 'text-[#93C5FD]'
                   }`}
                 >
                   {ROLE_PROFILES[r].shortLabel}
-                </button>
+                </GradientButton>
               );
             })}
           </div>
         </div>
 
-        <div className="rounded-xl bg-[#092038] border border-[#163A5E] p-2.5 flex items-center justify-between gap-2">
+        <div className="rounded-xl bg-gradient-to-br from-[#0B2D6E] to-[#061A42] border border-[#38BDF8]/35 p-2.5 flex items-center justify-between gap-2 shadow-inner">
           <div className="min-w-0">
             <p className="text-xs font-semibold text-[#E2EEFF] truncate">
               {maskPersonName(currentProfile.nama, maskNames)}
             </p>
-            <p className="text-[10px] text-[#7DD3FC] truncate">{currentProfile.label}</p>
-            <p className="text-[10px] text-[#7D98B5] truncate">{currentProfile.instansi}</p>
+            <p className="text-[10px] text-[#FACC15] font-medium truncate">{currentProfile.label}</p>
+            <p className="text-[10px] text-[#93C5FD] truncate">{currentProfile.instansi}</p>
           </div>
-          <button
+          <GradientButton
             type="button"
+            variant="sidebar"
+            size="xs"
             onClick={handleLogout}
             title="Keluar ke Beranda Publik"
             aria-label="Keluar"
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#103254] hover:bg-[#17426E] border border-[#24598A] text-xs font-medium text-[#E2EEFF] shrink-0 cursor-pointer transition-colors"
+            className="shrink-0 text-[#E2EEFF]"
           >
             <LogOut className="w-3.5 h-3.5 text-[#7DD3FC]" aria-hidden="true" />
             <span>Keluar</span>
-          </button>
+          </GradientButton>
         </div>
       </div>
     </div>
   );
 
   return (
-    <div className="min-h-screen flex bg-[#F8FAFC] dark:bg-slate-950 text-[#0B1C30] dark:text-slate-100">
+    <div className="min-h-screen flex bg-white dark:bg-[#020A17] text-[#0B1C30] dark:text-[#E2EEFF]">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:block w-[288px] shrink-0 sticky top-0 h-screen">
         {sidebarContent}
@@ -331,20 +378,22 @@ export function AppShell({
       {/* Main Content Area */}
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Sticky Backdrop-blur Topbar */}
-        <header className="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <header className="sticky top-0 z-30 bg-white/95 dark:bg-[#04142E]/92 backdrop-blur-md border-b border-slate-200 dark:border-blue-800/60">
           <div className="px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
-              <button
+              <GradientButton
                 type="button"
+                variant="secondary"
+                size="icon"
                 onClick={() => setMobileSidebarOpen(true)}
                 aria-label="Buka menu sidebar"
-                className="lg:hidden w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 inline-flex items-center justify-center cursor-pointer"
+                className="lg:hidden"
               >
                 <Menu className="w-4 h-4" />
-              </button>
+              </GradientButton>
               <div className="min-w-0">
-                <p className="text-xs sm:text-sm font-bold text-[#0B1C30] dark:text-white truncate">
-                  <span className="font-mono text-[#0E9F8E]">Modul {currentMeta.id}</span> ·{' '}
+                <p className="text-xs sm:text-sm font-bold text-[#0B1C30] dark:text-[#E2EEFF] truncate">
+                  <span className="font-mono text-[#1D4ED8] dark:text-[#FACC15]">Modul {currentMeta.id}</span> ·{' '}
                   {currentMeta.label}
                 </p>
               </div>
@@ -352,76 +401,83 @@ export function AppShell({
 
             <div className="flex items-center gap-2 shrink-0">
               {/* Search Palette Trigger */}
-              <button
+              <GradientButton
                 type="button"
+                variant="secondary"
+                size="sm"
                 onClick={() => setSearchPaletteOpen(true)}
-                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F8FAFC] dark:bg-slate-800 text-xs text-slate-500 dark:text-slate-300 hover:border-slate-300 cursor-pointer"
+                className="py-1.5 px-3 font-medium"
               >
-                <Search className="w-3.5 h-3.5" aria-hidden="true" />
+                <Search className="w-3.5 h-3.5 text-[#7DD3FC]" aria-hidden="true" />
                 <span className="hidden sm:inline">Cari modul / aset…</span>
-                <kbd className="hidden md:inline font-mono text-[10px] px-1.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                <kbd className="hidden md:inline font-mono text-[10px] px-1.5 py-0.5 rounded bg-[#04142E]/85 border border-blue-400/35 text-[#FACC15]">
                   Ctrl K
                 </kbd>
-              </button>
+              </GradientButton>
 
-              {/* Mode simulasi (pulsing dot per user spec, no latency claim) */}
-              <div className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200 text-xs font-medium">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
+              {/* Mode simulasi */}
+              <div className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl gradient-card-teal text-xs font-medium">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true" />
                 <span>Mode simulasi</span>
               </div>
 
               {/* Beranda Publik */}
-              <button
+              <GradientButton
                 type="button"
+                variant="secondary"
+                size="sm"
                 onClick={onGoPublicHome}
-                className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer whitespace-nowrap"
+                className="hidden sm:inline-flex py-1.5 px-3"
               >
-                <Home className="w-3.5 h-3.5" aria-hidden="true" />
+                <Home className="w-3.5 h-3.5 text-[#7DD3FC]" aria-hidden="true" />
                 <span>Beranda Publik</span>
-              </button>
+              </GradientButton>
 
               {/* Jejak Audit */}
-              <button
+              <GradientButton
                 type="button"
+                variant="default"
+                size="sm"
                 onClick={() => setAuditModalOpen(true)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0B2A4A] dark:bg-blue-600 text-white text-xs font-semibold hover:opacity-95 cursor-pointer whitespace-nowrap"
+                className="py-1.5 px-3"
               >
-                <History className="w-3.5 h-3.5" aria-hidden="true" />
+                <History className="w-3.5 h-3.5 text-[#FACC15]" aria-hidden="true" />
                 <span className="hidden sm:inline">Jejak Audit</span>
-              </button>
+              </GradientButton>
 
               {/* Notifikasi */}
               <div className="relative">
-                <button
+                <GradientButton
                   type="button"
+                  variant="secondary"
+                  size="icon"
                   onClick={() => setNotifOpen((p) => !p)}
                   aria-label="Notifikasi sistem"
                   aria-expanded={notifOpen}
-                  className="relative w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 inline-flex items-center justify-center hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
                 >
-                  <Bell className="w-4 h-4" />
+                  <Bell className="w-4 h-4 text-[#7DD3FC]" />
                   {unreadNotifCount > 0 && (
-                    <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#D64545] text-white font-mono text-[10px] flex items-center justify-center">
+                    <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#D64545] text-[#FEF2F2] font-mono text-[10px] flex items-center justify-center">
                       {unreadNotifCount}
                     </span>
                   )}
-                </button>
+                </GradientButton>
 
                 {notifOpen && (
-                  <div className="absolute right-0 mt-2 w-80 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-xl p-3 z-40">
-                    <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
-                      <span className="text-xs font-bold text-[#0B1C30] dark:text-white">
+                  <div className="absolute right-0 mt-2 w-80 gradient-card rounded-2xl shadow-2xl p-3 z-40">
+                    <div className="flex items-center justify-between pb-2 border-b border-blue-400/20">
+                      <span className="text-xs font-bold text-[#E2EEFF]">
                         Notifikasi Sistem
                       </span>
                       <button
                         type="button"
                         onClick={markAllNotificationsRead}
-                        className="text-[11px] font-semibold text-[#0E9F8E] hover:underline cursor-pointer"
+                        className="text-[11px] font-semibold text-[#FACC15] hover:underline cursor-pointer"
                       >
                         Tandai dibaca
                       </button>
                     </div>
-                    <ul className="divide-y divide-slate-100 dark:divide-slate-800 max-h-72 overflow-y-auto">
+                    <ul className="divide-y divide-blue-400/15 max-h-72 overflow-y-auto">
                       {notifikasiList.map((n) => (
                         <li key={n.id}>
                           <button
@@ -431,15 +487,15 @@ export function AppShell({
                               markAllNotificationsRead();
                               handleModuleClick(n.targetModule);
                             }}
-                            className="w-full text-left py-2.5 px-1.5 hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-lg cursor-pointer"
+                            className="w-full text-left py-2.5 px-2 hover:bg-blue-900/40 rounded-lg cursor-pointer transition-colors"
                           >
-                            <p className="text-xs font-semibold text-[#0B1C30] dark:text-white">
+                            <p className="text-xs font-semibold text-[#E2EEFF]">
                               {n.judul}
                             </p>
-                            <p className="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">
+                            <p className="text-[11px] text-blue-100/85 mt-0.5">
                               {n.deskripsi}
                             </p>
-                            <p className="text-[10px] text-slate-400 mt-1">{n.waktu} · Ilustratif</p>
+                            <p className="text-[10px] text-sky-300/75 mt-1">{n.waktu} · Ilustratif</p>
                           </button>
                         </li>
                       ))}
@@ -449,14 +505,15 @@ export function AppShell({
               </div>
 
               {/* Theme Toggle */}
-              <button
+              <GradientButton
                 type="button"
+                variant="secondary"
+                size="icon"
                 onClick={toggleTheme}
                 aria-label="Ubah mode terang atau gelap"
-                className="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 inline-flex items-center justify-center hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
               >
-                {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-              </button>
+                {isDark ? <Sun className="w-4 h-4 text-[#FACC15]" /> : <Moon className="w-4 h-4 text-[#7DD3FC]" />}
+              </GradientButton>
             </div>
           </div>
         </header>
@@ -465,9 +522,9 @@ export function AppShell({
         <main className="flex-1 p-4 sm:p-6 max-w-[1360px] w-full mx-auto">{children}</main>
 
         {/* App Footer */}
-        <footer className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-6 py-4 text-xs text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-2">
+        <footer className="border-t border-slate-200 dark:border-blue-800/60 bg-white dark:bg-[#04142E] px-6 py-4 text-xs text-slate-600 dark:text-blue-200/85 flex flex-col sm:flex-row items-center justify-between gap-2">
           <span>Prototipe gagasan, bukan sistem resmi pemerintah</span>
-          <span>SATU-BUKU KDMP · INESCO ACC OF UMP 2026</span>
+          <span className="text-[#0B2A4A] dark:text-[#FACC15] font-semibold">SATU-BUKU KDMP · INESCO ACC OF UMP 2026</span>
         </footer>
       </div>
 
@@ -479,7 +536,7 @@ export function AppShell({
       {toastMessage && (
         <div
           role="status"
-          className="fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl bg-[#0B2A4A] text-white text-xs font-semibold shadow-lg border border-white/10"
+          className="fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl gradient-card-gold text-[#FEF08A] text-xs font-semibold shadow-2xl"
         >
           {toastMessage}
         </div>

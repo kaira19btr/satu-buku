@@ -11,6 +11,8 @@ import {
 import { useState } from 'react';
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts';
 import { IllustrativeBadge, StatusBadge } from '../../components/StatusBadge';
+import { AnimatedNumber } from '../../components/ui/animated-number';
+import { GradientButton } from '../../components/ui/gradient-button';
 import { useApp } from '../../context/AppContext';
 import {
   ENAM_LANGKAH_MEKANISME,
@@ -202,14 +204,14 @@ export function Mod00RingkasanAlur({
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 flex-wrap">
-            <h1 className="text-2xl font-bold text-[#0B1C30] dark:text-white">
+            <h1 className="text-2xl font-bold text-[#0B1C30] dark:text-[#E2EEFF]">
               Ringkasan Alur Rekonsiliasi
             </h1>
             <IllustrativeBadge />
           </div>
-          <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
+          <p className="text-sm text-slate-600 dark:text-blue-200/85 mt-1">
             Cakupan data aktif untuk peran{' '}
-            <span className="font-semibold text-[#0B2A4A] dark:text-blue-300">
+            <span className="font-semibold text-[#1D4ED8] dark:text-[#FACC15]">
               {currentProfile.label}
             </span>
             {currentProfile.kabupatenScope
@@ -221,14 +223,15 @@ export function Mod00RingkasanAlur({
           </p>
         </div>
 
-        <button
+        <GradientButton
           type="button"
+          variant="variant"
+          size="md"
           onClick={() => handleJumpModule('03')}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0B2A4A] dark:bg-blue-600 text-white text-xs font-semibold hover:opacity-95 cursor-pointer"
         >
           <span>Uji Gerbang Cocok Dulu, Baru Potong</span>
           <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-        </button>
+        </GradientButton>
       </div>
 
       {/* 4 Interactive KPI Cards */}
@@ -237,19 +240,19 @@ export function Mod00RingkasanAlur({
           type="button"
           onClick={() => toggleStatusFocus('ALL')}
           aria-pressed={statusFocus === 'ALL'}
-          className={`text-left bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-sm border transition-all duration-200 hover:-translate-y-0.5 cursor-pointer ${
+          className={`text-left rounded-2xl p-5 shadow-lg transition-all duration-200 hover:-translate-y-0.5 cursor-pointer ${
             statusFocus === 'ALL'
-              ? 'border-[#1D4ED8] ring-2 ring-[#1D4ED8]/20'
-              : 'border-slate-200 dark:border-slate-800 hover:border-blue-300'
+              ? 'gradient-card-gold ring-2 ring-[#FACC15]/40'
+              : 'gradient-card'
           }`}
         >
-          <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+          <p className="text-xs font-semibold text-[#7DD3FC] uppercase tracking-wider">
             Gerai Dipantau
           </p>
-          <p className="font-mono text-3xl font-bold text-[#0B1C30] dark:text-white mt-2">
-            {visibleGeraiList.length}
+          <p className="font-mono text-3xl font-bold text-[#E2EEFF] mt-2">
+            <AnimatedNumber value={visibleGeraiList.length} duration={650} />
           </p>
-          <p className="text-xs text-[#1D4ED8] dark:text-blue-300 font-medium mt-1">
+          <p className="text-xs text-[#FACC15] font-medium mt-1">
             {statusFocus === 'ALL' ? 'Klik untuk tutup daftar' : 'Klik untuk lihat semua gerai →'}
           </p>
         </button>
@@ -258,20 +261,22 @@ export function Mod00RingkasanAlur({
           type="button"
           onClick={() => toggleStatusFocus('Cocok')}
           aria-pressed={statusFocus === 'Cocok'}
-          className={`text-left bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-sm border transition-all duration-200 hover:-translate-y-0.5 cursor-pointer ${
+          className={`text-left rounded-2xl p-5 shadow-lg transition-all duration-200 hover:-translate-y-0.5 cursor-pointer ${
             statusFocus === 'Cocok'
-              ? 'border-[#2E9E5B] ring-2 ring-[#2E9E5B]/20'
-              : 'border-slate-200 dark:border-slate-800 hover:border-[#2E9E5B]/50'
+              ? 'gradient-card-teal ring-2 ring-[#4ADE80]/40'
+              : 'gradient-card'
           }`}
         >
           <div className="flex items-center justify-between gap-2">
-            <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+            <p className="text-xs font-semibold text-emerald-300 uppercase tracking-wider">
               Status Cocok
             </p>
             <StatusBadge status="Cocok" size="sm" />
           </div>
-          <p className="font-mono text-3xl font-bold text-[#2E9E5B] mt-2">{counts.cocok}</p>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+          <p className="font-mono text-3xl font-bold text-[#4ADE80] mt-2">
+            <AnimatedNumber value={counts.cocok} duration={650} />
+          </p>
+          <p className="text-xs text-blue-200/80 mt-1">
             4 bukti ada + peringkat A/B
           </p>
         </button>
@@ -280,20 +285,22 @@ export function Mod00RingkasanAlur({
           type="button"
           onClick={() => toggleStatusFocus('Ditahan')}
           aria-pressed={statusFocus === 'Ditahan'}
-          className={`text-left bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-sm border transition-all duration-200 hover:-translate-y-0.5 cursor-pointer ${
+          className={`text-left rounded-2xl p-5 shadow-lg transition-all duration-200 hover:-translate-y-0.5 cursor-pointer ${
             statusFocus === 'Ditahan'
-              ? 'border-[#E0A800] ring-2 ring-[#E0A800]/25'
-              : 'border-slate-200 dark:border-slate-800 hover:border-[#E0A800]/60'
+              ? 'gradient-card-amber ring-2 ring-[#FACC15]/40'
+              : 'gradient-card'
           }`}
         >
           <div className="flex items-center justify-between gap-2">
-            <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+            <p className="text-xs font-semibold text-[#FDE047] uppercase tracking-wider">
               Status Ditahan
             </p>
             <StatusBadge status="Ditahan" size="sm" />
           </div>
-          <p className="font-mono text-3xl font-bold text-[#E0A800] mt-2">{counts.ditahan}</p>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+          <p className="font-mono text-3xl font-bold text-[#FACC15] mt-2">
+            <AnimatedNumber value={counts.ditahan} duration={650} />
+          </p>
+          <p className="text-xs text-blue-200/80 mt-1">
             Bukti operasi masih peringkat C
           </p>
         </button>
@@ -302,55 +309,59 @@ export function Mod00RingkasanAlur({
           type="button"
           onClick={() => toggleStatusFocus('Tidak cocok')}
           aria-pressed={statusFocus === 'Tidak cocok'}
-          className={`text-left bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-sm border transition-all duration-200 hover:-translate-y-0.5 cursor-pointer ${
+          className={`text-left rounded-2xl p-5 shadow-lg transition-all duration-200 hover:-translate-y-0.5 cursor-pointer ${
             statusFocus === 'Tidak cocok'
-              ? 'border-[#D64545] ring-2 ring-[#D64545]/20'
-              : 'border-slate-200 dark:border-slate-800 hover:border-[#D64545]/50'
+              ? 'gradient-card-danger ring-2 ring-[#F87171]/40'
+              : 'gradient-card'
           }`}
         >
           <div className="flex items-center justify-between gap-2">
-            <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+            <p className="text-xs font-semibold text-red-300 uppercase tracking-wider">
               Status Tidak Cocok
             </p>
             <StatusBadge status="Tidak cocok" size="sm" />
           </div>
-          <p className="font-mono text-3xl font-bold text-[#D64545] mt-2">{counts.tidakCocok}</p>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+          <p className="font-mono text-3xl font-bold text-[#F87171] mt-2">
+            <AnimatedNumber value={counts.tidakCocok} duration={650} />
+          </p>
+          <p className="text-xs text-blue-200/80 mt-1">
             Salah satu dari 4 bukti kosong
           </p>
         </button>
       </div>
 
-      {/* Animated Status Focus Panel (opens when clicking KPI card or Donut slice) */}
+      {/* Animated Status Focus Panel */}
       {statusFocus !== null && (
         <section
           key={statusFocus}
           aria-live="polite"
-          className="animate-panel-enter bg-white dark:bg-slate-900 border border-blue-200 dark:border-blue-800 rounded-2xl p-5 shadow-sm flex flex-col gap-4"
+          className="animate-panel-enter gradient-card rounded-2xl p-5 shadow-xl flex flex-col gap-4"
         >
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-blue-400/20">
             <div className="flex items-center gap-2.5 flex-wrap">
-              <Sparkles className="w-4 h-4 text-[#1D4ED8] dark:text-[#FACC15]" aria-hidden="true" />
-              <h2 className="text-sm font-bold text-[#0B1C30] dark:text-white">
+              <Sparkles className="w-4 h-4 text-[#FACC15]" aria-hidden="true" />
+              <h2 className="text-sm font-bold text-[#E2EEFF]">
                 Rincian Gerai:{' '}
                 {statusFocus === 'ALL' ? 'Semua Status' : `Status ${statusFocus}`} (
-                {statusGeraiList.length})
+                <AnimatedNumber value={statusGeraiList.length} duration={400} className="font-mono text-[#FACC15]" />)
               </h2>
               <IllustrativeBadge />
             </div>
 
-            <button
+            <GradientButton
               type="button"
+              variant="secondary"
+              size="icon"
               onClick={() => setStatusFocus(null)}
               aria-label="Tutup panel rincian status"
-              className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+              className="w-8 h-8"
             >
               <X className="w-4 h-4" />
-            </button>
+            </GradientButton>
           </div>
 
           {statusGeraiList.length === 0 ? (
-            <p className="text-xs text-slate-500 py-3">
+            <p className="text-xs text-blue-200/80 py-3">
               Tidak ada gerai pada kategori status ini dalam cakupan peran aktif.
             </p>
           ) : (
@@ -361,39 +372,41 @@ export function Mod00RingkasanAlur({
                 return (
                   <div
                     key={g.id}
-                    className="rounded-xl border border-slate-200 dark:border-slate-800 bg-[#F8FAFC] dark:bg-slate-800/50 p-3.5 flex flex-col gap-2"
+                    className="rounded-xl gradient-card-subtle p-3.5 flex flex-col gap-2"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs font-bold text-[#0B2A4A] dark:text-blue-300">
+                      <span className="font-mono text-xs font-bold text-[#FACC15]">
                         {g.nomorAset}
                       </span>
                       <StatusBadge status={computeStatus(g)} size="sm" />
                     </div>
-                    <p className="text-xs font-semibold text-[#0B1C30] dark:text-white">{g.desa}</p>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                      Langkah {g.langkah} · Selisih antar-buku:{' '}
-                      <span className="font-mono font-semibold">{selisih}%</span>
+                    <p className="text-xs font-semibold text-[#E2EEFF]">{g.desa}</p>
+                    <p className="text-[11px] text-blue-200/85">
+                      Langkah <AnimatedNumber value={g.langkah} duration={350} className="font-mono" /> · Selisih antar-buku:{' '}
+                      <AnimatedNumber value={selisih} decimals={2} suffix="%" duration={500} className="font-mono font-semibold text-[#7DD3FC]" />
                     </p>
                     {missing.length > 0 && (
-                      <p className="text-[11px] text-rose-700 dark:text-rose-300">
+                      <p className="text-[11px] text-red-300">
                         Catatan: {missing[0]}
                       </p>
                     )}
-                    <div className="pt-1 mt-auto flex items-center justify-between gap-2 border-t border-slate-200/70 dark:border-slate-700/70">
-                      <button
+                    <div className="pt-2 mt-auto flex items-center justify-between gap-2 border-t border-blue-400/20">
+                      <GradientButton
                         type="button"
+                        variant="secondary"
+                        size="xs"
                         onClick={() => handleJumpModule('02')}
-                        className="text-[11px] font-semibold text-[#1D4ED8] dark:text-blue-300 hover:underline cursor-pointer"
                       >
                         Rekonsiliasi (02)
-                      </button>
-                      <button
+                      </GradientButton>
+                      <GradientButton
                         type="button"
+                        variant="teal"
+                        size="xs"
                         onClick={() => handleJumpModule('03')}
-                        className="text-[11px] font-semibold text-[#0E9F8E] hover:underline cursor-pointer"
                       >
                         Uji Gerbang (03) →
-                      </button>
+                      </GradientButton>
                     </div>
                   </div>
                 );
@@ -406,9 +419,9 @@ export function Mod00RingkasanAlur({
       {/* Chart + 6-Step Pipeline */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Donut Chart */}
-        <section className="lg:col-span-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm flex flex-col">
+        <section className="lg:col-span-4 gradient-card rounded-2xl p-6 shadow-lg flex flex-col">
           <div className="flex items-center justify-between gap-2 mb-4">
-            <h2 className="text-base font-bold text-[#0B1C30] dark:text-white">
+            <h2 className="text-base font-bold text-[#E2EEFF]">
               Distribusi Status Gerai
             </h2>
             <IllustrativeBadge />
@@ -436,16 +449,19 @@ export function Mod00RingkasanAlur({
                 <Tooltip
                   formatter={(value) => [`${value ?? 0} gerai`, 'Jumlah']}
                   contentStyle={{
+                    backgroundColor: '#04142E',
+                    borderColor: '#1E4976',
                     borderRadius: '12px',
-                    borderColor: '#E2E8F0',
+                    color: '#E2EEFF',
                     fontSize: '12px',
                   }}
+                  itemStyle={{ color: '#FACC15' }}
                 />
               </PieChart>
             </ResponsiveContainer>
           </div>
 
-          <div className="grid grid-cols-3 gap-2 pt-3 border-t border-slate-100 dark:border-slate-800 text-center">
+          <div className="grid grid-cols-3 gap-2 pt-3 border-t border-blue-400/20 text-center">
             {chartData.map((d) => (
               <button
                 key={d.name}
@@ -453,15 +469,15 @@ export function Mod00RingkasanAlur({
                 onClick={() => toggleStatusFocus(d.name)}
                 className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
                   statusFocus === d.name
-                    ? 'bg-blue-50 dark:bg-slate-800 ring-1 ring-blue-300 dark:ring-blue-700'
-                    : 'hover:bg-slate-50 dark:hover:bg-slate-800/50'
+                    ? 'gradient-card-gold'
+                    : 'hover:bg-blue-900/40'
                 }`}
               >
-                <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                <p className="text-[11px] font-medium text-blue-200/80">
                   {d.name}
                 </p>
-                <p className="font-mono text-sm font-bold text-[#0B1C30] dark:text-white">
-                  {d.value}
+                <p className="font-mono text-sm font-bold text-[#E2EEFF]">
+                  <AnimatedNumber value={d.value} duration={550} />
                 </p>
               </button>
             ))}
@@ -469,15 +485,15 @@ export function Mod00RingkasanAlur({
         </section>
 
         {/* 6-Step Interactive Pipeline */}
-        <section className="lg:col-span-8 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm flex flex-col gap-4">
+        <section className="lg:col-span-8 gradient-card rounded-2xl p-6 shadow-lg flex flex-col gap-4">
           <div className="flex items-center justify-between gap-2 flex-wrap">
             <div className="flex items-center gap-2">
-              <Layers className="w-4 h-4 text-[#0E9F8E]" aria-hidden="true" />
-              <h2 className="text-base font-bold text-[#0B1C30] dark:text-white">
+              <Layers className="w-4 h-4 text-[#FACC15]" aria-hidden="true" />
+              <h2 className="text-base font-bold text-[#E2EEFF]">
                 Pipa Enam Langkah Mekanisme SATU-BUKU
               </h2>
             </div>
-            <span className="text-xs text-slate-500 dark:text-slate-400">
+            <span className="text-xs text-[#7DD3FC]">
               Klik salah satu langkah untuk info lengkap
             </span>
           </div>
@@ -493,39 +509,39 @@ export function Mod00RingkasanAlur({
                   type="button"
                   onClick={() => setSelectedStep(isSelected ? null : item.langkah)}
                   aria-expanded={isSelected}
-                  className={`text-left rounded-xl border p-4 flex flex-col gap-2 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer ${
+                  className={`text-left rounded-xl p-4 flex flex-col gap-2 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer ${
                     isSelected
                       ? isConditional
-                        ? 'border-fuchsia-500 bg-fuchsia-50/70 dark:bg-fuchsia-950/40 ring-2 ring-fuchsia-500/25 shadow-sm'
-                        : 'border-[#1D4ED8] bg-blue-50/70 dark:bg-blue-950/40 ring-2 ring-[#1D4ED8]/25 shadow-sm'
+                        ? 'gradient-card-amber ring-2 ring-[#FACC15]/50 shadow-lg'
+                        : 'gradient-card-gold ring-2 ring-[#FACC15]/50 shadow-lg'
                       : isConditional
-                        ? 'border-fuchsia-200 dark:border-fuchsia-800 bg-fuchsia-50/40 dark:bg-fuchsia-950/20 hover:border-fuchsia-400'
-                        : 'border-slate-200 dark:border-slate-800 bg-[#F8FAFC] dark:bg-slate-800/50 hover:border-blue-300'
+                        ? 'gradient-card-amber opacity-90 hover:opacity-100'
+                        : 'gradient-card-subtle'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 w-full">
                     <span
                       className={`font-mono text-xs font-bold px-2.5 py-0.5 rounded-md ${
                         isSelected
-                          ? 'bg-[#1D4ED8] text-[#FACC15]'
-                          : 'bg-[#0B2A4A] text-white'
+                          ? 'bg-[#FACC15] text-[#04142E]'
+                          : 'bg-[#04142E] text-[#FACC15] border border-blue-400/30'
                       }`}
                     >
                       Langkah {item.langkah}
                     </span>
-                    <span className="font-mono text-xs font-semibold text-slate-600 dark:text-slate-300">
-                      {count} gerai
+                    <span className="font-mono text-xs font-semibold text-[#7DD3FC]">
+                      <AnimatedNumber value={count} duration={500} /> gerai
                     </span>
                   </div>
-                  <p className="text-sm font-bold text-[#0B1C30] dark:text-white">{item.judul}</p>
-                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                  <p className="text-sm font-bold text-[#E2EEFF]">{item.judul}</p>
+                  <p className="text-xs text-blue-100/85 leading-relaxed">
                     {item.ringkas}
                   </p>
                   <div className="flex items-center justify-between gap-2 w-full mt-auto pt-1">
-                    <p className="text-[11px] font-semibold text-[#0E9F8E]">
+                    <p className="text-[11px] font-semibold text-teal-300">
                       Aktor: {item.aktor}
                     </p>
-                    <span className="text-[11px] font-semibold text-[#1D4ED8] dark:text-blue-300">
+                    <span className="text-[11px] font-semibold text-[#FACC15]">
                       {isSelected ? 'Terbuka ↑' : 'Lihat detail →'}
                     </span>
                   </div>
@@ -539,80 +555,86 @@ export function Mod00RingkasanAlur({
             <div
               key={activeStepItem.langkah}
               aria-live="polite"
-              className="animate-panel-enter mt-2 rounded-2xl border border-[#1D4ED8]/35 bg-gradient-to-br from-[#F4F8FF] to-white dark:from-[#071A2E] dark:to-slate-900 p-5 shadow-sm flex flex-col gap-4"
+              className="animate-panel-enter mt-2 rounded-2xl gradient-card-gold p-5 shadow-lg flex flex-col gap-4"
             >
-              <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-blue-200/70 dark:border-blue-800/70">
+              <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-blue-400/25">
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="font-mono text-xs font-bold px-2.5 py-0.5 rounded-md bg-[#0B2A4A] text-[#FACC15]">
+                    <span className="font-mono text-xs font-bold px-2.5 py-0.5 rounded-md bg-[#04142E] text-[#FACC15] border border-[#FACC15]/40">
                       Detail Langkah {activeStepItem.langkah}
                     </span>
-                    <span className="text-xs font-semibold text-[#0E9F8E]">
+                    <span className="text-xs font-semibold text-[#7DD3FC]">
                       {activeStepDetail.sistem}
                     </span>
                   </div>
-                  <h3 className="text-base font-bold text-[#0B1C30] dark:text-white mt-2">
+                  <h3 className="text-base font-bold text-[#E2EEFF] mt-2">
                     {activeStepItem.judul}
                   </h3>
                 </div>
 
                 <div className="flex items-center gap-1.5">
-                  <button
+                  <GradientButton
                     type="button"
+                    variant="secondary"
+                    size="icon"
                     aria-label="Langkah sebelumnya"
                     onClick={() =>
                       setSelectedStep(
                         activeStepItem.langkah === 1 ? 6 : activeStepItem.langkah - 1
                       )
                     }
-                    className="w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 inline-flex items-center justify-center hover:bg-slate-50 dark:hover:bg-slate-700 cursor-pointer"
+                    className="w-8 h-8"
                   >
                     <ChevronLeft className="w-4 h-4" />
-                  </button>
-                  <button
+                  </GradientButton>
+                  <GradientButton
                     type="button"
+                    variant="secondary"
+                    size="icon"
                     aria-label="Langkah berikutnya"
                     onClick={() =>
                       setSelectedStep(
                         activeStepItem.langkah === 6 ? 1 : activeStepItem.langkah + 1
                       )
                     }
-                    className="w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 inline-flex items-center justify-center hover:bg-slate-50 dark:hover:bg-slate-700 cursor-pointer"
+                    className="w-8 h-8"
                   >
                     <ChevronRight className="w-4 h-4" />
-                  </button>
-                  <button
+                  </GradientButton>
+                  <GradientButton
                     type="button"
+                    variant="secondary"
+                    size="icon"
                     aria-label="Tutup panel detail langkah"
                     onClick={() => setSelectedStep(null)}
-                    className="w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 inline-flex items-center justify-center hover:bg-slate-50 dark:hover:bg-slate-700 cursor-pointer"
+                    className="w-8 h-8"
                   >
                     <X className="w-4 h-4" />
-                  </button>
+                  </GradientButton>
                 </div>
               </div>
 
-              <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+              <p className="text-xs sm:text-sm text-blue-100 leading-relaxed">
                 {activeStepDetail.uraianLengkap}
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                <div className="p-3.5 rounded-xl bg-white dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
-                  <p className="font-bold text-[#0B2A4A] dark:text-blue-300 flex items-center gap-1.5">
-                    <Info className="w-3.5 h-3.5 text-[#0E9F8E]" aria-hidden="true" />
+                <div className="p-3.5 rounded-xl gradient-card-subtle">
+                  <p className="font-bold text-[#7DD3FC] flex items-center gap-1.5">
+                    <Info className="w-3.5 h-3.5 text-[#FACC15]" aria-hidden="true" />
                     <span>Prasyarat Masuk</span>
                   </p>
-                  <p className="text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+                  <p className="text-blue-100/85 mt-1 leading-relaxed">
                     {activeStepDetail.prasyaratMasuk}
                   </p>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-white dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
-                  <p className="font-bold text-[#0B2A4A] dark:text-blue-300 flex items-center gap-1.5">
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#2E9E5B]" aria-hidden="true" />
+                <div className="p-3.5 rounded-xl gradient-card-subtle">
+                  <p className="font-bold text-emerald-300 flex items-center gap-1.5">
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#4ADE80]" aria-hidden="true" />
                     <span>Keluaran &amp; Ambang Lulus</span>
                   </p>
-                  <p className="text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+                  <p className="text-blue-100/85 mt-1 leading-relaxed">
                     {activeStepDetail.keluaranLulus}
                   </p>
                 </div>
@@ -621,14 +643,15 @@ export function Mod00RingkasanAlur({
               {/* Daftar Gerai pada Langkah Terpilih */}
               <div className="flex flex-col gap-2">
                 <div className="flex items-center justify-between">
-                  <p className="text-xs font-bold text-[#0B1C30] dark:text-white">
-                    Gerai di Langkah {activeStepItem.langkah} ({stepGeraiList.length})
+                  <p className="text-xs font-bold text-[#E2EEFF]">
+                    Gerai di Langkah {activeStepItem.langkah} (
+                    <AnimatedNumber value={stepGeraiList.length} duration={400} className="font-mono text-[#FACC15]" />)
                   </p>
                   <IllustrativeBadge />
                 </div>
 
                 {stepGeraiList.length === 0 ? (
-                  <p className="text-xs text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-800/50 rounded-xl px-3.5 py-2.5 border border-slate-200 dark:border-slate-700">
+                  <p className="text-xs text-blue-200/80 gradient-card-subtle rounded-xl px-3.5 py-2.5">
                     Saat ini belum ada gerai yang berada pada posisi Langkah {activeStepItem.langkah} untuk cakupan peran Anda.
                   </p>
                 ) : (
@@ -636,16 +659,20 @@ export function Mod00RingkasanAlur({
                     {stepGeraiList.map((g) => (
                       <div
                         key={g.id}
-                        className="rounded-xl bg-white dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 px-3.5 py-2.5 flex items-center justify-between gap-2"
+                        className="rounded-xl gradient-card-subtle px-3.5 py-2.5 flex items-center justify-between gap-2"
                       >
                         <div className="min-w-0">
-                          <p className="font-mono text-xs font-bold text-[#0B2A4A] dark:text-blue-300 truncate">
+                          <p className="font-mono text-xs font-bold text-[#FACC15] truncate">
                             {g.nomorAset}
                           </p>
-                          <p className="text-[11px] text-slate-600 dark:text-slate-300 truncate">
+                          <p className="text-[11px] text-blue-100 truncate">
                             {g.desa} ·{' '}
-                            <span className="font-mono">
-                              {g.nilaiBAST > 0 ? formatRupiah(g.nilaiBAST) : 'Menunggu BAST'}
+                            <span className="font-mono text-[#7DD3FC]">
+                              {g.nilaiBAST > 0 ? (
+                                <AnimatedNumber value={g.nilaiBAST} formatter={formatRupiah} duration={650} />
+                              ) : (
+                                'Menunggu BAST'
+                              )}
                             </span>
                           </p>
                         </div>
@@ -656,41 +683,42 @@ export function Mod00RingkasanAlur({
                 )}
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-blue-200/60 dark:border-blue-800/60">
-                <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                  Aktor utama: <strong className="text-[#0B1C30] dark:text-white">{activeStepItem.aktor}</strong>
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-blue-400/20">
+                <span className="text-[11px] text-blue-200/80">
+                  Aktor utama: <strong className="text-[#FACC15]">{activeStepItem.aktor}</strong>
                 </span>
-                <button
+                <GradientButton
                   type="button"
+                  variant="default"
+                  size="sm"
                   onClick={() => handleJumpModule(activeStepDetail.targetModule)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0B2A4A] dark:bg-blue-600 text-white text-xs font-semibold hover:opacity-95 cursor-pointer"
                 >
                   <span>{activeStepDetail.targetModuleLabel}</span>
-                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </button>
+                  <ArrowRight className="w-3.5 h-3.5 text-[#FACC15]" aria-hidden="true" />
+                </GradientButton>
               </div>
             </div>
           )}
         </section>
       </div>
 
-      {/* Ambang Transisi Antar-Langkah (Clickable rows) */}
-      <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm flex flex-col gap-4">
+      {/* Ambang Transisi Antar-Langkah */}
+      <section className="gradient-card rounded-2xl p-6 shadow-lg flex flex-col gap-4">
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-[#0E9F8E]" aria-hidden="true" />
-            <h2 className="text-base font-bold text-[#0B1C30] dark:text-white">
+            <ShieldCheck className="w-4 h-4 text-[#FACC15]" aria-hidden="true" />
+            <h2 className="text-base font-bold text-[#E2EEFF]">
               Ambang Transisi Antar-Langkah
             </h2>
           </div>
-          <span className="text-xs text-slate-500 dark:text-slate-400">
+          <span className="text-xs text-[#7DD3FC]">
             Klik baris tabel untuk membuka rincian langkah terkait
           </span>
         </div>
 
-        <div className="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-xl">
+        <div className="overflow-x-auto gradient-card-subtle rounded-xl">
           <table className="w-full text-left border-collapse text-xs">
-            <thead className="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+            <thead className="bg-[#04142E]/85 text-[#FACC15] border-b border-blue-400/25">
               <tr>
                 <th className="px-4 py-3 font-semibold">Fase</th>
                 <th className="px-4 py-3 font-semibold">Kondisi Pemicu</th>
@@ -698,7 +726,7 @@ export function Mod00RingkasanAlur({
                 <th className="px-4 py-3 font-semibold">Keluaran</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+            <tbody className="divide-y divide-blue-400/15">
               {AMBANG_TRANSISI.map((row) => {
                 const activeRow = selectedStep === row.step;
                 return (
@@ -707,18 +735,18 @@ export function Mod00RingkasanAlur({
                     onClick={() => setSelectedStep(row.step)}
                     className={`cursor-pointer transition-colors ${
                       activeRow
-                        ? 'bg-blue-50/80 dark:bg-blue-950/40'
-                        : 'hover:bg-slate-50 dark:hover:bg-slate-800/40'
+                        ? 'bg-blue-800/45'
+                        : 'hover:bg-blue-900/35'
                     }`}
                   >
-                    <td className="px-4 py-3 font-mono font-semibold whitespace-nowrap text-[#0B2A4A] dark:text-blue-300">
+                    <td className="px-4 py-3 font-mono font-semibold whitespace-nowrap text-[#FACC15]">
                       {row.fase}
                     </td>
-                    <td className="px-4 py-3 text-slate-700 dark:text-slate-300">{row.kondisi}</td>
-                    <td className="px-4 py-3 text-slate-700 dark:text-slate-300">
+                    <td className="px-4 py-3 text-blue-100">{row.kondisi}</td>
+                    <td className="px-4 py-3 text-blue-100">
                       {row.intervensi}
                     </td>
-                    <td className="px-4 py-3 font-medium text-[#0B1C30] dark:text-white">
+                    <td className="px-4 py-3 font-medium text-[#E2EEFF]">
                       {row.keluaran}
                     </td>
                   </tr>

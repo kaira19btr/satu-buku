@@ -1,6 +1,8 @@
 import { CheckCircle2, FileCheck2, Info, XCircle } from 'lucide-react';
 import { useState } from 'react';
 import { IllustrativeBadge } from '../../components/StatusBadge';
+import { AnimatedNumber } from '../../components/ui/animated-number';
+import { GradientButton } from '../../components/ui/gradient-button';
 import { useApp } from '../../context/AppContext';
 import { formatRupiah, maskPersonName } from '../../lib/scoring';
 
@@ -28,29 +30,29 @@ export function Mod09AntreanPersetujuan() {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 flex-wrap">
-            <h1 className="text-2xl font-bold text-[#0B1C30] dark:text-white">
+            <h1 className="text-2xl font-bold text-[#0B1C30] dark:text-[#E2EEFF]">
               Antrean Persetujuan (HITL)
             </h1>
-            <span className="px-2.5 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-blue-800 dark:text-blue-200 text-xs font-semibold">
+            <span className="px-2.5 py-1 rounded-full bg-gradient-to-r from-[#0B2A4A] to-[#1D4ED8] border border-sky-400/50 text-[#E2EEFF] text-xs font-semibold shadow-xs">
               Perluasan prototipe (di luar naskah esai)
             </span>
             <IllustrativeBadge />
           </div>
-          <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
+          <p className="text-sm text-slate-600 dark:text-blue-200/85 mt-1">
             Draf disusun sistem; rekomendasi pemotongan tetap oleh KPA BUN.
           </p>
         </div>
       </div>
 
-      <div className="rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 px-4 py-3 text-xs text-blue-900 dark:text-blue-200 flex items-center gap-2">
-        <Info className="w-4 h-4 shrink-0" aria-hidden="true" />
+      <div className="rounded-xl gradient-card-subtle px-4 py-3 text-xs text-blue-100 flex items-center gap-2">
+        <Info className="w-4 h-4 shrink-0 text-[#FACC15]" aria-hidden="true" />
         <span>
-          Keputusan pada modul ini bersifat <em>Human-in-the-Loop</em>: menyetujui mengubah status menjadi <strong>Direkomendasikan</strong>, sedangkan menolak mengembalikan gerai ke antrean reviu (Langkah 6) dengan catatan wajib.
+          Keputusan pada modul ini bersifat <em>Human-in-the-Loop</em>: menyetujui mengubah status menjadi <strong className="text-[#4ADE80]">Direkomendasikan</strong>, sedangkan menolak mengembalikan gerai ke antrean reviu (Langkah 6) dengan catatan wajib.
         </span>
       </div>
 
       {draftList.length === 0 ? (
-        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-8 text-center text-sm text-slate-500">
+        <div className="gradient-card rounded-2xl p-8 text-center text-sm text-blue-200">
           Belum ada draf rekomendasi pemotongan. Susun draf dari Modul 03 untuk gerai berstatus Cocok.
         </div>
       ) : (
@@ -58,22 +60,22 @@ export function Mod09AntreanPersetujuan() {
           {draftList.map((draft) => (
             <article
               key={draft.id}
-              className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm flex flex-col gap-4"
+              className="gradient-card rounded-2xl p-6 shadow-lg flex flex-col gap-4"
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <div className="flex items-center gap-2.5 flex-wrap">
-                    <span className="font-mono text-sm font-bold px-2.5 py-1 rounded-lg bg-[#0B2A4A] text-white">
+                    <span className="font-mono text-sm font-bold px-2.5 py-1 rounded-lg bg-[#04142E] text-[#FACC15] border border-[#FACC15]/40">
                       {draft.nomorBerkas}
                     </span>
-                    <span className="font-mono text-xs font-semibold text-slate-600 dark:text-slate-300">
+                    <span className="font-mono text-xs font-semibold text-[#7DD3FC]">
                       {draft.nomorAset}
                     </span>
                   </div>
-                  <h2 className="text-base font-bold text-[#0B1C30] dark:text-white mt-2">
+                  <h2 className="text-base font-bold text-[#E2EEFF] mt-2">
                     {draft.desa}
                   </h2>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-blue-200/80">
                     Pengusul: {maskPersonName(draft.pengusul, maskNames)} · Dibuat {draft.tanggalDibuat}
                   </p>
                 </div>
@@ -82,10 +84,10 @@ export function Mod09AntreanPersetujuan() {
                   <span
                     className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border ${
                       draft.status === 'Direkomendasikan'
-                        ? 'bg-[#2E9E5B]/15 text-[#1F7A43] border-[#2E9E5B]/40 dark:text-emerald-300'
+                        ? 'bg-[#2E9E5B]/20 text-[#6EE79D] border-[#2E9E5B]/50'
                         : draft.status === 'Ditolak'
-                          ? 'bg-[#D64545]/15 text-[#B12A2E] border-[#D64545]/40 dark:text-red-300'
-                          : 'bg-[#E0A800]/15 text-[#8A6500] border-[#E0A800]/40 dark:text-amber-300'
+                          ? 'bg-[#D64545]/20 text-[#FCA5A5] border-[#D64545]/50'
+                          : 'bg-[#E0A800]/20 text-[#FDE047] border-[#E0A800]/50'
                     }`}
                   >
                     {draft.status === 'Direkomendasikan' && <CheckCircle2 className="w-3.5 h-3.5" />}
@@ -93,67 +95,69 @@ export function Mod09AntreanPersetujuan() {
                     {draft.status === 'Menunggu Persetujuan' && <FileCheck2 className="w-3.5 h-3.5" />}
                     <span>{draft.status}</span>
                   </span>
-                  <p className="font-mono text-sm font-bold text-[#0B1C30] dark:text-white mt-2">
-                    {formatRupiah(draft.nilaiCicilanIlustratif)} / bln (ilustratif)
+                  <p className="font-mono text-sm font-bold text-[#FACC15] mt-2">
+                    <AnimatedNumber value={draft.nilaiCicilanIlustratif} formatter={formatRupiah} duration={600} /> / bln (ilustratif)
                   </p>
                 </div>
               </div>
 
               {/* Ringkasan 4 Bukti */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-                <div className="p-2.5 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
-                  <span className="text-slate-500 block text-[11px]">BAST</span>
-                  <span className="font-semibold text-[#2E9E5B]">
+                <div className="p-2.5 rounded-xl gradient-card-subtle">
+                  <span className="text-blue-200/75 block text-[11px]">BAST</span>
+                  <span className="font-semibold text-[#4ADE80]">
                     {draft.ringkasanEmpatBukti.bast ? 'Ada' : 'Belum'}
                   </span>
                 </div>
-                <div className="p-2.5 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
-                  <span className="text-slate-500 block text-[11px]">Tagihan Bank</span>
-                  <span className="font-semibold text-[#2E9E5B]">
+                <div className="p-2.5 rounded-xl gradient-card-subtle">
+                  <span className="text-blue-200/75 block text-[11px]">Tagihan Bank</span>
+                  <span className="font-semibold text-[#4ADE80]">
                     {draft.ringkasanEmpatBukti.tagihan ? 'Ada' : 'Belum'}
                   </span>
                 </div>
-                <div className="p-2.5 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
-                  <span className="text-slate-500 block text-[11px]">Catatan Aset</span>
-                  <span className="font-semibold text-[#2E9E5B]">
+                <div className="p-2.5 rounded-xl gradient-card-subtle">
+                  <span className="text-blue-200/75 block text-[11px]">Catatan Aset</span>
+                  <span className="font-semibold text-[#4ADE80]">
                     {draft.ringkasanEmpatBukti.catatanAset ? 'Ada' : 'Belum'}
                   </span>
                 </div>
-                <div className="p-2.5 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
-                  <span className="text-slate-500 block text-[11px]">Bukti Operasi</span>
-                  <span className="font-semibold text-[#2E9E5B]">
+                <div className="p-2.5 rounded-xl gradient-card-subtle">
+                  <span className="text-blue-200/75 block text-[11px]">Bukti Operasi</span>
+                  <span className="font-semibold text-[#4ADE80]">
                     {draft.ringkasanEmpatBukti.buktiOperasi}
                   </span>
                 </div>
               </div>
 
               {draft.catatanPenolakan && (
-                <p className="text-xs text-[#B12A2E] dark:text-red-300 bg-[#D64545]/10 px-3 py-2 rounded-xl border border-[#D64545]/30">
+                <p className="text-xs text-red-200 gradient-card-danger px-3 py-2 rounded-xl">
                   Catatan penolakan: {draft.catatanPenolakan}
                 </p>
               )}
 
               {draft.status === 'Menunggu Persetujuan' && (
-                <div className="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
-                  <button
+                <div className="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-blue-400/20">
+                  <GradientButton
                     type="button"
+                    variant="danger"
+                    size="sm"
                     onClick={() => {
                       setRejectDraftId(draft.id);
                       setRejectReason('');
                     }}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-[#D64545] text-[#D64545] text-xs font-semibold hover:bg-[#D64545]/10 cursor-pointer"
                   >
                     <XCircle className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Tolak &amp; Kembalikan ke Reviu</span>
-                  </button>
-                  <button
+                  </GradientButton>
+                  <GradientButton
                     type="button"
+                    variant="emerald"
+                    size="sm"
                     onClick={() => handleApprove(draft.id, draft.nomorBerkas)}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#2E9E5B] text-white text-xs font-semibold hover:opacity-95 cursor-pointer"
                   >
                     <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Setujui Rekomendasi</span>
-                  </button>
+                  </GradientButton>
                 </div>
               )}
             </article>
@@ -165,7 +169,7 @@ export function Mod09AntreanPersetujuan() {
       {rejectDraftId && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div
-            className="fixed inset-0 bg-black/50 backdrop-blur-xs"
+            className="fixed inset-0 bg-black/60 backdrop-blur-xs"
             onClick={() => setRejectDraftId(null)}
             aria-hidden="true"
           />
@@ -174,13 +178,13 @@ export function Mod09AntreanPersetujuan() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="reject-modal-title"
-            className="relative z-50 w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 shadow-xl flex flex-col gap-4"
+            className="relative z-50 w-full max-w-md gradient-card rounded-2xl p-6 shadow-2xl flex flex-col gap-4"
           >
-            <h3 id="reject-modal-title" className="text-base font-bold text-[#0B1C30] dark:text-white">
+            <h3 id="reject-modal-title" className="text-base font-bold text-[#E2EEFF]">
               Alasan Penolakan Draf Rekomendasi
             </h3>
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="reject-reason" className="text-xs font-semibold">
+              <label htmlFor="reject-reason" className="text-xs font-semibold text-blue-100">
                 Catatan Penolakan (Wajib)
               </label>
               <textarea
@@ -190,23 +194,21 @@ export function Mod09AntreanPersetujuan() {
                 onChange={(e) => setRejectReason(e.target.value)}
                 required
                 placeholder="Mis. Perlu klarifikasi ulang nilai BAST bersama tim verifikasi daerah..."
-                className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F8FAFC] dark:bg-slate-800 text-xs"
+                className="px-3 py-2 rounded-xl gradient-input text-xs focus:outline-none focus:ring-2 focus:ring-[#FACC15]"
               />
             </div>
             <div className="flex justify-end gap-2">
-              <button
+              <GradientButton
                 type="button"
+                variant="secondary"
+                size="sm"
                 onClick={() => setRejectDraftId(null)}
-                className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold cursor-pointer"
               >
                 Batal
-              </button>
-              <button
-                type="submit"
-                className="px-4 py-2 rounded-xl bg-[#D64545] text-white text-xs font-semibold cursor-pointer"
-              >
+              </GradientButton>
+              <GradientButton type="submit" variant="danger" size="sm">
                 Tolak &amp; Catat ke Audit
-              </button>
+              </GradientButton>
             </div>
           </form>
         </div>

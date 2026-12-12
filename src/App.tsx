@@ -43,9 +43,16 @@ function AppRouter() {
     showToast,
   } = useApp();
 
-  const [currentHash, setCurrentHash] = useState<string>(() =>
-    normalizeHash(window.location.hash)
-  );
+  const [currentHash, setCurrentHash] = useState<string>(() => {
+    const raw = normalizeHash(window.location.hash);
+    if (raw.startsWith('#/status') || raw.startsWith('#/referensi')) {
+      return raw;
+    }
+    if (raw !== '#/') {
+      window.history.replaceState(null, '', '#/');
+    }
+    return '#/';
+  });
 
   const navigateHash = (targetHash: string) => {
     const normalized = normalizeHash(targetHash);
@@ -70,7 +77,7 @@ function AppRouter() {
   useEffect(() => {
     if (appModuleFromHash) {
       if (!isAuthenticated) {
-        navigateHash('#/masuk');
+        navigateHash('#/');
         return;
       }
       if (!canAccessModule(currentRole, appModuleFromHash)) {
@@ -160,7 +167,7 @@ function AppRouter() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC] dark:bg-slate-950 text-[#0B1C30] dark:text-slate-100">
+    <div className="min-h-screen flex flex-col bg-white dark:bg-[#020B1A] text-[#0B1C30] dark:text-[#E2EEFF]">
       <PublicNavbar currentHash={currentHash} onNavigateHash={navigateHash} />
       <main className="flex-1 flex flex-col">{renderPublicPage()}</main>
       <PublicFooter />

@@ -3,6 +3,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { MODULES_META, canAccessModule, getRequiredRoleHint } from '../data/seed';
 import { ModuleId } from '../types';
+import { AnimatedNumber } from './ui/animated-number';
+import { GradientButton } from './ui/gradient-button';
 
 interface SearchResult {
   id: string;
@@ -170,7 +172,7 @@ export function SearchPalette({
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4">
       <div
-        className="fixed inset-0 bg-black/50 backdrop-blur-xs"
+        className="fixed inset-0 bg-black/60 backdrop-blur-xs"
         onClick={() => setSearchPaletteOpen(false)}
         aria-hidden="true"
       />
@@ -179,35 +181,43 @@ export function SearchPalette({
         aria-modal="true"
         aria-label="Palet pencarian cepat"
         onKeyDown={handleKeyDown}
-        className="relative z-50 w-full max-w-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl overflow-hidden"
+        className="relative z-50 w-full max-w-xl gradient-card rounded-2xl shadow-2xl overflow-hidden"
       >
-        <div className="flex items-center gap-3 px-4 py-3 border-b border-slate-200 dark:border-slate-800">
-          <Search className="w-4 h-4 text-slate-400 shrink-0" aria-hidden="true" />
+        <div className="flex items-center gap-3 px-4 py-3 border-b border-blue-400/20">
+          <Search className="w-4 h-4 text-[#7DD3FC] shrink-0" aria-hidden="true" />
           <input
             ref={inputRef}
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Cari modul, nomor aset (KDMP-...), desa, atau pengaduan..."
-            className="flex-1 bg-transparent text-sm text-[#0B1C30] dark:text-white focus:outline-none"
+            className="flex-1 bg-transparent text-sm text-[#E2EEFF] placeholder:text-blue-200/60 focus:outline-none"
           />
-          <button
+          <GradientButton
             type="button"
+            variant="secondary"
+            size="icon"
             onClick={() => setSearchPaletteOpen(false)}
             aria-label="Tutup palet pencarian"
-            className="p-1 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+            className="w-8 h-8"
           >
             <X className="w-4 h-4" />
-          </button>
+          </GradientButton>
         </div>
 
         <div className="p-2 max-h-80 overflow-y-auto">
-          <p className="px-3 py-1.5 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
-            {query.trim() ? `Hasil Pencarian (${results.length})` : 'Rekomendasi Pencarian Cepat'}
+          <p className="px-3 py-1.5 text-[11px] font-semibold text-[#FACC15] uppercase tracking-wider">
+            {query.trim() ? (
+              <>
+                Hasil Pencarian (<AnimatedNumber value={results.length} duration={300} className="font-mono" />)
+              </>
+            ) : (
+              'Rekomendasi Pencarian Cepat'
+            )}
           </p>
 
           {results.length === 0 ? (
-            <p className="px-3 py-6 text-center text-xs text-slate-500">
+            <p className="px-3 py-6 text-center text-xs text-blue-200/80">
               Tidak ditemukan hasil untuk &quot;{query}&quot;.
             </p>
           ) : (
@@ -222,12 +232,12 @@ export function SearchPalette({
                       onMouseEnter={() => setSelectedIndex(idx)}
                       className={`w-full text-left px-3 py-2.5 rounded-xl flex items-center justify-between gap-3 cursor-pointer transition-colors ${
                         active
-                          ? 'bg-blue-50 dark:bg-slate-800 text-[#0B2A4A] dark:text-white'
-                          : 'text-slate-700 dark:text-slate-300'
+                          ? 'gradient-card-subtle text-[#E2EEFF]'
+                          : 'text-blue-100/85 hover:bg-blue-900/35'
                       }`}
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <span className="shrink-0 text-slate-400">
+                        <span className="shrink-0 text-[#FACC15]">
                           {item.id === 'quick-audit' ? (
                             <History className="w-4 h-4" />
                           ) : item.id === 'quick-hitl' ? (
@@ -238,16 +248,16 @@ export function SearchPalette({
                         </span>
                         <div className="min-w-0">
                           <p className="text-xs font-semibold truncate">{item.judul}</p>
-                          <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                          <p className="text-[11px] text-blue-200/75 truncate">
                             {item.subjudul}
                           </p>
                         </div>
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">
+                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#04142E]/80 border border-blue-400/25 text-[#7DD3FC]">
                           {item.kategori}
                         </span>
-                        <ArrowRight className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
+                        <ArrowRight className="w-3.5 h-3.5 text-[#7DD3FC]" aria-hidden="true" />
                       </div>
                     </button>
                   </li>
@@ -257,7 +267,7 @@ export function SearchPalette({
           )}
         </div>
 
-        <div className="px-4 py-2 border-t border-slate-200 dark:border-slate-800 bg-[#F8FAFC] dark:bg-slate-950/60 flex items-center justify-between text-[11px] text-slate-500">
+        <div className="px-4 py-2 border-t border-blue-400/20 bg-[#04142E]/80 flex items-center justify-between text-[11px] text-blue-200/80">
           <span>Gunakan ↑ ↓ untuk memilih · Enter untuk membuka</span>
           <span>ESC untuk menutup</span>
         </div>

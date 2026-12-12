@@ -132,7 +132,7 @@ html {
 
 .dark-sidebar-scroll {
   scrollbar-width: thin;
-  scrollbar-color: #1E4976 #06182B;
+  scrollbar-color: #2563EB #051638;
 }
 
 .dark-sidebar-scroll::-webkit-scrollbar {
@@ -140,12 +140,620 @@ html {
 }
 
 .dark-sidebar-scroll::-webkit-scrollbar-track {
-  background: #06182B;
+  background: #051638;
 }
 
 .dark-sidebar-scroll::-webkit-scrollbar-thumb {
-  background-color: #1E4976;
+  background-color: #2563EB;
   border-radius: 9999px;
+}
+
+@keyframes sidebar-aurora-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(14px, -18px, 0) scale(1.14);
+    opacity: 1;
+  }
+}
+
+@keyframes sidebar-aurora-float-alt {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(-16px, 16px, 0) scale(1.18);
+    opacity: 0.95;
+  }
+}
+
+@keyframes sidebar-grid-scroll {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 28px 28px;
+  }
+}
+
+@keyframes sidebar-beam-sweep {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.75;
+  }
+  80% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(420%);
+    opacity: 0;
+  }
+}
+
+@keyframes sidebar-shimmer {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.animate-sidebar-aurora {
+  animation: sidebar-aurora-float 9s ease-in-out infinite;
+}
+
+.animate-sidebar-aurora-alt {
+  animation: sidebar-aurora-float-alt 11s ease-in-out infinite;
+}
+
+.sidebar-futuristic-grid {
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.085) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.085) 1px, transparent 1px);
+  background-size: 28px 28px;
+  animation: sidebar-grid-scroll 14s linear infinite;
+}
+
+.sidebar-scan-beam {
+  animation: sidebar-beam-sweep 7.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.sidebar-active-card {
+  position: relative;
+  overflow: hidden;
+  background-image:
+    linear-gradient(125deg, #1E40AF 0%, #1D4ED8 38%, #0284C7 78%, #0E7490 100%);
+  box-shadow:
+    0 6px 20px -4px rgba(2, 132, 199, 0.48),
+    inset 0 1px 0 rgba(125, 211, 252, 0.45);
+}
+
+.sidebar-active-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(125, 211, 252, 0.22),
+    rgba(250, 204, 21, 0.14),
+    transparent
+  );
+  animation: sidebar-shimmer 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@layer base {
+  @property --pos-x {
+    syntax: '<percentage>';
+    initial-value: 11.14%;
+    inherits: false;
+  }
+
+  @property --pos-y {
+    syntax: '<percentage>';
+    initial-value: 140%;
+    inherits: false;
+  }
+
+  @property --spread-x {
+    syntax: '<percentage>';
+    initial-value: 150%;
+    inherits: false;
+  }
+
+  @property --spread-y {
+    syntax: '<percentage>';
+    initial-value: 180.06%;
+    inherits: false;
+  }
+
+  @property --color-1 {
+    syntax: '<color>';
+    initial-value: #04142E;
+    inherits: false;
+  }
+
+  @property --color-2 {
+    syntax: '<color>';
+    initial-value: #0B2A4A;
+    inherits: false;
+  }
+
+  @property --color-3 {
+    syntax: '<color>';
+    initial-value: #1E40AF;
+    inherits: false;
+  }
+
+  @property --color-4 {
+    syntax: '<color>';
+    initial-value: #1D4ED8;
+    inherits: false;
+  }
+
+  @property --color-5 {
+    syntax: '<color>';
+    initial-value: #0E7490;
+    inherits: false;
+  }
+
+  @property --border-angle {
+    syntax: '<angle>';
+    initial-value: 20deg;
+    inherits: true;
+  }
+
+  @property --border-color-1 {
+    syntax: '<color>';
+    initial-value: hsla(45, 96%, 56%, 0.28);
+    inherits: true;
+  }
+
+  @property --border-color-2 {
+    syntax: '<color>';
+    initial-value: hsla(200, 95%, 60%, 0.75);
+    inherits: true;
+  }
+
+  @property --stop-1 {
+    syntax: '<percentage>';
+    initial-value: 37.35%;
+    inherits: false;
+  }
+
+  @property --stop-2 {
+    syntax: '<percentage>';
+    initial-value: 61.36%;
+    inherits: false;
+  }
+
+  @property --stop-3 {
+    syntax: '<percentage>';
+    initial-value: 78.42%;
+    inherits: false;
+  }
+
+  @property --stop-4 {
+    syntax: '<percentage>';
+    initial-value: 89.52%;
+    inherits: false;
+  }
+
+  @property --stop-5 {
+    syntax: '<percentage>';
+    initial-value: 100%;
+    inherits: false;
+  }
+}
+
+@layer components {
+  .gradient-button {
+    @apply relative appearance-none cursor-pointer;
+    background: radial-gradient(
+      var(--spread-x) var(--spread-y) at var(--pos-x) var(--pos-y),
+      var(--color-1) var(--stop-1),
+      var(--color-2) var(--stop-2),
+      var(--color-3) var(--stop-3),
+      var(--color-4) var(--stop-4),
+      var(--color-5) var(--stop-5)
+    );
+    transition:
+      --pos-x 0.5s,
+      --pos-y 0.5s,
+      --spread-x 0.5s,
+      --spread-y 0.5s,
+      --color-1 0.5s,
+      --color-2 0.5s,
+      --color-3 0.5s,
+      --color-4 0.5s,
+      --color-5 0.5s,
+      --border-angle 0.5s,
+      --border-color-1 0.5s,
+      --border-color-2 0.5s,
+      --stop-1 0.5s,
+      --stop-2 0.5s,
+      --stop-3 0.5s,
+      --stop-4 0.5s,
+      --stop-5 0.5s,
+      transform 0.15s ease;
+  }
+
+  .gradient-button::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      var(--border-angle),
+      var(--border-color-1),
+      var(--border-color-2)
+    );
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .gradient-button:hover {
+    --pos-x: 0%;
+    --pos-y: 91.51%;
+    --spread-x: 120.24%;
+    --spread-y: 103.18%;
+    --color-1: #FACC15;
+    --color-2: #0284C7;
+    --color-3: #1D4ED8;
+    --color-4: #0B2A4A;
+    --color-5: #04142E;
+    --border-angle: 190deg;
+    --border-color-1: hsla(200, 95%, 70%, 0.22);
+    --border-color-2: hsla(45, 96%, 56%, 0.85);
+    --stop-1: 0%;
+    --stop-2: 12%;
+    --stop-3: 28%;
+    --stop-4: 70%;
+    --stop-5: 90%;
+  }
+
+  /* Gold + Royal Blue Variant (Hero CTA & High-Emphasis Actions) */
+  .gradient-button-variant {
+    --color-1: #061B3A;
+    --color-2: #1D4ED8;
+    --color-3: #0284C7;
+    --color-4: #CA8A04;
+    --color-5: #FACC15;
+    --border-angle: 200deg;
+    --border-color-1: hsla(45, 96%, 58%, 0.85);
+    --border-color-2: hsla(205, 95%, 65%, 0.25);
+  }
+
+  .gradient-button-variant:hover {
+    --pos-x: 0%;
+    --pos-y: 95.51%;
+    --spread-x: 112%;
+    --spread-y: 110.2%;
+    --color-1: #FDE047;
+    --color-2: #FACC15;
+    --color-3: #1D4ED8;
+    --color-4: #0B2A4A;
+    --color-5: #04142E;
+    --stop-1: 0%;
+    --stop-2: 14%;
+    --stop-3: 36%;
+    --stop-4: 72%;
+    --stop-5: 92%;
+    --border-angle: 210deg;
+    --border-color-1: hsla(205, 95%, 70%, 0.25);
+    --border-color-2: hsla(45, 96%, 62%, 0.9);
+  }
+
+  /* Secondary Blue-Navy Gradient Variant (zero white surfaces) */
+  .gradient-button-secondary {
+    --color-1: #061B3A;
+    --color-2: #0D2D5E;
+    --color-3: #164488;
+    --color-4: #103266;
+    --color-5: #082044;
+    --border-angle: 160deg;
+    --border-color-1: hsla(200, 92%, 62%, 0.42);
+    --border-color-2: hsla(45, 96%, 56%, 0.48);
+  }
+
+  .gradient-button-secondary:hover {
+    --pos-x: 0%;
+    --pos-y: 92%;
+    --spread-x: 120%;
+    --spread-y: 105%;
+    --color-1: #FACC15;
+    --color-2: #0284C7;
+    --color-3: #1D4ED8;
+    --color-4: #0B2A4A;
+    --color-5: #04142E;
+    --stop-1: 0%;
+    --stop-2: 14%;
+    --stop-3: 34%;
+    --stop-4: 72%;
+    --stop-5: 92%;
+    --border-angle: 200deg;
+    --border-color-1: hsla(200, 95%, 68%, 0.35);
+    --border-color-2: hsla(45, 96%, 58%, 0.85);
+  }
+
+  .dark .gradient-button-secondary {
+    --color-1: #031024;
+    --color-2: #081E3E;
+    --color-3: #103163;
+    --color-4: #0B254B;
+    --color-5: #04132A;
+    --border-color-1: hsla(205, 85%, 60%, 0.32);
+    --border-color-2: hsla(45, 93%, 54%, 0.42);
+  }
+
+  .dark .gradient-button-secondary:hover {
+    --color-1: #FACC15;
+    --color-2: #1D4ED8;
+    --color-3: #173B6B;
+    --color-4: #0F294A;
+    --color-5: #041226;
+    --border-color-1: hsla(210, 80%, 70%, 0.3);
+    --border-color-2: hsla(45, 96%, 56%, 0.75);
+  }
+
+  /* Teal Operational Variant */
+  .gradient-button-teal {
+    --color-1: #042F2E;
+    --color-2: #115E59;
+    --color-3: #0D9488;
+    --color-4: #0E9F8E;
+    --color-5: #0F766E;
+    --border-angle: 25deg;
+    --border-color-1: hsla(170, 80%, 60%, 0.3);
+    --border-color-2: hsla(45, 96%, 56%, 0.65);
+  }
+
+  .gradient-button-teal:hover {
+    --pos-x: 0%;
+    --pos-y: 92%;
+    --spread-x: 118%;
+    --spread-y: 105%;
+    --color-1: #FACC15;
+    --color-2: #2DD4BF;
+    --color-3: #0E9F8E;
+    --color-4: #115E59;
+    --color-5: #042F2E;
+    --stop-1: 0%;
+    --stop-2: 14%;
+    --stop-3: 34%;
+    --stop-4: 72%;
+    --stop-5: 90%;
+    --border-angle: 195deg;
+    --border-color-1: hsla(170, 80%, 70%, 0.25);
+    --border-color-2: hsla(45, 96%, 60%, 0.85);
+  }
+
+  /* Emerald Approval / Cocok Variant */
+  .gradient-button-emerald {
+    --color-1: #052E16;
+    --color-2: #14532D;
+    --color-3: #15803D;
+    --color-4: #2E9E5B;
+    --color-5: #166534;
+    --border-angle: 25deg;
+    --border-color-1: hsla(142, 70%, 60%, 0.3);
+    --border-color-2: hsla(45, 96%, 56%, 0.55);
+  }
+
+  .gradient-button-emerald:hover {
+    --pos-x: 0%;
+    --pos-y: 92%;
+    --spread-x: 118%;
+    --spread-y: 105%;
+    --color-1: #FACC15;
+    --color-2: #4ADE80;
+    --color-3: #2E9E5B;
+    --color-4: #14532D;
+    --color-5: #052E16;
+    --stop-1: 0%;
+    --stop-2: 14%;
+    --stop-3: 34%;
+    --stop-4: 72%;
+    --stop-5: 90%;
+    --border-angle: 195deg;
+    --border-color-1: hsla(142, 76%, 65%, 0.3);
+    --border-color-2: hsla(45, 96%, 58%, 0.8);
+  }
+
+  /* Amber Hold / Ditahan Variant */
+  .gradient-button-amber {
+    --color-1: #451A03;
+    --color-2: #78350F;
+    --color-3: #B45309;
+    --color-4: #D97706;
+    --color-5: #92400E;
+    --border-angle: 25deg;
+    --border-color-1: hsla(45, 96%, 60%, 0.35);
+    --border-color-2: hsla(38, 92%, 50%, 0.85);
+  }
+
+  .gradient-button-amber:hover {
+    --pos-x: 0%;
+    --pos-y: 92%;
+    --spread-x: 118%;
+    --spread-y: 105%;
+    --color-1: #FDE047;
+    --color-2: #F59E0B;
+    --color-3: #B45309;
+    --color-4: #78350F;
+    --color-5: #451A03;
+    --stop-1: 0%;
+    --stop-2: 14%;
+    --stop-3: 34%;
+    --stop-4: 72%;
+    --stop-5: 90%;
+    --border-angle: 195deg;
+    --border-color-1: hsla(38, 95%, 70%, 0.3);
+    --border-color-2: hsla(48, 96%, 65%, 0.9);
+  }
+
+  /* Danger / Reject / Tidak Cocok Variant */
+  .gradient-button-danger {
+    --color-1: #450A0A;
+    --color-2: #7F1D1D;
+    --color-3: #B91C1C;
+    --color-4: #D64545;
+    --color-5: #991B1B;
+    --border-angle: 25deg;
+    --border-color-1: hsla(0, 84%, 65%, 0.3);
+    --border-color-2: hsla(45, 96%, 56%, 0.55);
+  }
+
+  .gradient-button-danger:hover {
+    --pos-x: 0%;
+    --pos-y: 92%;
+    --spread-x: 118%;
+    --spread-y: 105%;
+    --color-1: #FACC15;
+    --color-2: #F87171;
+    --color-3: #D64545;
+    --color-4: #7F1D1D;
+    --color-5: #450A0A;
+    --stop-1: 0%;
+    --stop-2: 14%;
+    --stop-3: 34%;
+    --stop-4: 72%;
+    --stop-5: 90%;
+    --border-angle: 195deg;
+    --border-color-1: hsla(0, 84%, 70%, 0.3);
+    --border-color-2: hsla(45, 96%, 58%, 0.8);
+  }
+
+  /* Sidebar Dark Gradient Button (zero white pixels) */
+  .gradient-button-sidebar {
+    --color-1: #071A2E;
+    --color-2: #0D2D4F;
+    --color-3: #133E7C;
+    --color-4: #103254;
+    --color-5: #092038;
+    --border-angle: 25deg;
+    --border-color-1: hsla(199, 89%, 60%, 0.35);
+    --border-color-2: hsla(45, 96%, 56%, 0.55);
+  }
+
+  .gradient-button-sidebar:hover {
+    --pos-x: 0%;
+    --pos-y: 92%;
+    --spread-x: 118%;
+    --spread-y: 105%;
+    --color-1: #FACC15;
+    --color-2: #38BDF8;
+    --color-3: #1D4ED8;
+    --color-4: #0D2D4F;
+    --color-5: #071A2E;
+    --stop-1: 0%;
+    --stop-2: 14%;
+    --stop-3: 34%;
+    --stop-4: 72%;
+    --stop-5: 90%;
+    --border-angle: 195deg;
+    --border-color-1: hsla(199, 89%, 70%, 0.3);
+    --border-color-2: hsla(45, 96%, 56%, 0.85);
+  }
+
+  /* Gradient Card Surfaces matching GradientButton Blue-Navy-Gold Palette (100% opaque fills) */
+  .gradient-card {
+    border: 1px solid transparent;
+    background-image:
+      radial-gradient(150% 180% at 11.14% 140%, #04142E 35%, #0B2A4A 60%, #163C8C 78%, #1D4ED8 90%, #0E7490 100%),
+      linear-gradient(135deg, rgba(56, 189, 248, 0.55), rgba(29, 78, 216, 0.45), rgba(250, 204, 21, 0.55));
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    color: #E2EEFF;
+  }
+
+  .dark .gradient-card {
+    background-image:
+      radial-gradient(150% 180% at 11.14% 140%, #030E22 35%, #071D38 60%, #103078 80%, #173F9E 92%, #0B556B 100%),
+      linear-gradient(135deg, rgba(56, 189, 248, 0.45), rgba(29, 78, 216, 0.35), rgba(250, 204, 21, 0.45));
+  }
+
+  .gradient-card-subtle {
+    border: 1px solid transparent;
+    background-image:
+      radial-gradient(145% 165% at 92% 5%, #0C3A6E 0%, #082650 48%, #051938 82%, #04132C 100%),
+      linear-gradient(135deg, rgba(56, 189, 248, 0.42), rgba(250, 204, 21, 0.28));
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    color: #E2EEFF;
+  }
+
+  .dark .gradient-card-subtle {
+    background-image:
+      radial-gradient(145% 165% at 92% 5%, #0A2E59 0%, #061D3E 48%, #04132B 82%, #020C1E 100%),
+      linear-gradient(135deg, rgba(56, 189, 248, 0.32), rgba(250, 204, 21, 0.22));
+  }
+
+  .gradient-card-gold {
+    border: 1px solid transparent;
+    background-image:
+      radial-gradient(145% 175% at 10% 120%, #061B3A 28%, #0E3470 58%, #1D4ED8 84%, #155E75 100%),
+      linear-gradient(135deg, rgba(250, 204, 21, 0.85), rgba(56, 189, 248, 0.55));
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    color: #E2EEFF;
+  }
+
+  .gradient-card-amber {
+    border: 1px solid transparent;
+    background-image:
+      radial-gradient(140% 165% at 10% 115%, #3B1A06 0%, #592808 32%, #1C2747 68%, #071936 100%),
+      linear-gradient(135deg, rgba(250, 204, 21, 0.75), rgba(245, 158, 11, 0.45));
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    color: #FEF3C7;
+  }
+
+  .gradient-card-teal {
+    border: 1px solid transparent;
+    background-image:
+      radial-gradient(140% 165% at 10% 115%, #063735 0%, #0B4F4C 36%, #0B3152 72%, #051A36 100%),
+      linear-gradient(135deg, rgba(45, 212, 191, 0.65), rgba(250, 204, 21, 0.48));
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    color: #E2FFFB;
+  }
+
+  .gradient-card-danger {
+    border: 1px solid transparent;
+    background-image:
+      radial-gradient(140% 165% at 10% 115%, #470E14 0%, #6B1620 34%, #1B2042 70%, #071733 100%),
+      linear-gradient(135deg, rgba(248, 113, 113, 0.65), rgba(250, 204, 21, 0.35));
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    color: #FEE2E2;
+  }
+
+  .gradient-input {
+    border: 1px solid rgba(56, 189, 248, 0.34);
+    background: linear-gradient(180deg, #061936 0%, #0A254B 100%);
+    color: #E2EEFF;
+  }
+
+  .gradient-input::placeholder {
+    color: rgba(148, 184, 224, 0.65);
+  }
+
+  .gradient-input option {
+    background-color: #071D3B;
+    color: #E2EEFF;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
