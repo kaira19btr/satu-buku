@@ -1,0 +1,244 @@
+<!DOCTYPE html><html lang="id" class="light"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulasi (Mobile) — SATU-BUKU KDMP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d4b0e0732dcd3794===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#0B2A4A',
+        'brand-teal': '#0E9F8E',
+        'bg-muted': '#F4F6F8',
+        'status-cocok': '#2E9E5B',
+        'status-ditahan': '#E0A800',
+        'status-tidak-cocok': '#D64545',
+        'light-primary': '#0B2A4A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EAF1FF',
+        'light-on-primary-container': '#0B2A4A',
+        'light-secondary': '#006B5F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E6F7F5',
+        'light-on-secondary-container': '#003730',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#191C1E',
+        'light-surface': '#FFFFFF',
+        'light-surface-low': '#F4F6F8',
+        'light-surface-container': '#ECEEF0',
+        'light-surface-container-high': '#E2E5E9',
+        'light-on-surface': '#191C1E',
+        'light-on-surface-variant': '#43474E',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#D5D8DF',
+        'light-cocok': '#006D38',
+        'light-on-cocok': '#FFFFFF',
+        'light-cocok-container': '#EAF7EF',
+        'light-on-cocok-container': '#00391A',
+        'light-ditahan': '#795900',
+        'light-on-ditahan': '#FFFFFF',
+        'light-ditahan-container': '#FEF6DF',
+        'light-on-ditahan-container': '#402D00',
+        'light-error': '#B12A2E',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FDECEC',
+        'light-on-error-container': '#68000C',
+        'dark-primary': '#AEC8F0',
+        'dark-on-primary': '#0B2A4A',
+        'dark-primary-container': '#153152',
+        'dark-on-primary-container': '#D3E4FF',
+        'dark-secondary': '#63DAC7',
+        'dark-on-secondary': '#003730',
+        'dark-secondary-container': '#005047',
+        'dark-on-secondary-container': '#B5FFF0',
+        'dark-background': '#0F1419',
+        'dark-on-background': '#E6E8EA',
+        'dark-surface': '#151B22',
+        'dark-surface-low': '#10161C',
+        'dark-surface-container': '#1E262E',
+        'dark-surface-container-high': '#28323C',
+        'dark-on-surface': '#E6E8EA',
+        'dark-on-surface-variant': '#B8BEC7',
+        'dark-outline': '#8D9198',
+        'dark-outline-variant': '#323C47',
+        'dark-cocok': '#71DC92',
+        'dark-on-cocok': '#00391A',
+        'dark-cocok-container': '#0C3B22',
+        'dark-on-cocok-container': '#C3FFCE',
+        'dark-ditahan': '#F8BD26',
+        'dark-on-ditahan': '#402D00',
+        'dark-ditahan-container': '#3D2B00',
+        'dark-on-ditahan-container': '#FFEFD4',
+        'dark-error': '#FFB3AE',
+        'dark-on-error': '#68000C',
+        'dark-error-container': '#4A1216',
+        'dark-on-error-container': '#FFDAD7',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-light-surface-low text-light-on-background font-body min-h-screen flex flex-col">
+
+  <!-- Navbar Mobile -->
+  <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+    <div class="px-gutter-md h-14 flex items-center justify-between gap-2">
+      <a href="../beranda-mobile/BerandaMobile.html" class="flex items-center gap-2 text-light-primary">
+        <span class="material-symbols-outlined text-title-lg text-brand-teal" aria-hidden="true">library_books</span>
+        <span data-design-text-token="title-md" class="font-title text-title-md">SATU-BUKU KDMP</span>
+      </a>
+      <a href="../beranda-mobile/BerandaMobile.html" class="font-label text-label-md text-light-primary px-2.5 py-1 rounded border border-light-outline-variant">Beranda</a>
+    </div>
+  </header>
+
+  <main class="flex-1 py-gutter-lg px-gutter-md flex flex-col gap-gutter-md">
+    <div class="flex flex-col gap-2">
+      <span role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-ditahan-container text-light-on-ditahan-container border border-status-ditahan w-fit">
+        <span class="material-symbols-outlined text-label-md text-light-ditahan" aria-hidden="true">science</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Simulasi ilustratif</span>
+      </span>
+      <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-primary">
+        Simulasi Cocok Dulu, Baru Potong
+      </h1>
+    </div>
+
+    <!-- Kartu Hasil -->
+    <article class="bg-light-surface border-2 border-status-cocok rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Keputusan</span>
+        <span role="status" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-cocok-container text-light-on-cocok-container border border-status-cocok">
+          <span class="material-symbols-outlined text-label-lg text-light-cocok" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">COCOK</span>
+        </span>
+      </div>
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">
+        Seluruh 4 bukti terpenuhi (Peringkat A). Pemotongan Dana Desa diotorisasi.
+      </p>
+      <div class="flex flex-col gap-1">
+        <div class="flex justify-between text-label-md font-label">
+          <span class="text-light-on-surface-variant">Sisa masa tenggang</span>
+          <span class="text-light-primary tabular-nums">4 bln (8/12)</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+          <div class="h-full bg-status-cocok" style="width: 67%;"></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Form Identitas -->
+    <section class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+      <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Identitas Gerai</h2>
+      <div class="flex flex-col gap-1">
+        <label class="font-label text-label-md">Nomor aset</label>
+        <input type="text" value="KDMP-JTG-0042" class="rounded border border-light-outline-variant font-body text-body-sm tabular-nums px-3 py-2">
+      </div>
+      <div class="flex flex-col gap-1">
+        <label class="font-label text-label-md">Nama desa fiktif</label>
+        <input type="text" value="Desa Sukamaju (Ilustratif)" class="rounded border border-light-outline-variant font-body text-body-sm px-3 py-2">
+      </div>
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <div class="flex flex-col gap-1">
+          <label class="font-label text-label-md">Masa tenggang</label>
+          <select class="rounded border border-light-outline-variant font-body text-body-sm px-2 py-2">
+            <option>12 bulan</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-1">
+          <label class="font-label text-label-md">Bulan berjalan</label>
+          <input type="number" value="8" class="rounded border border-light-outline-variant font-body text-body-sm tabular-nums px-2 py-2">
+        </div>
+      </div>
+    </section>
+
+    <!-- Empat Bukti -->
+    <section class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+      <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Empat bukti</h2>
+      <div class="divide-y divide-light-outline-variant text-body-sm font-body">
+        <div class="py-2.5 flex items-center justify-between">
+          <span>1. BAST &amp; Nilai</span>
+          <span class="px-2.5 py-0.5 rounded bg-light-cocok-container text-light-on-cocok-container font-label text-label-md">Ada</span>
+        </div>
+        <div class="py-2.5 flex items-center justify-between">
+          <span>2. Buku Pemilik Aset</span>
+          <span class="px-2.5 py-0.5 rounded bg-light-cocok-container text-light-on-cocok-container font-label text-label-md">Ada</span>
+        </div>
+        <div class="py-2.5 flex items-center justify-between">
+          <span>3. Kontrak Koperasi</span>
+          <span class="px-2.5 py-0.5 rounded bg-light-cocok-container text-light-on-cocok-container font-label text-label-md">Ada</span>
+        </div>
+        <div class="py-2.5 flex items-center justify-between">
+          <span>4. Bukti Operasi</span>
+          <span class="px-2.5 py-0.5 rounded bg-light-cocok-container text-light-on-cocok-container font-label text-label-md">Ada · Peringkat A</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-light-surface border-t border-light-outline-variant px-gutter-md py-gutter-lg text-center">
+    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+      Dibuat untuk INESCO ACC OF UMP 2026, HMPS Akuntansi S1 FEB UMP
+    </p>
+  </footer>
+
+
+</body></html>

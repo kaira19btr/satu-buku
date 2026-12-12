@@ -1,0 +1,584 @@
+<!DOCTYPE html><html lang="id" class="light"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda — SATU-BUKU KDMP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d4b0e0732dcd3794===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#0B2A4A',
+        'brand-teal': '#0E9F8E',
+        'bg-muted': '#F4F6F8',
+        'status-cocok': '#2E9E5B',
+        'status-ditahan': '#E0A800',
+        'status-tidak-cocok': '#D64545',
+        'light-primary': '#0B2A4A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EAF1FF',
+        'light-on-primary-container': '#0B2A4A',
+        'light-secondary': '#006B5F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E6F7F5',
+        'light-on-secondary-container': '#003730',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#191C1E',
+        'light-surface': '#FFFFFF',
+        'light-surface-low': '#F4F6F8',
+        'light-surface-container': '#ECEEF0',
+        'light-surface-container-high': '#E2E5E9',
+        'light-on-surface': '#191C1E',
+        'light-on-surface-variant': '#43474E',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#D5D8DF',
+        'light-cocok': '#006D38',
+        'light-on-cocok': '#FFFFFF',
+        'light-cocok-container': '#EAF7EF',
+        'light-on-cocok-container': '#00391A',
+        'light-ditahan': '#795900',
+        'light-on-ditahan': '#FFFFFF',
+        'light-ditahan-container': '#FEF6DF',
+        'light-on-ditahan-container': '#402D00',
+        'light-error': '#B12A2E',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FDECEC',
+        'light-on-error-container': '#68000C',
+        'dark-primary': '#AEC8F0',
+        'dark-on-primary': '#0B2A4A',
+        'dark-primary-container': '#153152',
+        'dark-on-primary-container': '#D3E4FF',
+        'dark-secondary': '#63DAC7',
+        'dark-on-secondary': '#003730',
+        'dark-secondary-container': '#005047',
+        'dark-on-secondary-container': '#B5FFF0',
+        'dark-background': '#0F1419',
+        'dark-on-background': '#E6E8EA',
+        'dark-surface': '#151B22',
+        'dark-surface-low': '#10161C',
+        'dark-surface-container': '#1E262E',
+        'dark-surface-container-high': '#28323C',
+        'dark-on-surface': '#E6E8EA',
+        'dark-on-surface-variant': '#B8BEC7',
+        'dark-outline': '#8D9198',
+        'dark-outline-variant': '#323C47',
+        'dark-cocok': '#71DC92',
+        'dark-on-cocok': '#00391A',
+        'dark-cocok-container': '#0C3B22',
+        'dark-on-cocok-container': '#C3FFCE',
+        'dark-ditahan': '#F8BD26',
+        'dark-on-ditahan': '#402D00',
+        'dark-ditahan-container': '#3D2B00',
+        'dark-on-ditahan-container': '#FFEFD4',
+        'dark-error': '#FFB3AE',
+        'dark-on-error': '#68000C',
+        'dark-error-container': '#4A1216',
+        'dark-on-error-container': '#FFDAD7',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body min-h-screen flex flex-col">
+
+  <!-- Navbar Bersama -->
+  <header class="sticky top-0 z-30 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant">
+    <div class="max-w-[1200px] mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+      <a href="../beranda-desktop/Beranda.html" class="flex items-center gap-gutter-sm text-light-primary dark:text-dark-primary">
+        <span class="material-symbols-outlined text-headline-md text-brand-teal" aria-hidden="true">library_books</span>
+        <span data-design-text-token="title-md" class="font-title text-title-md tracking-tight">SATU-BUKU KDMP</span>
+      </a>
+
+      <nav aria-label="Navigasi utama" class="flex items-center gap-gutter-xl h-full">
+        <a href="../beranda-desktop/Beranda.html" aria-current="page" class="h-full inline-flex items-center border-b-2 border-brand-teal text-light-primary dark:text-dark-primary">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Beranda</span>
+        </a>
+        <a href="../konsep-desktop/Konsep.html" class="h-full inline-flex items-center border-b-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Konsep</span>
+        </a>
+        <a href="../simulasi-desktop/Simulasi.html" class="h-full inline-flex items-center border-b-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Simulasi</span>
+        </a>
+        <a href="../dasbor-desktop/Dasbor.html" class="h-full inline-flex items-center border-b-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Dasbor</span>
+        </a>
+        <a href="../referensi-desktop/Referensi.html" class="h-full inline-flex items-center border-b-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Referensi</span>
+        </a>
+      </nav>
+
+      <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Ubah mode terang atau gelap" class="inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-low dark:hover:bg-dark-surface-container transition-colors duration-state-change cursor-pointer">
+        <span id="theme-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">dark_mode</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero 2 Kolom -->
+    <section class="py-section border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface">
+      <div class="max-w-[1200px] mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container w-fit">
+            <span class="material-symbols-outlined text-label-lg text-brand-teal" aria-hidden="true">verified</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">INESCO ACC OF UMP 2026 · Ethics, Governance &amp; Integrity</span>
+          </div>
+
+          <h1 data-design-text-token="display-lg" class="font-headline text-display-lg text-light-primary dark:text-dark-primary text-balance">
+            Satu Aset, Tiga Buku.
+          </h1>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty">
+            Rekonsiliasi digital berintegritas atas aset–kewajiban Koperasi Desa/Kelurahan Merah Putih.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <a href="../simulasi-desktop/Simulasi.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-95 transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Coba Simulasi</span>
+            </a>
+            <a href="../konsep-desktop/Konsep.html" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-primary dark:text-dark-primary hover:bg-light-surface-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Pahami Konsepnya</span>
+            </a>
+          </div>
+
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Prototipe gagasan esai. Bukan sistem resmi pemerintah.
+          </p>
+        </div>
+
+        <!-- Ilustrasi Vektor Gerai Teal ke Tiga Ikon Buku -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="w-full max-w-[440px] bg-light-surface-low dark:bg-dark-surface-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg">
+            <svg viewBox="0 0 400 280" class="w-full h-auto" role="img" aria-label="Ilustrasi satu gedung gerai KDMP terhubung ke tiga buku pencatatan">
+              <!-- Gedung Gerai Teal -->
+              <rect x="30" y="95" width="120" height="100" rx="10" fill="#0E9F8E" fill-opacity="0.12" stroke="#0E9F8E" stroke-width="2.5"></rect>
+              <path d="M22 98 L90 54 L158 98 Z" fill="#0E9F8E"></path>
+              <rect x="54" y="128" width="30" height="32" rx="4" fill="#FFFFFF" stroke="#0E9F8E" stroke-width="2"></rect>
+              <rect x="96" y="128" width="32" height="67" rx="4" fill="#0B2A4A"></rect>
+              <text x="90" y="218" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" font-weight="600" fill="#0B2A4A">1 Gerai KDMP</text>
+
+              <!-- Tiga Garis Putus-putus -->
+              <path d="M156 120 C210 120, 215 64, 268 64" fill="none" stroke="#0E9F8E" stroke-width="2" stroke-dasharray="6 5"></path>
+              <path d="M156 145 L268 145" fill="none" stroke="#0E9F8E" stroke-width="2" stroke-dasharray="6 5"></path>
+              <path d="M156 170 C210 170, 215 224, 268 224" fill="none" stroke="#0E9F8E" stroke-width="2" stroke-dasharray="6 5"></path>
+
+              <!-- Buku 1 -->
+              <rect x="272" y="38" width="108" height="52" rx="8" fill="#FFFFFF" stroke="#D5D8DF" stroke-width="1.5"></rect>
+              <rect x="284" y="52" width="20" height="24" rx="3" fill="#0B2A4A"></rect>
+              <line x1="288" y1="58" x2="300" y2="58" stroke="#FFFFFF" stroke-width="2"></line>
+              <text x="314" y="62" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#191C1E">Buku 1</text>
+              <text x="314" y="76" font-family="Inter, sans-serif" font-size="10" fill="#43474E">Agrinas &amp; Bank</text>
+
+              <!-- Buku 2 -->
+              <rect x="272" y="119" width="108" height="52" rx="8" fill="#FFFFFF" stroke="#D5D8DF" stroke-width="1.5"></rect>
+              <rect x="284" y="133" width="20" height="24" rx="3" fill="#0E9F8E"></rect>
+              <line x1="288" y1="139" x2="300" y2="139" stroke="#FFFFFF" stroke-width="2"></line>
+              <text x="314" y="143" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#191C1E">Buku 2</text>
+              <text x="314" y="157" font-family="Inter, sans-serif" font-size="10" fill="#43474E">Pemilik Aset</text>
+
+              <!-- Buku 3 -->
+              <rect x="272" y="198" width="108" height="52" rx="8" fill="#FFFFFF" stroke="#D5D8DF" stroke-width="1.5"></rect>
+              <rect x="284" y="212" width="20" height="24" rx="3" fill="#0B2A4A"></rect>
+              <line x1="288" y1="218" x2="300" y2="218" stroke="#FFFFFF" stroke-width="2"></line>
+              <text x="314" y="222" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#191C1E">Buku 3</text>
+              <text x="314" y="236" font-family="Inter, sans-serif" font-size="10" fill="#43474E">Koperasi Desa</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tiga Kartu Angka Resmi -->
+    <section class="py-section bg-light-background dark:bg-dark-background">
+      <div class="max-w-[1200px] mx-auto px-gutter-lg flex flex-col gap-gutter-md">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary dark:text-dark-primary tabular-nums">30.725</h2>
+              <span class="material-symbols-outlined text-brand-teal text-headline-md" aria-hidden="true">storefront</span>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+              gerai rampung dibangun (per 23 November 2026)
+            </p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary dark:text-dark-primary tabular-nums">2.589</h2>
+              <span class="material-symbols-outlined text-brand-teal text-headline-md" aria-hidden="true">point_of_sale</span>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+              gerai tercatat bertransaksi (8,43%)
+            </p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary dark:text-dark-primary tabular-nums">58,03%</h2>
+              <span class="material-symbols-outlined text-brand-teal text-headline-md" aria-hidden="true">account_balance</span>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+              pagu Dana Desa 2026 untuk dukungan KDMP (Rp34,57 triliun)
+            </p>
+          </article>
+        </div>
+
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">info</span>
+          <span>Catatan: status operasi Mei dan November berbeda definisi, tidak dibandingkan sebagai tren.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- Strip Abu Muda: Mengapa Penting -->
+    <section class="py-section bg-light-surface-low dark:bg-dark-surface-low border-y border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-6 bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg shadow-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface mb-gutter-md">
+            Pertumbuhan Gerai Rampung Dibangun (2026)
+          </h2>
+          <div class="grid grid-cols-4 gap-gutter-md items-end h-48 pt-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant pb-2">
+            <div class="flex flex-col items-center gap-2 h-full justify-end">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary dark:text-dark-primary tabular-nums">9.294</span>
+              <div class="w-full max-w-[48px] bg-light-primary-container dark:bg-dark-primary-container border border-light-primary dark:border-dark-primary rounded-t" style="height: 30%;"></div>
+            </div>
+            <div class="flex flex-col items-center gap-2 h-full justify-end">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary dark:text-dark-primary tabular-nums">16.868</span>
+              <div class="w-full max-w-[48px] bg-light-primary-container dark:bg-dark-primary-container border border-light-primary dark:border-dark-primary rounded-t" style="height: 55%;"></div>
+            </div>
+            <div class="flex flex-col items-center gap-2 h-full justify-end">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary dark:text-dark-primary tabular-nums">19.222</span>
+              <div class="w-full max-w-[48px] bg-light-primary-container dark:bg-dark-primary-container border border-light-primary dark:border-dark-primary rounded-t" style="height: 63%;"></div>
+            </div>
+            <div class="flex flex-col items-center gap-2 h-full justify-end">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary dark:text-dark-secondary tabular-nums">30.725</span>
+              <div class="w-full max-w-[48px] bg-brand-teal rounded-t" style="height: 100%;"></div>
+            </div>
+          </div>
+          <div class="grid grid-cols-4 gap-gutter-md pt-2 text-center">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Tahap 1</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Tahap 2</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Tahap 3</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">23 Nov</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary dark:text-dark-primary">
+            Mengapa penting
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface text-pretty">
+            Gerai baru rampung wajar belum bertransaksi, tetapi pembayaran cicilan belum disyaratkan pada gerai yang terbukti berfungsi. Celah itu yang dapat ditutup akuntansi.
+          </p>
+          <a href="../konsep-desktop/Konsep.html#akar-masalah" class="inline-flex items-center gap-1.5 text-light-secondary dark:text-dark-secondary hover:underline w-fit">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Lihat akar masalahnya →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Diagram: Satu gerai hidup di tiga buku -->
+    <section class="py-section bg-light-background dark:bg-dark-background">
+      <div class="max-w-[1200px] mx-auto px-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary dark:text-dark-primary">
+              Satu gerai hidup di tiga buku
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Bandingkan kondisi tanpa kunci rekonsiliasi dengan kondisi setelah aturan SATU-BUKU diterapkan.
+            </p>
+          </div>
+
+          <!-- Toggle Sebelum / Sesudah -->
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" role="tablist" aria-label="Mode diagram tiga buku" class="inline-flex p-1 rounded bg-light-surface-low dark:bg-dark-surface-low border border-light-outline-variant dark:border-dark-outline-variant">
+            <button id="btn-sebelum" role="tab" aria-selected="true" aria-controls="diagram-sebelum" type="button" class="px-gutter-md py-2 rounded-sm bg-light-surface dark:bg-dark-surface text-light-primary dark:text-dark-primary shadow-sm cursor-pointer transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Sebelum</span>
+            </button>
+            <button id="btn-sesudah" role="tab" aria-selected="false" aria-controls="diagram-sesudah" type="button" class="px-gutter-md py-2 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface cursor-pointer transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Sesudah</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Panel Sebelum -->
+        <div id="diagram-sebelum" role="tabpanel" aria-labelledby="btn-sebelum" class="bg-light-surface-low dark:bg-dark-surface-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-xl">
+          <div class="flex flex-col items-center gap-gutter-lg">
+            <!-- Kotak Tengah -->
+            <div class="bg-light-surface dark:bg-dark-surface border-2 border-light-primary dark:border-dark-primary rounded-md px-gutter-xl py-gutter-md text-center shadow-sm">
+              <p data-design-text-token="title-lg" class="font-title text-title-lg text-light-primary dark:text-dark-primary">
+                1 gerai, plafon kredit Rp3 miliar
+              </p>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-error dark:text-dark-error inline-flex items-center gap-1 mt-1">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">lock_open</span>
+                <span>Tanpa kunci rekonsiliasi</span>
+              </span>
+            </div>
+
+            <!-- Garis Putus-putus Merah & Gembok Terbuka -->
+            <div class="grid grid-cols-3 w-full max-w-3xl gap-gutter-lg items-center justify-items-center">
+              <div class="flex flex-col items-center text-status-tidak-cocok">
+                <div class="h-6 border-l-2 border-dashed border-status-tidak-cocok"></div>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock_open</span>
+                <div class="h-6 border-l-2 border-dashed border-status-tidak-cocok"></div>
+              </div>
+              <div class="flex flex-col items-center text-status-tidak-cocok">
+                <div class="h-6 border-l-2 border-dashed border-status-tidak-cocok"></div>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock_open</span>
+                <div class="h-6 border-l-2 border-dashed border-status-tidak-cocok"></div>
+              </div>
+              <div class="flex flex-col items-center text-status-tidak-cocok">
+                <div class="h-6 border-l-2 border-dashed border-status-tidak-cocok"></div>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock_open</span>
+                <div class="h-6 border-l-2 border-dashed border-status-tidak-cocok"></div>
+              </div>
+            </div>
+
+            <!-- Tiga Kartu Buku -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg w-full items-stretch">
+              <article class="bg-light-surface dark:bg-dark-surface border border-status-tidak-cocok rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-error dark:text-dark-error">Buku 1</span>
+                  <span class="material-symbols-outlined text-status-tidak-cocok" aria-hidden="true">account_balance</span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Buku Agrinas &amp; bank</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Utang kredit dicatat dan ditagih sesuai jadwal.</p>
+              </article>
+
+              <article class="bg-light-surface dark:bg-dark-surface border border-status-tidak-cocok rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-error dark:text-dark-error">Buku 2</span>
+                  <span class="material-symbols-outlined text-status-tidak-cocok" aria-hidden="true">domain</span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Buku pemilik aset</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Nilai perolehan belum jelas dasar pengakuannya.</p>
+              </article>
+
+              <article class="bg-light-surface dark:bg-dark-surface border border-status-tidak-cocok rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-error dark:text-dark-error">Buku 3</span>
+                  <span class="material-symbols-outlined text-status-tidak-cocok" aria-hidden="true">store</span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Buku koperasi</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Gedung digunakan tanpa dasar pencatatan yang sah.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel Sesudah -->
+        <div id="diagram-sesudah" role="tabpanel" aria-labelledby="btn-sesudah" hidden class="bg-light-surface-low dark:bg-dark-surface-low border border-status-cocok rounded-md p-gutter-xl">
+          <div class="flex flex-col items-center gap-gutter-lg">
+            <div class="bg-light-cocok-container dark:bg-dark-cocok-container border-2 border-status-cocok rounded-md px-gutter-xl py-gutter-md text-center shadow-sm">
+              <div class="inline-flex items-center gap-2 text-light-on-cocok-container dark:text-dark-on-cocok-container">
+                <span class="material-symbols-outlined text-headline-md text-light-cocok dark:text-dark-cocok" aria-hidden="true">lock</span>
+                <p data-design-text-token="title-lg" class="font-title text-title-lg">Satu nomor aset</p>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-cocok-container dark:text-dark-on-cocok-container mt-1">
+                Kunci rekonsiliasi tripartit · Aturan &#34;Cocok dulu, baru potong&#34;
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg w-full items-stretch">
+              <article class="bg-light-surface dark:bg-dark-surface border border-status-cocok rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-cocok dark:text-dark-cocok">Tersinkron · Buku 1</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Buku Agrinas &amp; bank</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Cicilan terotorisasi hanya saat 4 bukti berstatus Cocok.</p>
+              </article>
+              <article class="bg-light-surface dark:bg-dark-surface border border-status-cocok rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-cocok dark:text-dark-cocok">Tersinkron · Buku 2</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Buku pemilik aset</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Nilai perolehan BAST terkunci pada nomor aset tunggal.</p>
+              </article>
+              <article class="bg-light-surface dark:bg-dark-surface border border-status-cocok rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-cocok dark:text-dark-cocok">Tersinkron · Buku 3</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Buku koperasi</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Hak pemanfaatan tercatat jelas dan dapat diaudit.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cara Kerja: 3 Kartu Bernomor -->
+    <section class="py-section bg-light-surface-low dark:bg-dark-surface-low border-t border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-gutter-lg flex flex-col gap-gutter-lg">
+        <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary dark:text-dark-primary">
+          Cara kerja
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="h-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-headline text-title-md tabular-nums">1</span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Cocokkan 4 bukti</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Verifikasi BAST, pencatatan di buku pemilik aset, kontrak pemanfaatan koperasi, dan bukti operasi berperingkat A/B/C.
+            </p>
+          </article>
+
+          <article class="h-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-headline text-title-md tabular-nums">2</span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Tahan bila tidak cocok</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Jika bukti belum lengkap dalam masa tenggang, status ditahan; jika melampaui tenggang atau gagal syarat, pemotongan dana ditolak.
+            </p>
+          </article>
+
+          <article class="h-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-headline text-title-md tabular-nums">3</span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Reviu berdasarkan risiko</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Gerai dengan skor risiko di atas ambang masuk antrean prioritas pengawasan agar audit tepat sasaran.
+            </p>
+          </article>
+        </div>
+
+        <!-- Kartu Dampak bagi warga desa -->
+        <article class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs max-w-3xl">
+            <div class="inline-flex items-center gap-2 text-brand-teal">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">groups</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-primary dark:text-dark-primary">Dampak bagi warga desa</h3>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+              Aturan ini berpotensi mencegah pemotongan Dana Desa atas gerai yang belum berfungsi, berpotensi menjaga likuiditas layanan desa, dan berpotensi memperkuat akuntabilitas koperasi bagi anggota.
+            </p>
+          </div>
+          <a href="../dasbor-desktop/Dasbor.html" class="inline-flex items-center gap-1.5 px-gutter-md py-2.5 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-primary dark:text-dark-primary hover:bg-light-surface-low dark:hover:bg-dark-surface-container shrink-0">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Lihat Dasbor Risiko</span>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Pita CTA Biru Tua -->
+    <section class="py-section bg-brand-navy text-light-on-primary">
+      <div class="max-w-[1200px] mx-auto px-gutter-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg">Cocok dulu, baru potong.</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md opacity-90">
+            Uji aturan keputusan rekonsiliasi secara langsung dengan skenario masa tenggang dan peringkat bukti operasi.
+          </p>
+        </div>
+        <a href="../simulasi-desktop/Simulasi.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded bg-light-secondary text-light-on-secondary hover:opacity-95 transition-colors duration-state-change shrink-0">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Buka Simulasi</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Bersama -->
+  <footer class="bg-light-surface dark:bg-dark-surface border-t border-light-outline-variant dark:border-dark-outline-variant py-gutter-lg">
+    <div class="max-w-[1200px] mx-auto px-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        Dibuat untuk INESCO ACC OF UMP 2026, HMPS Akuntansi S1 FEB UMP
+      </p>
+      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        SATU-BUKU KDMP · Prototipe Gagasan Esai
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btnSebelum = document.getElementById('btn-sebelum');
+      var btnSesudah = document.getElementById('btn-sesudah');
+      var panelSebelum = document.getElementById('diagram-sebelum');
+      var panelSesudah = document.getElementById('diagram-sesudah');
+
+      function setDiagramTab(mode) {
+        var isSebelum = mode === 'sebelum';
+        btnSebelum.setAttribute('aria-selected', isSebelum ? 'true' : 'false');
+        btnSesudah.setAttribute('aria-selected', !isSebelum ? 'true' : 'false');
+        if (isSebelum) {
+          panelSebelum.removeAttribute('hidden');
+          panelSesudah.setAttribute('hidden', '');
+          btnSebelum.classList.add('bg-light-surface', 'dark:bg-dark-surface', 'text-light-primary', 'dark:text-dark-primary', 'shadow-sm');
+          btnSesudah.classList.remove('bg-light-surface', 'dark:bg-dark-surface', 'text-light-primary', 'dark:text-dark-primary', 'shadow-sm');
+        } else {
+          panelSesudah.removeAttribute('hidden');
+          panelSebelum.setAttribute('hidden', '');
+          btnSesudah.classList.add('bg-light-surface', 'dark:bg-dark-surface', 'text-light-primary', 'dark:text-dark-primary', 'shadow-sm');
+          btnSebelum.classList.remove('bg-light-surface', 'dark:bg-dark-surface', 'text-light-primary', 'dark:text-dark-primary', 'shadow-sm');
+        }
+      }
+      if (btnSebelum && btnSesudah) {
+        btnSebelum.addEventListener('click', function () { setDiagramTab('sebelum'); });
+        btnSesudah.addEventListener('click', function () { setDiagramTab('sesudah'); });
+      }
+
+      var themeBtn = document.getElementById('theme-toggle');
+      var themeIcon = document.getElementById('theme-icon');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var html = document.documentElement;
+          var isDark = html.classList.toggle('dark');
+          html.classList.toggle('light', !isDark);
+          themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,434 @@
+<!DOCTYPE html><html lang="id" class="light"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dasbor — SATU-BUKU KDMP</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d4b0e0732dcd3794===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#0B2A4A',
+        'brand-teal': '#0E9F8E',
+        'bg-muted': '#F4F6F8',
+        'status-cocok': '#2E9E5B',
+        'status-ditahan': '#E0A800',
+        'status-tidak-cocok': '#D64545',
+        'light-primary': '#0B2A4A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EAF1FF',
+        'light-on-primary-container': '#0B2A4A',
+        'light-secondary': '#006B5F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E6F7F5',
+        'light-on-secondary-container': '#003730',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#191C1E',
+        'light-surface': '#FFFFFF',
+        'light-surface-low': '#F4F6F8',
+        'light-surface-container': '#ECEEF0',
+        'light-surface-container-high': '#E2E5E9',
+        'light-on-surface': '#191C1E',
+        'light-on-surface-variant': '#43474E',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#D5D8DF',
+        'light-cocok': '#006D38',
+        'light-on-cocok': '#FFFFFF',
+        'light-cocok-container': '#EAF7EF',
+        'light-on-cocok-container': '#00391A',
+        'light-ditahan': '#795900',
+        'light-on-ditahan': '#FFFFFF',
+        'light-ditahan-container': '#FEF6DF',
+        'light-on-ditahan-container': '#402D00',
+        'light-error': '#B12A2E',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FDECEC',
+        'light-on-error-container': '#68000C',
+        'dark-primary': '#AEC8F0',
+        'dark-on-primary': '#0B2A4A',
+        'dark-primary-container': '#153152',
+        'dark-on-primary-container': '#D3E4FF',
+        'dark-secondary': '#63DAC7',
+        'dark-on-secondary': '#003730',
+        'dark-secondary-container': '#005047',
+        'dark-on-secondary-container': '#B5FFF0',
+        'dark-background': '#0F1419',
+        'dark-on-background': '#E6E8EA',
+        'dark-surface': '#151B22',
+        'dark-surface-low': '#10161C',
+        'dark-surface-container': '#1E262E',
+        'dark-surface-container-high': '#28323C',
+        'dark-on-surface': '#E6E8EA',
+        'dark-on-surface-variant': '#B8BEC7',
+        'dark-outline': '#8D9198',
+        'dark-outline-variant': '#323C47',
+        'dark-cocok': '#71DC92',
+        'dark-on-cocok': '#00391A',
+        'dark-cocok-container': '#0C3B22',
+        'dark-on-cocok-container': '#C3FFCE',
+        'dark-ditahan': '#F8BD26',
+        'dark-on-ditahan': '#402D00',
+        'dark-ditahan-container': '#3D2B00',
+        'dark-on-ditahan-container': '#FFEFD4',
+        'dark-error': '#FFB3AE',
+        'dark-on-error': '#68000C',
+        'dark-error-container': '#4A1216',
+        'dark-on-error-container': '#FFDAD7',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface-low dark:bg-dark-surface-low text-light-on-background dark:text-dark-on-background font-body min-h-screen flex flex-col">
+
+  <!-- Navbar Bersama -->
+  <header class="sticky top-0 z-30 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant">
+    <div class="max-w-[1200px] mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+      <a href="../beranda-desktop/Beranda.html" class="flex items-center gap-gutter-sm text-light-primary dark:text-dark-primary">
+        <span class="material-symbols-outlined text-headline-md text-brand-teal" aria-hidden="true">library_books</span>
+        <span data-design-text-token="title-md" class="font-title text-title-md tracking-tight">SATU-BUKU KDMP</span>
+      </a>
+      <nav aria-label="Navigasi utama" class="flex items-center gap-gutter-xl h-full">
+        <a href="../beranda-desktop/Beranda.html" class="h-full inline-flex items-center border-b-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary"><span data-design-text-token="label-lg" class="font-label text-label-lg">Beranda</span></a>
+        <a href="../konsep-desktop/Konsep.html" class="h-full inline-flex items-center border-b-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary"><span data-design-text-token="label-lg" class="font-label text-label-lg">Konsep</span></a>
+        <a href="../simulasi-desktop/Simulasi.html" class="h-full inline-flex items-center border-b-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary"><span data-design-text-token="label-lg" class="font-label text-label-lg">Simulasi</span></a>
+        <a href="../dasbor-desktop/Dasbor.html" aria-current="page" class="h-full inline-flex items-center border-b-2 border-brand-teal text-light-primary dark:text-dark-primary"><span data-design-text-token="label-lg" class="font-label text-label-lg">Dasbor</span></a>
+        <a href="../referensi-desktop/Referensi.html" class="h-full inline-flex items-center border-b-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary"><span data-design-text-token="label-lg" class="font-label text-label-lg">Referensi</span></a>
+      </nav>
+      <button id="theme-toggle" type="button" aria-label="Ubah mode terang atau gelap" class="inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface cursor-pointer">
+        <span id="theme-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">dark_mode</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-1 py-gutter-xl">
+    <div class="max-w-[1200px] mx-auto px-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Header -->
+      <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-sm">
+          <span role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-ditahan-container dark:bg-dark-ditahan-container text-light-on-ditahan-container dark:text-dark-on-ditahan-container border border-status-ditahan w-fit">
+            <span class="material-symbols-outlined text-label-lg text-light-ditahan dark:text-dark-ditahan" aria-hidden="true">info</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Data ilustratif</span>
+          </span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary dark:text-dark-primary">
+            Antrean Reviu Berbasis Skor Risiko
+          </h1>
+        </div>
+
+        <a href="../dasbor-drawer/DasborDrawerModal.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-95">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Tambah gerai contoh</span>
+        </a>
+      </div>
+
+      <!-- 4 Kartu Ringkasan -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+        <article class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-1">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Gerai dipantau</span>
+          <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary dark:text-dark-primary tabular-nums">10</span>
+        </article>
+        <article class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-1">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-cocok dark:text-dark-cocok">Cocok</span>
+          <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-cocok dark:text-dark-cocok tabular-nums">3</span>
+        </article>
+        <article class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-1">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-ditahan dark:text-dark-ditahan">Ditahan</span>
+          <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-ditahan dark:text-dark-ditahan tabular-nums">4</span>
+        </article>
+        <article class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-1">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-error dark:text-dark-error">Tidak cocok</span>
+          <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-error dark:text-dark-error tabular-nums">3</span>
+        </article>
+      </div>
+
+      <!-- Grid 70/30 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <!-- Kiri (70% -> 8 kolom) -->
+        <section class="lg:col-span-8 flex flex-col gap-gutter-md">
+          <!-- Bar Filter -->
+          <div class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex flex-wrap items-center gap-gutter-sm">
+            <select id="filter-status" aria-label="Filter status" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body text-body-sm px-3 py-2">
+              <option value="ALL">Semua status</option>
+              <option value="Cocok">Cocok</option>
+              <option value="Ditahan">Ditahan</option>
+              <option value="Tidak cocok">Tidak cocok</option>
+            </select>
+            <input id="search-gerai" type="search" placeholder="Cari nomor aset atau desa..." class="flex-1 min-w-[200px] rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body text-body-sm px-3 py-2">
+            <button id="sort-skor" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-primary dark:text-dark-primary hover:bg-light-surface-low dark:hover:bg-dark-surface-container font-label text-label-md cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">swap_vert</span>
+              <span>Urutkan skor</span>
+            </button>
+          </div>
+
+          <!-- Tabel 10 Gerai -->
+          <div class="w-full overflow-x-auto bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md shadow-sm">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-primary text-light-on-primary">
+                <tr>
+                  <th scope="col" class="px-3 py-3"><span data-design-text-token="label-md" class="font-label text-label-md">Nomor aset</span></th>
+                  <th scope="col" class="px-3 py-3"><span data-design-text-token="label-md" class="font-label text-label-md">Desa fiktif</span></th>
+                  <th scope="col" class="px-3 py-3"><span data-design-text-token="label-md" class="font-label text-label-md">Status</span></th>
+                  <th scope="col" class="px-3 py-3"><span data-design-text-token="label-md" class="font-label text-label-md">Skor</span></th>
+                  <th scope="col" class="px-3 py-3"><span data-design-text-token="label-md" class="font-label text-label-md">Prioritas</span></th>
+                  <th scope="col" class="px-3 py-3"><span data-design-text-token="label-md" class="font-label text-label-md">Alasan utama</span></th>
+                </tr>
+              </thead>
+              <tbody id="gerai-tbody" class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant text-body-sm font-body">
+                <tr class="gerai-row bg-light-surface dark:bg-dark-surface" data-status="Tidak cocok" data-skor="86">
+                  <td class="px-3 py-3 font-label text-label-md text-light-primary dark:text-dark-primary tabular-nums">KDMP-JTG-0001</td>
+                  <td class="px-3 py-3">Desa Kalibening</td>
+                  <td class="px-3 py-3"><span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container border border-status-tidak-cocok font-label text-label-md"><span class="material-symbols-outlined text-label-md text-light-error" aria-hidden="true">cancel</span><span>Tidak cocok</span></span></td>
+                  <td class="px-3 py-3 tabular-nums"><div class="flex items-center gap-2"><span>86</span><div class="w-12 h-1.5 rounded-full bg-light-surface-container overflow-hidden"><div class="h-full bg-status-tidak-cocok" style="width:86%"></div></div></div></td>
+                  <td class="px-3 py-3 font-label text-label-md text-light-error">Tinggi</td>
+                  <td class="px-3 py-3 text-light-on-surface-variant dark:text-dark-on-surface-variant">Lewat tenggang, bukti C</td>
+                </tr>
+                <tr class="gerai-row bg-light-surface-low dark:bg-dark-surface-low" data-status="Tidak cocok" data-skor="78">
+                  <td class="px-3 py-3 font-label text-label-md text-light-primary dark:text-dark-primary tabular-nums">KDMP-JTM-0002</td>
+                  <td class="px-3 py-3">Desa Wonosari</td>
+                  <td class="px-3 py-3"><span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container border border-status-tidak-cocok font-label text-label-md"><span class="material-symbols-outlined text-label-md text-light-error" aria-hidden="true">cancel</span><span>Tidak cocok</span></span></td>
+                  <td class="px-3 py-3 tabular-nums"><div class="flex items-center gap-2"><span>78</span><div class="w-12 h-1.5 rounded-full bg-light-surface-container overflow-hidden"><div class="h-full bg-status-tidak-cocok" style="width:78%"></div></div></div></td>
+                  <td class="px-3 py-3 font-label text-label-md text-light-error">Tinggi</td>
+                  <td class="px-3 py-3 text-light-on-surface-variant dark:text-dark-on-surface-variant">Buku pemilik aset kosong</td>
+                </tr>
+                <tr class="gerai-row bg-light-surface dark:bg-dark-surface" data-status="Tidak cocok" data-skor="72">
+                  <td class="px-3 py-3 font-label text-label-md text-light-primary dark:text-dark-primary tabular-nums">KDMP-JBR-0003</td>
+                  <td class="px-3 py-3">Desa Cikajang</td>
+                  <td class="px-3 py-3"><span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container border border-status-tidak-cocok font-label text-label-md"><span class="material-symbols-outlined text-label-md text-light-error" aria-hidden="true">cancel</span><span>Tidak cocok</span></span></td>
+                  <td class="px-3 py-3 tabular-nums"><div class="flex items-center gap-2"><span>72</span><div class="w-12 h-1.5 rounded-full bg-light-surface-container overflow-hidden"><div class="h-full bg-status-tidak-cocok" style="width:72%"></div></div></div></td>
+                  <td class="px-3 py-3 font-label text-label-md text-light-error">Tinggi</td>
+                  <td class="px-3 py-3 text-light-on-surface-variant dark:text-dark-on-surface-variant">Kontrak pemanfaatan nihil</td>
+                </tr>
+                <tr class="gerai-row bg-light-surface-low dark:bg-dark-surface-low" data-status="Ditahan" data-skor="64">
+                  <td class="px-3 py-3 font-label text-label-md text-light-primary dark:text-dark-primary tabular-nums">KDMP-JTG-0004</td>
+                  <td class="px-3 py-3">Desa Banjarsari</td>
+                  <td class="px-3 py-3"><span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-ditahan-container text-light-on-ditahan-container border border-status-ditahan font-label text-label-md"><span class="material-symbols-outlined text-label-md text-light-ditahan" aria-hidden="true">pause_circle</span><span>Ditahan</span></span></td>
+                  <td class="px-3 py-3 tabular-nums"><div class="flex items-center gap-2"><span>64</span><div class="w-12 h-1.5 rounded-full bg-light-surface-container overflow-hidden"><div class="h-full bg-status-ditahan" style="width:64%"></div></div></div></td>
+                  <td class="px-3 py-3 font-label text-label-md text-light-ditahan">Sedang</td>
+                  <td class="px-3 py-3 text-light-on-surface-variant dark:text-dark-on-surface-variant">Menunggu log POS bulan 9</td>
+                </tr>
+                <tr class="gerai-row bg-light-surface dark:bg-dark-surface" data-status="Ditahan" data-skor="54">
+                  <td class="px-3 py-3 font-label text-label-md text-light-primary dark:text-dark-primary tabular-nums">KDMP-DIY-0005</td>
+                  <td class="px-3 py-3">Desa Trimulyo</td>
+                  <td class="px-3 py-3"><span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-ditahan-container text-light-on-ditahan-container border border-status-ditahan font-label text-label-md"><span class="material-symbols-outlined text-label-md text-light-ditahan" aria-hidden="true">pause_circle</span><span>Ditahan</span></span></td>
+                  <td class="px-3 py-3 tabular-nums"><div class="flex items-center gap-2"><span>54</span><div class="w-12 h-1.5 rounded-full bg-light-surface-container overflow-hidden"><div class="h-full bg-status-ditahan" style="width:54%"></div></div></div></td>
+                  <td class="px-3 py-3 font-label text-label-md text-light-ditahan">Sedang</td>
+                  <td class="px-3 py-3 text-light-on-surface-variant dark:text-dark-on-surface-variant">Dalam masa tenggang (5/12)</td>
+                </tr>
+                <tr class="gerai-row bg-light-surface-low dark:bg-dark-surface-low" data-status="Ditahan" data-skor="48">
+                  <td class="px-3 py-3 font-label text-label-md text-light-primary dark:text-dark-primary tabular-nums">KDMP-BTN-0006</td>
+                  <td class="px-3 py-3">Desa Sukarame</td>
+                  <td class="px-3 py-3"><span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-ditahan-container text-light-on-ditahan-container border border-status-ditahan font-label text-label-md"><span class="material-symbols-outlined text-label-md text-light-ditahan" aria-hidden="true">pause_circle</span><span>Ditahan</span></span></td>
+                  <td class="px-3 py-3 tabular-nums"><div class="flex items-center gap-2"><span>48</span><div class="w-12 h-1.5 rounded-full bg-light-surface-container overflow-hidden"><div class="h-full bg-status-ditahan" style="width:48%"></div></div></div></td>
+                  <td class="px-3 py-3 font-label text-label-md text-light-ditahan">Sedang</td>
+                  <td class="px-3 py-3 text-light-on-surface-variant dark:text-dark-on-surface-variant">Revisi nilai BAST</td>
+                </tr>
+                <tr class="gerai-row bg-light-surface dark:bg-dark-surface" data-status="Ditahan" data-skor="42">
+                  <td class="px-3 py-3 font-label text-label-md text-light-primary dark:text-dark-primary tabular-nums">KDMP-LPG-0007</td>
+                  <td class="px-3 py-3">Desa Margodadi</td>
+                  <td class="px-3 py-3"><span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-ditahan-container text-light-on-ditahan-container border border-status-ditahan font-label text-label-md"><span class="material-symbols-outlined text-label-md text-light-ditahan" aria-hidden="true">pause_circle</span><span>Ditahan</span></span></td>
+                  <td class="px-3 py-3 tabular-nums"><div class="flex items-center gap-2"><span>42</span><div class="w-12 h-1.5 rounded-full bg-light-surface-container overflow-hidden"><div class="h-full bg-status-ditahan" style="width:42%"></div></div></div></td>
+                  <td class="px-3 py-3 font-label text-label-md text-light-ditahan">Sedang</td>
+                  <td class="px-3 py-3 text-light-on-surface-variant dark:text-dark-on-surface-variant">Kontrak dalam proses TTE</td>
+                </tr>
+                <tr class="gerai-row bg-light-surface-low dark:bg-dark-surface-low" data-status="Cocok" data-skor="22">
+                  <td class="px-3 py-3 font-label text-label-md text-light-primary dark:text-dark-primary tabular-nums">KDMP-JTG-0008</td>
+                  <td class="px-3 py-3">Desa Purwokerto Kidul</td>
+                  <td class="px-3 py-3"><span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-cocok-container text-light-on-cocok-container border border-status-cocok font-label text-label-md"><span class="material-symbols-outlined text-label-md text-light-cocok" aria-hidden="true">check_circle</span><span>Cocok</span></span></td>
+                  <td class="px-3 py-3 tabular-nums"><div class="flex items-center gap-2"><span>22</span><div class="w-12 h-1.5 rounded-full bg-light-surface-container overflow-hidden"><div class="h-full bg-status-cocok" style="width:22%"></div></div></div></td>
+                  <td class="px-3 py-3 font-label text-label-md text-light-cocok">Rendah</td>
+                  <td class="px-3 py-3 text-light-on-surface-variant dark:text-dark-on-surface-variant">4 bukti lengkap (Peringkat A)</td>
+                </tr>
+                <tr class="gerai-row bg-light-surface dark:bg-dark-surface" data-status="Cocok" data-skor="18">
+                  <td class="px-3 py-3 font-label text-label-md text-light-primary dark:text-dark-primary tabular-nums">KDMP-JTM-0009</td>
+                  <td class="px-3 py-3">Desa Sidomulyo</td>
+                  <td class="px-3 py-3"><span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-cocok-container text-light-on-cocok-container border border-status-cocok font-label text-label-md"><span class="material-symbols-outlined text-label-md text-light-cocok" aria-hidden="true">check_circle</span><span>Cocok</span></span></td>
+                  <td class="px-3 py-3 tabular-nums"><div class="flex items-center gap-2"><span>18</span><div class="w-12 h-1.5 rounded-full bg-light-surface-container overflow-hidden"><div class="h-full bg-status-cocok" style="width:18%"></div></div></div></td>
+                  <td class="px-3 py-3 font-label text-label-md text-light-cocok">Rendah</td>
+                  <td class="px-3 py-3 text-light-on-surface-variant dark:text-dark-on-surface-variant">4 bukti lengkap (Peringkat A)</td>
+                </tr>
+                <tr class="gerai-row bg-light-surface-low dark:bg-dark-surface-low" data-status="Cocok" data-skor="15">
+                  <td class="px-3 py-3 font-label text-label-md text-light-primary dark:text-dark-primary tabular-nums">KDMP-JBR-0010</td>
+                  <td class="px-3 py-3">Desa Cisarua</td>
+                  <td class="px-3 py-3"><span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-cocok-container text-light-on-cocok-container border border-status-cocok font-label text-label-md"><span class="material-symbols-outlined text-label-md text-light-cocok" aria-hidden="true">check_circle</span><span>Cocok</span></span></td>
+                  <td class="px-3 py-3 tabular-nums"><div class="flex items-center gap-2"><span>15</span><div class="w-12 h-1.5 rounded-full bg-light-surface-container overflow-hidden"><div class="h-full bg-status-cocok" style="width:15%"></div></div></div></td>
+                  <td class="px-3 py-3 font-label text-label-md text-light-cocok">Rendah</td>
+                  <td class="px-3 py-3 text-light-on-surface-variant dark:text-dark-on-surface-variant">4 bukti lengkap (Peringkat B)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Kanan (30% -> 4 kolom) -->
+        <aside class="lg:col-span-4 flex flex-col gap-gutter-md">
+          <!-- Donut Chart Sebaran Status -->
+          <article class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Sebaran Status (10 Gerai)</h2>
+            <div class="flex items-center gap-gutter-lg">
+              <svg viewBox="0 0 100 100" class="w-24 h-24 shrink-0" role="img" aria-label="Donut chart sebaran status: 3 Cocok, 4 Ditahan, 3 Tidak cocok">
+                <circle cx="50" cy="50" r="38" fill="none" stroke="#E2E5E9" stroke-width="14"></circle>
+                <!-- Cocok 30% -->
+                <circle cx="50" cy="50" r="38" fill="none" stroke="#2E9E5B" stroke-width="14" stroke-dasharray="71.6 167.1" stroke-dashoffset="0" transform="rotate(-90 50 50)"></circle>
+                <!-- Ditahan 40% -->
+                <circle cx="50" cy="50" r="38" fill="none" stroke="#E0A800" stroke-width="14" stroke-dasharray="95.5 143.2" stroke-dashoffset="-71.6" transform="rotate(-90 50 50)"></circle>
+                <!-- Tidak cocok 30% -->
+                <circle cx="50" cy="50" r="38" fill="none" stroke="#D64545" stroke-width="14" stroke-dasharray="71.6 167.1" stroke-dashoffset="-167.1" transform="rotate(-90 50 50)"></circle>
+              </svg>
+              <ul class="flex flex-col gap-1.5 text-body-sm font-body">
+                <li class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-status-cocok"></span><span>Cocok: 3 (30%)</span></li>
+                <li class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-status-ditahan"></span><span>Ditahan: 4 (40%)</span></li>
+                <li class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-status-tidak-cocok"></span><span>Tidak cocok: 3 (30%)</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Panel Cara Hitung Skor -->
+          <article class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-primary dark:text-dark-primary">
+              Cara hitung skor (ilustratif)
+            </h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Skor risiko dihitung dari 4 komponen berbobot dengan ambang prioritas reviu <strong>60 dari 100</strong>.
+            </p>
+            <ul class="flex flex-col gap-2 text-body-sm font-body">
+              <li class="flex items-center justify-between py-1.5 border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <span>Kesenjangan bukti operasi</span>
+                <span class="font-label text-label-md text-light-primary dark:text-dark-primary tabular-nums">30%</span>
+              </li>
+              <li class="flex items-center justify-between py-1.5 border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <span>Ketidaksinkronan 3 buku</span>
+                <span class="font-label text-label-md text-light-primary dark:text-dark-primary tabular-nums">30%</span>
+              </li>
+              <li class="flex items-center justify-between py-1.5 border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <span>Usia melewati masa tenggang</span>
+                <span class="font-label text-label-md text-light-primary dark:text-dark-primary tabular-nums">25%</span>
+              </li>
+              <li class="flex items-center justify-between py-1.5">
+                <span>Ketiadaan kontrak pemanfaatan</span>
+                <span class="font-label text-label-md text-light-primary dark:text-dark-primary tabular-nums">15%</span>
+              </li>
+            </ul>
+            <div class="p-3 rounded bg-light-surface-low dark:bg-dark-surface-low text-body-sm font-body text-light-on-surface dark:text-dark-on-surface">
+              Ambang reviu: <strong>≥ 60 / 100</strong> masuk antrean pemeriksaan APIP.
+            </div>
+          </article>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-light-surface dark:bg-dark-surface border-t border-light-outline-variant dark:border-dark-outline-variant py-gutter-lg">
+    <div class="max-w-[1200px] mx-auto px-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Dibuat untuk INESCO ACC OF UMP 2026, HMPS Akuntansi S1 FEB UMP</p>
+      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">SATU-BUKU KDMP · Prototipe Gagasan Esai</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var filterEl = document.getElementById('filter-status');
+      var searchEl = document.getElementById('search-gerai');
+      var sortBtn = document.getElementById('sort-skor');
+      var tbody = document.getElementById('gerai-tbody');
+      var asc = false;
+
+      function applyFilter() {
+        var st = filterEl.value;
+        var q = searchEl.value.toLowerCase();
+        document.querySelectorAll('.gerai-row').forEach(function (row) {
+          var rowSt = row.getAttribute('data-status');
+          var txt = row.textContent.toLowerCase();
+          var matchSt = st === 'ALL' || rowSt === st;
+          var matchQ = !q || txt.indexOf(q) !== -1;
+          row.style.display = (matchSt && matchQ) ? '' : 'none';
+        });
+      }
+
+      filterEl.addEventListener('change', applyFilter);
+      searchEl.addEventListener('input', applyFilter);
+      sortBtn.addEventListener('click', function () {
+        asc = !asc;
+        var rows = Array.prototype.slice.call(tbody.querySelectorAll('.gerai-row'));
+        rows.sort(function (a, b) {
+          var sa = parseInt(a.getAttribute('data-skor'), 10);
+          var sb = parseInt(b.getAttribute('data-skor'), 10);
+          return asc ? sa - sb : sb - sa;
+        });
+        rows.forEach(function (r) { tbody.appendChild(r); });
+      });
+
+      var themeBtn = document.getElementById('theme-toggle');
+      var themeIcon = document.getElementById('theme-icon');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var html = document.documentElement;
+          var isDark = html.classList.toggle('dark');
+          html.classList.toggle('light', !isDark);
+          themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,8 @@
+{
+  "name": "SATU-BUKU KDMP",
+  "description": "Prototipe gagasan esai rekonsiliasi digital tripartit atas aset–kewajiban Koperasi Desa/Kelurahan Merah Putih (INESCO ACC OF UMP 2026).",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
